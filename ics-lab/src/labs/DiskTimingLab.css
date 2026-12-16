@@ -1,0 +1,118 @@
+/* 6.3 磁盘访问时间实验：请求表 + 时间构成条 */
+
+.disk__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+  margin-bottom: 0.3rem;
+}
+
+.disk__panel,
+.disk__predict,
+.disk__editor {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.disk__scroll {
+  overflow-x: auto;
+}
+
+.disk__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.disk__table th,
+.disk__table td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.disk__table tr.is-current {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.disk__bars {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding-left: 0;
+  font-size: 0.85rem;
+}
+
+.disk__bars li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 6rem;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.disk__bars li.is-pending {
+  opacity: 0.45;
+}
+
+.disk__bar-label {
+  font-family: var(--mono);
+  color: var(--fg-soft);
+}
+
+.disk__bar {
+  display: flex;
+  height: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.disk__bar-seg {
+  display: block;
+  height: 100%;
+}
+
+.disk__bar-seg--seek {
+  background: var(--accent);
+}
+
+.disk__bar-seg--rot {
+  background: var(--warn);
+}
+
+.disk__bar-seg--xfer {
+  background: var(--ok);
+}
+
+.disk__bar-value {
+  color: var(--fg-soft);
+  text-align: right;
+}
+
+.disk__stats {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.disk__predict-row,
+.disk__editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.disk__predict-row input,
+.disk__editor-row input {
+  margin-left: 0.3rem;
+  font-family: var(--mono);
+}

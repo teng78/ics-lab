@@ -1,0 +1,159 @@
+/* 8.1 进程上下文切换实验 */
+
+.ctxsw__schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.ctxsw__schedule-title {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+}
+
+.ctxsw__slices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.ctxsw__slice {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.ctxsw__slice.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.ctxsw__slice.is-done {
+  color: var(--fg-soft);
+}
+
+.ctxsw__tables {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.ctxsw__table-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.ctxsw__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ctxsw__table th,
+.ctxsw__table td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ctxsw__table thead th {
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.ctxsw__table tr.is-running {
+  background: var(--accent-soft);
+}
+
+.ctxsw__table tr.is-bad {
+  background: var(--bad-bg);
+}
+
+.ctxsw__table tr.is-warn {
+  background: var(--warn-bg);
+}
+
+.ctxsw__hex {
+  font-family: var(--mono);
+}
+
+.ctxsw__dec {
+  color: var(--fg-soft);
+  font-size: 0.8rem;
+  margin-left: 0.3rem;
+}
+
+.ctxsw__tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.ctxsw__tag.is-saved {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.ctxsw__panel {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.ctxsw__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.ctxsw__fields label {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+
+.ctxsw__fields label.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ctxsw__verdict {
+  font-weight: 700;
+}
+
+.ctxsw__bad {
+  color: var(--bad);
+}
+
+.lab__check.is-warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.ctxsw__records {
+  font-size: 0.85rem;
+  padding-left: 1.2rem;
+}

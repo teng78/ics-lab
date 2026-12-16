@@ -1,0 +1,79 @@
+/* 重定位（5.4）：公式表、表项、逐步推导 */
+
+.reloclab__rules,
+.reloclab__entries,
+.reloclab__controls,
+.reloclab__derive {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.reloclab__rules h5,
+.reloclab__entries h5,
+.reloclab__derive h5 {
+  margin: 0 0 0.3rem;
+}
+
+.reloclab__rules table,
+.reloclab__entries table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.reloclab__rules th,
+.reloclab__rules td,
+.reloclab__entries th,
+.reloclab__entries td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.reloclab__entries tr.is-current {
+  background: var(--accent-soft);
+}
+
+.reloclab__steps {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+}
+
+.reloclab__steps li {
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-left: 3px solid var(--border);
+  background: var(--bg-soft);
+  border-radius: 3px;
+}
+
+.reloclab__steps li.is-error {
+  border-left-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.reloclab__step-title {
+  font-weight: 600;
+}
+
+.reloclab__step-expr {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--fg-soft);
+}
+
+.reloclab__step-sub {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.reloclab__step-value {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}

@@ -1,0 +1,94 @@
+/* 4.4 越界访问实验：示意内存高亮、访问明细与防御要点。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.bounds__banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.7rem;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+
+.bounds__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.bounds__memory {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.bounds__memory h5 {
+  margin: 0 0 0.4rem;
+}
+
+.bounds__byte--object {
+  border-style: solid;
+}
+
+.bounds__byte--neighbor {
+  border-style: dashed;
+  background: var(--bg-soft);
+}
+
+.bounds__byte--clobbered {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.bounds__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  margin-top: 0.8rem;
+  overflow-x: auto;
+}
+
+.bounds__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.bounds__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.bounds__panel th,
+.bounds__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bounds__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.bounds__row--pending {
+  opacity: 0.5;
+}
+
+.bounds__defenses {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.bounds__defenses li {
+  margin-bottom: 0.25rem;
+}

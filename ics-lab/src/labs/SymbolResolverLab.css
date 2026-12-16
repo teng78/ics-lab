@@ -1,0 +1,110 @@
+/* 符号解析（5.3）：模块顺序、全局符号表、未解析引用、诊断 */
+
+.symlab__order,
+.symlab__modules,
+.symlab__controls,
+.symlab__step,
+.symlab__panel,
+.symlab__result {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.symlab__order h5,
+.symlab__modules h5,
+.symlab__step h5,
+.symlab__panel h5,
+.symlab__result h5 {
+  margin: 0 0 0.3rem;
+}
+
+.symlab__order-list {
+  margin: 0.3rem 0;
+  padding-left: 1.4rem;
+}
+
+.symlab__order-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.15rem 0.3rem;
+  border-radius: 3px;
+}
+
+.symlab__order-list li.is-current {
+  background: var(--accent-soft);
+  outline: 1px solid var(--accent);
+}
+
+.symlab__order-name {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.symlab__order-info {
+  color: var(--fg-soft);
+  font-size: 0.85rem;
+}
+
+.symlab__order-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.symlab__modules table,
+.symlab__step table,
+.symlab__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.symlab__modules th,
+.symlab__modules td,
+.symlab__step th,
+.symlab__step td,
+.symlab__panel th,
+.symlab__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.symlab__state {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.symlab__unresolved {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+.symlab__diag {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-left: 4px solid var(--bad);
+  background: var(--bad-bg);
+  border-radius: var(--radius);
+}
+
+.symlab__diag ul {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .symlab__state {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

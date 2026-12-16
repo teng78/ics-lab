@@ -1,0 +1,99 @@
+/* 8.2 异常与中断：事件卡片与时间线 */
+
+.evc__card {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.evc__group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 0.5rem 0;
+  padding: 0.3rem 0.6rem;
+}
+
+.evc__group legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0 0.3rem;
+}
+
+.evc__group label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0.15rem 0.6rem 0.15rem 0;
+  cursor: pointer;
+}
+
+.evc__group label.is-selected {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.evc__table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.evc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.evc__table th,
+.evc__table td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.evc__table thead th {
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.evc__table td button {
+  margin-right: 0.25rem;
+}
+
+.evc__role {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.evc__dec {
+  color: var(--fg-soft);
+  font-family: var(--mono);
+}
+
+.evc__notes {
+  font-size: 0.85rem;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.7rem 0.3rem 1.4rem;
+}
+
+.evc__verdict {
+  font-weight: 700;
+}
+
+.evc__ok {
+  color: var(--ok);
+}
+
+.evc__bad {
+  color: var(--bad);
+}

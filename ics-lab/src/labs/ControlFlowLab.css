@@ -1,0 +1,107 @@
+/* 4.2 控制流实验：基本块 / 分支 / 循环 / 变量表与逐步列表。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.controlflow__banner {
+  background: var(--intuition-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.7rem;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+
+.controlflow__warnings {
+  background: var(--warn-bg);
+  border: 1px dashed var(--warn);
+  border-radius: var(--radius);
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.7rem 0.4rem 1.4rem;
+  font-size: 0.85rem;
+}
+
+.controlflow__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.controlflow__panel h5 {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.controlflow__panel h5:first-child {
+  margin-top: 0;
+}
+
+.controlflow__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.controlflow__panel th,
+.controlflow__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.controlflow__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.controlflow__tag {
+  margin-left: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+  font-size: 0.72rem;
+  padding: 0 0.3rem;
+}
+
+.controlflow__tag--count {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.controlflow__detail {
+  margin-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.3rem;
+}
+
+.controlflow__detail h6 {
+  margin: 0.2rem 0;
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+
+.controlflow__detail ol {
+  margin: 0.2rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.8rem;
+  color: var(--fg);
+}
+
+.controlflow__steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.85rem;
+}
+
+.controlflow__steps > li {
+  margin-bottom: 0.35rem;
+}
+
+.controlflow__steps ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--fg-soft);
+}

@@ -1,0 +1,115 @@
+/**
+ * 闸门：线上冒烟。
+ *
+ * 用法：`LIVE_BASE=https://teng78.github.io/ics-lab/ npx vite-node scripts/live-check.ts`
+ * 可选 `DIST_DIR=dist` 用于核对线上资源指纹与本地构建产物一致。
+ *
+ * 抓：缺 h1、公式渲染失败、出现「尚未实现」、坏引用（指向不存在的单元 / 试卷）、
+ *     整页横向溢出、控制台报错、线上资源与本地 dist 指纹不一致。
+ */
+
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium } from '@playwright/test';
+import { loadAllUnits, manifest } from '../src/content';
+import { loadAllPapers } from '../src/content/papers';
+
+const BASE = (process.env.LIVE_BASE ?? 'http://localhost:4173').replace(/\/$/, '');
+const DIST_DIR = process.env.DIST_DIR;
+
+async function routes(): Promise<string[]> {
+  const units = await loadAllUnits();
+  const papers = await loadAllPapers();
+  const out = ['#/', '#/progress', '#/cards', '#/wrong', '#/notes', '#/bookmarks', '#/graph', '#/search', '#/backup', '#/mock', '#/papers'];
+  for (const chapter of manifest.chapters) out.push(`#/chapter/${chapter.number}`);
+  for (const unit of units) out.push(`#/unit/${unit.unitId}`);
+  for (const paper of papers) out.push(`#/papers/${paper.paperId}`);
+  return out;
+}
+
+function localAssetNames(): Set<string> {
+  if (!DIST_DIR) return new Set();
+  const names = new Set<string>();
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else names.add(entry.name);
+    }
+  };
+  walk(DIST_DIR);
+  return names;
+}
+
+async function main(): Promise<void> {
+  const problems: string[] = [];
+  const localAssets = localAssetNames();
+
+  const browser = await chromium.launch({ channel: 'chrome' });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  const consoleErrors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (error) => consoleErrors.push(error.message));
+
+  const allRoutes = await routes();
+  for (const route of allRoutes) {
+    consoleErrors.length = 0;
+    const response = await page.goto(`${BASE}/${route}`, { waitUntil: 'load' });
+    if (response && response.status() >= 400) {
+      problems.push(`${route}：HTTP ${response.status()}`);
+      continue;
+    }
+    await page.waitForTimeout(150);
+
+    const result = await page.evaluate(() => {
+      const doc = document.documentElement;
+      return {
+        h1: document.querySelector('h1')?.textContent?.trim() ?? '',
+        overflow: doc.scrollWidth - doc.clientWidth,
+        unimplemented: document.querySelectorAll('.lab--unimplemented').length,
+        mathErrors: document.querySelectorAll('.math--error, .math--inline-error').length,
+        badRefs: Array.from(document.querySelectorAll('a[href^="#/unit/"], a[href^="#/papers/"]'))
+          .map((a) => (a as HTMLAnchorElement).getAttribute('href') ?? '')
+          .filter((href) => href.includes('不在发布清单')),
+      };
+    });
+
+    if (!result.h1) problems.push(`${route}：没有 h1`);
+    if (result.overflow > 1) problems.push(`${route}：整页横向溢出 ${result.overflow}px`);
+    if (result.unimplemented > 0) problems.push(`${route}：未注册的实验 kind ${result.unimplemented} 个`);
+    if (result.mathErrors > 0) problems.push(`${route}：公式渲染失败 ${result.mathErrors} 处`);
+    for (const ref of result.badRefs) problems.push(`${route}：坏引用 ${ref}`);
+    for (const error of consoleErrors) problems.push(`${route}：控制台报错 ${error}`);
+  }
+
+  if (localAssets.size > 0) {
+    const html = await page.goto(`${BASE}/`, { waitUntil: 'load' }).then((r) => r?.text() ?? '');
+    const online = new Set<string>();
+    for (const match of html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g)) {
+      online.add(match[1].replace(/^assets\//, ''));
+    }
+    for (const name of online) {
+      if (!localAssets.has(name)) problems.push(`线上资源 ${name} 在本地 dist 里找不到（指纹不一致或缓存未刷新）`);
+    }
+    for (const name of localAssets) {
+      if (name.endsWith('.js') || name.endsWith('.css')) {
+        if (!online.has(name) && !html.includes(name)) {
+          problems.push(`本地 dist 资源 ${name} 没有出现在线上首页`);
+        }
+      }
+    }
+  }
+
+  await browser.close();
+
+  console.log('=== 线上冒烟 ===');
+  console.log(`基准 ${BASE} · 路由 ${allRoutes.length} 条`);
+  console.log(`问题 ${problems.length}`);
+  for (const line of problems) console.log(`  ✗ ${line}`);
+  if (problems.length > 0) process.exitCode = 1;
+}
+
+void main();

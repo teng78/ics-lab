@@ -1,0 +1,82 @@
+/* 字节序实验：地址表、内存高亮、推导步骤。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.endian__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.endian__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+
+.endian__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.endian__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.endian__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.endian__panel th,
+.endian__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+}
+
+.endian__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.endian__panel .lab__controls button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.endian__memory {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.endian__memory h5 {
+  margin: 0 0 0.4rem;
+}
+
+.endian__steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.endian__steps > li {
+  margin-bottom: 0.4rem;
+}
+
+.endian__steps ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--fg-soft);
+}

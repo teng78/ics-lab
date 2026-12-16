@@ -1,0 +1,87 @@
+/* 位串观察器实验的补充样式；颜色走 app.css 的 CSS 变量 */
+
+.bi__bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+
+.bi__bit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.bi__bit.is-head {
+  border-left: 3px solid var(--accent);
+}
+
+.bi__bit.is-sign {
+  background: var(--intuition-bg);
+}
+
+.bi__toggle {
+  min-width: 2em;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bi__toggle.is-one {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.bi__toggle.is-zero {
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+}
+
+.bi__label {
+  font-size: 0.72rem;
+  color: var(--warn);
+}
+
+.bi__weight,
+.bi__index {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+}
+
+.bi__views table,
+.bi__nibbles table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.bi__views th,
+.bi__views td,
+.bi__nibbles th,
+.bi__nibbles td {
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.45rem;
+  text-align: left;
+}
+
+.bi__mono {
+  font-family: var(--mono);
+}
+
+.bi__note {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.bi__nibbles {
+  margin-top: 0.8rem;
+}

@@ -1,0 +1,136 @@
+/* 从源程序到可执行文件实验的补充样式；颜色走 app.css 的 CSS 变量 */
+
+.bp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.bp__stages,
+.bp__detail {
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.bp__list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0;
+}
+
+.bp__item {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.3rem;
+}
+
+.bp__item.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.bp__item.is-ok {
+  border-left: 4px solid var(--ok);
+}
+
+.bp__item.is-misplaced,
+.bp__item.is-missing,
+.bp__item.is-duplicate,
+.bp__item.is-unknown {
+  border-left: 4px solid var(--bad);
+}
+
+.bp__name {
+  flex: 1 1 auto;
+  text-align: left;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.1rem 0.2rem;
+}
+
+.bp__no {
+  display: inline-block;
+  min-width: 1.6em;
+  color: var(--fg-soft);
+  font-family: var(--mono);
+}
+
+.bp__moves {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.bp__status {
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.bp__title {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.bp__dl {
+  margin: 0;
+}
+
+.bp__dl dt {
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+
+.bp__dl dd {
+  margin: 0.1rem 0 0 1rem;
+}
+
+.bp__from {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.bp__adds {
+  background: var(--tip-bg);
+  border-left: 4px solid var(--ok);
+  padding: 0.2rem 0.4rem;
+}
+
+.bp__chain {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.bp__chain.is-ok {
+  color: var(--ok);
+}
+
+.bp__chain.is-bad,
+.bp__chain-report li.is-bad {
+  color: var(--bad);
+}
+
+.bp__chain-report {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.bp__chain-report li.is-ok {
+  color: var(--ok);
+}
+
+@media (max-width: 900px) {
+  .bp__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

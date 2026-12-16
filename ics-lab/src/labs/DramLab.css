@@ -1,0 +1,120 @@
+/* 6.2 DRAM 实验：推导步骤 + 芯片排列示意 */
+
+.dram__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+  margin-bottom: 0.3rem;
+}
+
+.dram__steps {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dram__step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.7rem;
+}
+
+.dram__step.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dram__step h5 {
+  margin: 0.2rem 0;
+}
+
+.dram__step ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.dram__predict {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.dram__guess-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.dram__guess-row input {
+  margin-left: 0.3rem;
+  width: 5.5rem;
+  font-family: var(--mono);
+}
+
+.dram__chips {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.dram__chip-grid {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.4rem 0;
+}
+
+.dram__chip {
+  display: block;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.15rem 0.1rem;
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dram__chip.is-bank {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.dram__chip.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.dram__editor {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.dram__editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.dram__editor-row input {
+  margin-left: 0.3rem;
+  font-family: var(--mono);
+}

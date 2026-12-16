@@ -1,0 +1,192 @@
+/* 9.2 I/O 缓冲区实验：缓冲区格子、计数器、预测与帧日志 */
+
+.lab--iobuffer .iobuf__controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.6rem 0;
+}
+
+.lab--iobuffer .iobuf__jump input {
+  width: 5rem;
+  margin: 0 0.2rem;
+}
+
+.lab--iobuffer .iobuf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lab--iobuffer .iobuf__panel {
+  min-width: 0;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--iobuffer .iobuf__panel h5 {
+  margin: 0.6rem 0 0.3rem;
+}
+
+.lab--iobuffer .iobuf__panel h5:first-child {
+  margin-top: 0;
+}
+
+.lab--iobuffer .iobuf__cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.lab--iobuffer .iobuf__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  padding: 0.1rem 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--code-bg);
+}
+
+.lab--iobuffer .iobuf__cell.is-empty {
+  color: var(--fg-soft);
+  background: transparent;
+  border-style: dashed;
+}
+
+.lab--iobuffer .iobuf__cell.is-new {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.lab--iobuffer .iobuf__cell.is-taken {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+}
+
+.lab--iobuffer .iobuf__frame-title {
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+
+.lab--iobuffer .iobuf__badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--fg-soft);
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.lab--iobuffer .iobuf__badge.is-syscall {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lab--iobuffer .iobuf__bytes code {
+  font-family: var(--mono);
+  background: var(--code-bg);
+  padding: 0 0.2rem;
+}
+
+.lab--iobuffer .iobuf__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.lab--iobuffer .iobuf__table th,
+.lab--iobuffer .iobuf__table td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+}
+
+.lab--iobuffer .iobuf__table tr.is-done {
+  background: var(--tip-bg);
+}
+
+.lab--iobuffer .iobuf__predict {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--iobuffer .iobuf__predict-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lab--iobuffer .iobuf__predict-row input,
+.lab--iobuffer .iobuf__predict-row select {
+  margin-left: 0.3rem;
+}
+
+.lab--iobuffer .iobuf__log {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--iobuffer .iobuf__log-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0;
+  max-height: 16rem;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.lab--iobuffer .iobuf__log-list li button {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0.1rem 0.3rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab--iobuffer .iobuf__log-list li.is-current button {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.lab--iobuffer .iobuf__log-no {
+  color: var(--fg-soft);
+  min-width: 2.2ch;
+  text-align: right;
+  font-family: var(--mono);
+}
+
+@media (max-width: 900px) {
+  .lab--iobuffer .iobuf__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

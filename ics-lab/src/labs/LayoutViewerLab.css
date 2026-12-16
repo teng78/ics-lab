@@ -1,0 +1,132 @@
+/* 4.3 结构体 / 联合体布局实验：成员表、逐字节视图、顺序比较。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.layout__banner {
+  background: var(--intuition-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.7rem;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--fg);
+}
+
+.layout__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.layout__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.layout__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.layout__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.layout__panel th,
+.layout__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.layout__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.layout__panel td button {
+  margin-right: 0.25rem;
+}
+
+.layout__row--hidden {
+  opacity: 0.45;
+}
+
+.layout__bytes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.layout__byte-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.layout__byte-offset {
+  min-width: 3.4rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-soft);
+  align-self: center;
+}
+
+.layout__byte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 0.1rem 0.2rem;
+}
+
+.layout__byte.is-member {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.layout__byte.is-padding {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  border-style: dashed;
+}
+
+.layout__byte.is-hidden {
+  opacity: 0.45;
+}
+
+.layout__byte-index {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg-soft);
+}
+
+.layout__byte-name {
+  font-size: 0.72rem;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.layout__notes {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+
+.layout__notes li {
+  margin-bottom: 0.15rem;
+}

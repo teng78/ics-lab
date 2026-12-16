@@ -1,0 +1,165 @@
+/* ELF 目标文件查看器（5.2）：节 / 段 / 文件偏移 / 虚拟地址 */
+
+.lab--elf .elflab__axes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.elflab__axis {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.elflab__axis h5 {
+  margin: 0 0 0.2rem;
+}
+
+.elflab__band {
+  position: relative;
+  height: 2.4rem;
+  margin: 0.4rem 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.elflab__band--sections {
+  height: 1.8rem;
+}
+
+.elflab__block {
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  min-width: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--code-bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 0.1rem;
+}
+
+.elflab__block--code {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.elflab__block--data {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+}
+
+.elflab__block--rodata {
+  background: var(--intuition-bg);
+}
+
+.elflab__block--bss {
+  background: var(--tip-bg);
+  border-style: dashed;
+  border-color: var(--ok);
+}
+
+.elflab__block--unmapped {
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+  border-style: dotted;
+}
+
+.elflab__block--segment {
+  background: transparent;
+  border: 2px solid var(--fg-soft);
+  line-height: 2.2;
+}
+
+.elflab__block.is-hit {
+  outline: 2px solid var(--bad);
+  outline-offset: 1px;
+  font-weight: 700;
+}
+
+.elflab__tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.elflab__panel,
+.elflab__symbols,
+.elflab__locate,
+.elflab__convert,
+.elflab__warnings {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.elflab__panel h5,
+.elflab__symbols h5,
+.elflab__locate h5,
+.elflab__convert h5,
+.elflab__warnings h5 {
+  margin: 0 0 0.3rem;
+}
+
+.elflab__panel table,
+.elflab__locate table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.elflab__panel th,
+.elflab__panel td,
+.elflab__locate th,
+.elflab__locate td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.elflab__panel tr.is-hit {
+  background: var(--bad-bg);
+  font-weight: 700;
+}
+
+.elflab__symbol-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.3rem 0;
+}
+
+.elflab__symbol-buttons button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.elflab__convert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.3rem 0;
+}
+
+.elflab__convert-row input {
+  margin-left: 0.3rem;
+  font-family: var(--mono);
+}

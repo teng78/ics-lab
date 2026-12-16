@@ -1,0 +1,96 @@
+/* 整数运算与标志位实验：操作数表、标志位表、预测行。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.alu__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.alu__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.8rem;
+}
+
+.alu__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.alu__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.alu__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.alu__panel th,
+.alu__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+}
+
+.alu__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.alu__bin {
+  font-family: var(--mono);
+  word-break: break-all;
+}
+
+.alu__result-row {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.alu__flag-on {
+  background: var(--warn-bg);
+}
+
+.alu__predict-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.alu__predict-row button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.alu__steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.alu__steps > li {
+  margin-bottom: 0.4rem;
+}
+
+.alu__steps ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--fg-soft);
+}
+
+.lab__editor-row button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}

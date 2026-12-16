@@ -1,0 +1,195 @@
+/* 9.5 hello 时间线：步骤导轨、三问卡片、自测与 links 结构 */
+
+.lab--timeline .tl__controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.6rem 0;
+}
+
+.lab--timeline .tl__jump input {
+  width: 4.5rem;
+  margin: 0 0.2rem;
+}
+
+.lab--timeline .tl__quiz-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.lab--timeline .tl__rail {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.4rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.lab--timeline .tl__node button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+}
+
+.lab--timeline .tl__node.is-current button {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.lab--timeline .tl__node.is-terminal button {
+  border-style: double;
+  border-width: 3px;
+}
+
+.lab--timeline .tl__node.is-unreachable button {
+  border-style: dashed;
+  color: var(--fg-soft);
+}
+
+.lab--timeline .tl__node.is-checked button {
+  border-color: var(--ok);
+}
+
+.lab--timeline .tl__node-no {
+  font-family: var(--mono);
+  color: var(--fg-soft);
+}
+
+.lab--timeline .tl__tag {
+  font-size: 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 0.3rem;
+  color: var(--fg-soft);
+}
+
+.lab--timeline .tl__tag.is-warn {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.lab--timeline .tl__tag.is-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: var(--tip-bg);
+}
+
+.lab--timeline .tl__card,
+.lab--timeline .tl__summary {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--timeline .tl__card h5,
+.lab--timeline .tl__summary h5 {
+  margin: 0 0 0.4rem;
+}
+
+.lab--timeline .tl__id {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+  font-family: var(--mono);
+}
+
+.lab--timeline .tl__fields {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.lab--timeline .tl__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.5rem;
+}
+
+.lab--timeline .tl__field-label {
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+
+.lab--timeline .tl__field-value {
+  font-weight: 600;
+}
+
+.lab--timeline .tl__field input {
+  font: inherit;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-soft);
+  color: inherit;
+}
+
+.lab--timeline .tl__check {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+}
+
+.lab--timeline .tl__check.is-correct {
+  color: var(--ok);
+}
+
+.lab--timeline .tl__check.is-close {
+  color: var(--warn);
+}
+
+.lab--timeline .tl__check.is-wrong {
+  color: var(--bad);
+}
+
+.lab--timeline .tl__quiz-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.lab--timeline .tl__links {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+.lab--timeline .tl__links-label {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+}
+
+.lab--timeline .tl__links button.is-back {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.lab--timeline .tl__hint {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0;
+}
+
+.lab--timeline .tl__summary-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}

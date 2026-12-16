@@ -1,0 +1,223 @@
+/* 9.3 / 9.4 I/O 路径追踪：层次栈、事件时间线、软件 / 硬件分别高亮 */
+
+.lab--iopath .iopath__controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.6rem 0;
+}
+
+.lab--iopath .iopath__jump input {
+  width: 4.5rem;
+  margin: 0 0.2rem;
+}
+
+.lab--iopath .iopath__filter {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-left: 0.4rem;
+}
+
+.lab--iopath .iopath__filter button.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.lab--iopath .iopath__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lab--iopath .iopath__panel {
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--iopath .iopath__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.lab--iopath .iopath__layers {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lab--iopath .iopath__layer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.5rem;
+  background: var(--bg-soft);
+}
+
+.lab--iopath .iopath__layer.is-current.is-software {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.lab--iopath .iopath__layer.is-current.is-hardware {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  font-weight: 600;
+}
+
+.lab--iopath .iopath__layer-name {
+  font-weight: 600;
+}
+
+.lab--iopath .iopath__layer-role,
+.lab--iopath .iopath__layer-hits {
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+
+.lab--iopath .iopath__events {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+  font-size: 0.88rem;
+}
+
+.lab--iopath .iopath__event button {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--border);
+  border-radius: 3px;
+  padding: 0.2rem 0.35rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab--iopath .iopath__event.is-software button {
+  border-left-color: var(--accent);
+}
+
+.lab--iopath .iopath__event.is-hardware button {
+  border-left-color: var(--warn);
+}
+
+.lab--iopath .iopath__event.is-current button {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.lab--iopath .iopath__t {
+  font-family: var(--mono);
+  color: var(--fg-soft);
+  min-width: 5.5ch;
+}
+
+.lab--iopath .iopath__badge {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.lab--iopath .iopath__badge.is-software {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lab--iopath .iopath__badge.is-hardware {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.lab--iopath .iopath__where {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.lab--iopath .iopath__current,
+.lab--iopath .iopath__predict,
+.lab--iopath .iopath__segments {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lab--iopath .iopath__current h5,
+.lab--iopath .iopath__predict h5,
+.lab--iopath .iopath__segments h5 {
+  margin: 0 0 0.3rem;
+}
+
+.lab--iopath .iopath__current-text {
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+
+.lab--iopath .iopath__predict-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lab--iopath .iopath__predict-row select {
+  margin-left: 0.3rem;
+}
+
+.lab--iopath .iopath__segment-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.lab--iopath .iopath__segment-list li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.1rem 0.4rem;
+}
+
+.lab--iopath .iopath__segment-list li.is-software {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lab--iopath .iopath__segment-list li.is-hardware {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+@media (max-width: 900px) {
+  .lab--iopath .iopath__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,171 @@
+/* IEEE 754 实验：位网格、字段表、类别徽标。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.ieee754__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.ieee754__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.ieee754__group-label {
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+  margin-bottom: 0.2rem;
+}
+
+.ieee754__bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.ieee754__bit {
+  min-width: 1.6em;
+  padding: 0.15rem 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-soft);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.ieee754__bit.is-one {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.ieee754__bit--sign.is-one {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+}
+
+.ieee754__bit:hover {
+  outline: 1px solid var(--accent);
+}
+
+.ieee754__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.ieee754__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.ieee754__panel h5 {
+  margin: 0 0 0.4rem;
+}
+
+.ieee754__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ieee754__panel th,
+.ieee754__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ieee754__panel th {
+  white-space: nowrap;
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.ieee754__bin,
+.ieee754__exact {
+  font-family: var(--mono);
+  word-break: break-all;
+}
+
+.ieee754__badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.ieee754__badge--normal {
+  border-color: var(--ok);
+  background: var(--tip-bg);
+  color: var(--ok);
+}
+
+.ieee754__badge--subnormal {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.ieee754__badge--zero {
+  border-color: var(--border);
+  background: var(--bg-soft);
+  color: var(--fg-soft);
+}
+
+.ieee754__badge--infinity {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ieee754__badge--nan {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.ieee754__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ieee754__categories button.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.ieee754__steps {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.ieee754__steps > li {
+  margin-bottom: 0.4rem;
+}
+
+.ieee754__steps ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--fg-soft);
+}

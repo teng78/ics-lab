@@ -1,0 +1,189 @@
+/**
+ * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
+ * 纯函数，页面只负责展示命中结果。
+ */
+
+import type { Block, Card, Exercise, Paper, Unit } from './types';
+
+export interface SearchHit {
+  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question';
+  title: string;
+  href: string;
+  snippet: string;
+}
+
+export function blockText(block: Block): string {
+  switch (block.kind) {
+    case 'p':
+      return block.text;
+    case 'list':
+      return block.items.join(' ');
+    case 'heading':
+      return block.text;
+    case 'formula':
+      return [block.label ?? '', block.tex].join(' ');
+    case 'code':
+      return [block.caption ?? '', block.lines.join(' ')].join(' ');
+    case 'table':
+      return [block.caption ?? '', block.head.join(' '), block.rows.map((r) => r.join(' ')).join(' '), block.note ?? ''].join(' ');
+    case 'callout':
+      return [block.title, block.text ?? '', (block.items ?? []).join(' ')].join(' ');
+    case 'definition':
+      return [block.label, block.text, block.counterexample ?? ''].join(' ');
+    case 'theorem':
+      return [
+        block.label,
+        block.problem,
+        block.statement,
+        block.idea,
+        block.proof.map((s) => `${s.text} ${s.basis ?? ''}`).join(' '),
+        block.necessity ?? '',
+        block.logicalForm ?? '',
+      ].join(' ');
+    case 'algorithm':
+      return [
+        block.label,
+        block.input,
+        block.output,
+        block.preconditions.join(' '),
+        block.invariant ?? '',
+        block.pseudocode.join(' '),
+        block.correctness,
+        block.complexity,
+        block.storage,
+        block.python.join(' '),
+      ].join(' ');
+    case 'example':
+      return [block.label ?? '', block.text, (block.steps ?? []).join(' '), (block.marks ?? []).join(' ')].join(' ');
+    case 'errata':
+      return block.items.map((i) => `${i.location} ${i.printed} ${i.corrected}`).join(' ');
+    case 'examFocus':
+      return [
+        block.title,
+        block.items.join(' '),
+        (block.intermediates ?? []).join(' '),
+        block.pitfalls.join(' '),
+        (block.verify ?? []).join(' '),
+      ].join(' ');
+    case 'lab':
+      return [block.lab.title, block.lab.question, (block.lab.tasks ?? []).join(' '), (block.lab.notes ?? []).join(' ')].join(' ');
+    case 'exercise':
+      return exerciseText(block.exercise);
+    case 'cards':
+      return block.cards.map(cardText).join(' ');
+    case 'cheatsheet':
+      return block.rows.map((r) => [r.item, r.condition, r.algorithm ?? '', r.complexity ?? '', r.pitfall].join(' ')).join(' ');
+    default:
+      return '';
+  }
+}
+
+export function exerciseText(exercise: Exercise): string {
+  return [
+    exercise.prompt,
+    (exercise.options ?? []).map((o) => `${o.label} ${o.text}`).join(' '),
+    exercise.hints.join(' '),
+    exercise.solution.join(' '),
+    (exercise.selfCheck ?? []).join(' '),
+  ].join(' ');
+}
+
+export function cardText(card: Card): string {
+  return [card.front, card.back, card.oneLine, (card.tags ?? []).join(' ')].join(' ');
+}
+
+function snippet(text: string, needle: string): string {
+  const idx = text.toLowerCase().indexOf(needle.toLowerCase());
+  if (idx < 0) return text.slice(0, 80);
+  const start = Math.max(0, idx - 30);
+  return `${start > 0 ? '…' : ''}${text.slice(start, start + 90)}${start + 90 < text.length ? '…' : ''}`;
+}
+
+function hit(kind: SearchHit['kind'], title: string, href: string, text: string, needle: string): SearchHit {
+  return { kind, title, href, snippet: snippet(text, needle) };
+}
+
+export function searchUnits(units: Unit[], needle: string): SearchHit[] {
+  const q = needle.trim();
+  if (!q) return [];
+  const lower = q.toLowerCase();
+  const hits: SearchHit[] = [];
+  for (const unit of units) {
+    const href = `#/unit/${unit.unitId}`;
+    const head = `${unit.bookNumber} ${unit.title}`;
+    if (head.toLowerCase().includes(lower)) hits.push(hit('unit', head, href, unit.content.opening, q));
+    if (unit.content.opening.toLowerCase().includes(lower)) {
+      hits.push(hit('unit', `${head} · 开场`, href, unit.content.opening, q));
+    }
+    for (const block of unit.content.blocks) {
+      const text = blockText(block);
+      if (text.toLowerCase().includes(lower)) {
+        const label =
+          block.kind === 'definition' || block.kind === 'theorem' || block.kind === 'algorithm' || block.kind === 'example'
+            ? block.label
+            : block.kind;
+        hits.push(hit('block', `${head} · ${label}`, href, text, q));
+      }
+    }
+    for (const exercise of unit.exercises) {
+      const text = exerciseText(exercise);
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(hit('exercise', `${head} · 练习 ${exercise.id}`, `${href}?a=${encodeURIComponent(exercise.id)}`, text, q));
+      }
+    }
+    for (const card of unit.cards) {
+      const text = cardText(card);
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(hit('card', `${head} · 复习卡 ${card.id}`, href, text, q));
+      }
+    }
+    for (const term of unit.terms) {
+      const text = [term.zh, term.en ?? '', (term.aliases ?? []).join(' ')].join(' ');
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(hit('term', `${head} · 术语`, href, text, q));
+      }
+    }
+  }
+  return hits;
+}
+
+export function searchPapers(papers: Paper[], needle: string): SearchHit[] {
+  const q = needle.trim();
+  if (!q) return [];
+  const lower = q.toLowerCase();
+  const hits: SearchHit[] = [];
+  for (const paper of papers) {
+    const href = `#/papers/${paper.paperId}`;
+    if (paper.title.toLowerCase().includes(lower)) {
+      hits.push(hit('paper', paper.title, href, paper.overview.structure, q));
+    }
+    for (const question of paper.questions) {
+      const text = [
+        question.stem,
+        question.shared ?? '',
+        (question.options ?? []).map((o) => o.text).join(' '),
+        question.summary,
+        question.pitfalls.join(' '),
+      ].join(' ');
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(
+          hit('question', `${paper.title} · 第 ${question.originalNumber} 题`, `${href}?q=${encodeURIComponent(question.questionId)}`, text, q),
+        );
+      }
+      for (const sub of question.subQuestions) {
+        const subText = [
+          sub.prompt,
+          sub.analysis.map((a) => `${a.title} ${a.method} ${a.substitution ?? ''} ${a.result ?? ''}`).join(' '),
+          sub.answer.value,
+          sub.commonErrors.join(' '),
+        ].join(' ');
+        if (subText.toLowerCase().includes(lower)) {
+          hits.push(
+            hit('question', `${paper.title} · ${sub.originalNumber}`, `${href}?q=${encodeURIComponent(sub.subId)}`, subText, q),
+          );
+        }
+      }
+    }
+  }
+  return hits;
+}

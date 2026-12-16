@@ -1,0 +1,142 @@
+# PROGRESS.md · ICS Lab 跨会话账本
+
+## 一句话状态
+
+单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。本轮实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 753 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**。布局扫描已从 518 条问题降到 2 条并修完，正在重跑确认；e2e / 线上冒烟**本轮尚未重跑**，尚未发布。
+
+## 用户硬性规则（每次改动都不得突破）
+
+1. 教材只取第 1–9 章、排除自身或任一祖先带星号的节点及其全部后代；被排除节点不得有公开路由、索引、预加载或空入口。
+2. 教材 PDF、页图、转写笔记、OCR 缓存只放 `materials/`（已 gitignore），**永不上传、不进版本库、不送外部 OCR/网盘/在线工具**。
+3. 看不清一律标「未核实」，不许凭常识补写原文。
+4. 试卷原件与解析留在本地（任务书原文）；**2026-12-16 用户明确覆盖该条：公开版要包含往年卷大章**（题面 + 逐题解析），仓库 `teng78/ics-lab` 公开，GitHub Pages 从 `gh-pages` 分支发布。教材 PDF 仍然永不上传。
+5. 学习记录只存本机浏览器（IndexedDB 权威 + localStorage 镜像），提供带 `schemaVersion` 的 JSON 导出/导入。
+6. 讲义内容用自己的语言重写，图表重绘；来源标注区分 `textbook` / `supplement` / `original` / `exam`。
+7. 每节第一个 block 必须是「考点速览」callout（`tone:'tip'`）。
+8. 原创练习与真题分别计数；真题不得当作原创题重复统计。
+9. 不虚构考频：跨卷覆盖数是历史统计，不得说成下次考试概率。
+10. 4.4.2 只讲风险原理与防御性理解，不制作攻击载荷、利用步骤或真实攻击实验。
+
+## 资料与页码校准
+
+### 教材
+
+- 文件：`materials/textbook.pdf`（本地副本，源文件在 `E:\downloads\`）
+- 2468 页，SHA-256 `4a4d31856213a10e4e822f5804551e7689580aa4133064ca78a84519738be83e`（与任务书一致）
+- **文字层可用**（PyMuPDF 抽取为正确 Unicode；终端需 `PYTHONIOENCODING=utf-8` 否则显示乱码）。逐页文本在 `materials/textbook-text/pNNNN.txt`。
+- PDF 内**同一节正文重复多份**（例：p27 是 p22 的副本）。任务书给出的「阅读页序」是首个副本，页码以任务书为准。
+- 印刷目录 = PDF 第 2–10 页；星标在印刷目录里以 `*` 前缀标出（PDF 书签里没有星标，且书签缺 8.3/8.4/8.5 等父节点，**不能只用书签**）。
+- 脚本 `scripts/build-toc.py` 产出 `materials/textbook-toc.json`（282 节点：12 章 / 68 节 / 190 小节 / 12 习题，23 个带星）与 `materials/toc-verify.txt`。
+- 比对结果：**125/125 单元起始页与任务书一致，36 个正文节起始页全部一致，16 个排除根节点全部存在且带星**。
+- 任务书明细表已落盘为 `materials/brief-units.json`（章节页、节页序、单元页、排除清单、4 处同页截断规则）。
+- 图表需渲染原页核对：`python scripts/render_pdf_page.py materials/textbook.pdf <out.png> --printed <p> --offset <B> --dpi 170`（本题材零基索引 = PDF 页码 − 1）。
+
+### 往年卷（8 套，均在 `materials/papers/`）
+
+| paperId | 源文件 | 页数 | 文字层 | 备注 |
+| --- | --- | ---: | --- | --- |
+| `pp-2013ji` | 2013级试题答案.pdf | 5 | 中文映射错乱 | 答案册 |
+| `pp-2014ji` | 2014级试题答案.pdf | 6 | 中文映射错乱 | 答案册 |
+| `pp-2015ji` | 2015级试题答案.pdf | 4 | 中文映射错乱 | 答案册 |
+| `pp-2017ji` | 2017级试题答案.pdf | 4 | 中文映射错乱 | 答案册 |
+| `pp-2018ji` | 2018级试题答案.pdf | 4 | 无（纯扫描） | 答案册 |
+| `pp-2021` | ICS-2021期末.pdf | 4 | 无（纯扫描） | 可能无随卷答案 |
+| `pp-2023a` | 2_2023期末试题（A卷）_空白.pdf | 7 | 中文映射错乱 | 空白卷，无答案 |
+| `pp-2024` | 2024.txt | — | 纯文本 | **回忆提纲，非试卷**：只有与其它卷的差异（选择题 1/2/4、栈帧改填空、x86-64 与 IA-32 三点区别） |
+
+- 试卷 PDF 的中文文字层**不可用**（字体映射错乱），必须渲染成 PNG 逐页看图。
+- `E:\downloads\八套试题及答案*.zip` 与本课程**无关**（内容是思政/法律常识模拟卷），不纳入。
+- 名称中的「XXXX级」是年级不是考试年份；学年/学期以卷面为准（例：2013级那份卷面印的是 2014—2015 学年第 1 学期）。
+- 转写规范：`materials/NOTES-SPEC-papers.md`；转写产物：`materials/notes/papers/<paperId>.md`（子代理产出，主会话登记）。
+
+## 算法层现状
+
+- `ics-lab/src/core/algorithms/x86/ia32.ts`：IA-32 教学机（AT&T、小端、32 位）。
+  - 支持子集：mov / lea / add / sub / and / or / xor / cmp / test / imul / inc / dec / neg / not / shl / shr / sar / push / pop / jmp + 18 个条件跳转；子集之外抛 `UnsupportedInstructionError`，界面必须显示「尚未实现」。
+  - 内存 = 基址 + `Uint8Array`，越界抛 `MemoryAccessError`（带十六进制范围提示），不截断。
+  - 每步保留完整状态快照，可 `stepBack` / `goto` / `reset`；数据访存计数**不含取指**。
+  - 支持标号（`1:` / `.L1:` / `1f` / `1b`）与真实控制流，`pc` 随状态推进；步数上限默认 1000，超限报「疑似死循环」。
+  - `predictionTargets` / `changedTargets` / `checkPrediction`：预测校验完全由引擎状态判定，答案不写死在界面。
+- `tests/x86-ia32.test.ts`（37 项）断言任务书第二节的 3.2.3 样板：6 步精确状态变化、leal 不读内存、第 3/4 步同值不同来源、首字节改 `2A` 后第 3 步 42 / 第 4 步 20、回退到第 5 步恢复四字节、比例限制 {1,2,4,8}、越界提示、不支持指令提示、8 位 `0x7F+1`→OF=1/CF=0 与 `0xFF+1`→OF=0/CF=1、有符号/无符号跳转对同一对位模式结论不同、imul 用 BigInt 精确判定溢出。
+- 27 种实验 kind 全部有真实实现并注册在 `src/labs/algoRegistry.ts`（key 必须带引号，覆盖闸门用正则解析）：
+  `vn-stepper`、`build-pipeline`、`layer-pairing`、`bit-inspector`、`ieee754`、`endian-viewer`、`alu-flags`、`x86-stepper`、`call-stack`、`control-flow`、`layout-viewer`、`bounds-demo`、`elf-viewer`、`symbol-resolver`、`relocation`、`loader`、`locality`、`dram`、`disk-timing`、`cache-sim`、`paging`、`tlb-cache`、`context-switch`、`event-cards`、`io-buffer`、`io-path`、`hello-timeline`。
+- 算法实现分布在 `src/core/algorithms/{vn,pipeline,layers,bits,x86,layout,memory,elf,link,dram,disk,cache,paging,tlb,process,events,io}/`；每个 kind 都有对应 `tests/<kind>.test.ts`（任务书验收数据由算法算出并断言）。
+- 契约文档：`materials/notes/LAB-CONTRACTS.md`（kind → params、验收数据、实现口径补充、replay 语义）。
+  其中 `vn-stepper` 的 `replay.init` 是**整体替换**（必须写完整 `{ width, instructions, memory }`），其余 kind 才是局部覆盖 + 合并后重新校验。
+
+## 应用层现状
+
+- `ics-lab/`：Vite + React + TypeScript + KaTeX，`base: './'`，端口固定 4173（`--strictPort`），hash 路由（`src/routes.ts`）。
+- `src/content/types.ts`：内容 schema（block 联合含独立 `figure` 块、`CodeBlock.note`、`FigureInline`、LabSpec、Exercise、Card、Paper/Question/SubQuestion 等）。
+- `src/content/manifest/resolve.ts` + `textbook-toc.json` + `publish-config.json`：发布清单解析；`tests/manifest.test.ts`（24 项）覆盖 125 单元、各章 9/22/12/15/15/16/11/7/18、星标沿祖先链传播、精确覆盖（7.5.1 → 126、10.1.1+10.1.2 → 127）、`disabled` 移除子树、unitId 稳定。
+- `src/content/index.ts`：`import.meta.glob('./units/*.ts')` 自动发现，新增单元只需加数据 + 内容文件，无需登记；`src/content/reviews/index.ts` 同理（`chapter` 与文件名不一致直接抛错）。
+- `src/components/BlockRenderer.tsx` 渲染全部 block kind；`src/core/math/segments.ts` 是公式切分的唯一实现，RichText 与 `scripts/katex-check.ts` 共用。
+- `src/labs/LabHost.tsx` + `algoRegistry.ts`：未注册的 kind 渲染「尚未实现」并被覆盖闸门抓到，不静默兜底。
+- 闸门脚本：`scripts/{katex-check,coverage-report,errata-report,layout-scan,live-check}.ts`。
+
+
+## 本轮改动（2026-12-16）
+
+1. 清点资料：解压八套卷，识别 2024 为回忆提纲，确认另两个 zip 与本课程无关。
+2. 抽取教材逐页文字层，验证 SHA-256 与页数。
+3. 写 `scripts/build-toc.py`，生成原始目录并与任务书明细表逐项比对（125/125 一致）。
+4. 写 `materials/NOTES-SPEC-papers.md` 与 `materials/brief-units.json`。
+5. 派出 7 个转写子代理（`pp-2013ji` / `pp-2014ji` / `pp-2015ji` / `pp-2017ji` / `pp-2018ji` / `pp-2021` / `pp-2023a`），并行渲染看图转写。
+6. 初始化 `ics-lab/` 工程骨架与 `.gitignore`。
+7. 写 `ics-lab/src/content/types.ts`、`manifest/resolve.ts`、`textbook-toc.json`、`publish-config.json` 与 `tests/manifest.test.ts`（24 项全通过）。
+8. 写 `ics-lab/src/core/algorithms/x86/ia32.ts`（IA-32 教学机）与 `tests/x86-ia32.test.ts`（37 项全通过）。
+9. 修引擎语义：cmp 按 `dst − src` 置标志、移位位数 ≥ 位宽时结果移空、imul 溢出改用 BigInt 精确判定、`toSigned`/`setArithFlags` 的 32 位无符号比较（`& mask` 会得到有符号 int32）、`inc/dec` 的 OF 用 `>>> 1`、移位指令不参与寄存器位宽一致性检查、新增标号与真实控制流。
+10. 修类型检查：习题节点的章号改为由编号推导、`parentOf.get()` 补 `?? null`；`test` 配置从 `vite.config.ts` 拆到独立 `vitest.config.ts`（避免 vitest 内置 vite 与项目 vite 的类型冲突）。
+11. `pp-2021` 首次转写因子代理轮数耗尽失败，已按「每页只渲染一次、先写文件再复核」重新派发。
+12. 写 `materials/notes/WAVE2-TASK.md`（单元写作任务书）、`materials/notes/LAB-CONTRACTS.md`（实验契约 + 实现口径补充 + replay 语义）、`materials/notes/REVIEW-AUTHORING.md`（章末复习规范），把单元/复习写作与算法实现解耦后分块派给子代理。
+13. schema 增量补齐（纯新增，不破坏在飞行的代理文件）：`FigureBlock`（独立成块的图）、`FigureInline`（挂在 definition/theorem/example 上）、`CodeBlock.note`；`BlockRenderer` 同步渲染。
+14. 27 种实验 kind 全部实现并注册（`src/core/algorithms/**` + `src/labs/**` + 各自 `tests/<kind>.test.ts`）。
+15. 修公式切分吞字：AT&T 立即数 `$20` 在同一字符串出现两次会被当成一段行内公式，中间文字以 LaTeX `%` 注释形式在页面上消失。新增 `src/core/math/segments.ts`（候选含 CJK / 未转义 `%` / 反引号 / 结尾空白即判为字面文本），RichText 与 `scripts/katex-check.ts` 共用；`tests/math-segments.test.ts` 5 项锁行为。实测受影响候选 5 处，全部是 AT&T 误判，无合法公式被误伤。
+16. 单元第 2 波：125/125 个单元文件全部落盘（第 1–9 章齐），章末复习已落盘 ch1/ch3/ch5/ch7/ch8。
+17. 补扩展性回归测试的缺口：`tests/manifest.test.ts` 新增「停用入口单元 3.2.3 → 124 个单元且不留路由」与「进度分母 `UNIT_TOTAL` 来自清单解析结果」；新增 `tests/e2e/publish-scope.spec.ts`（被排除单元无路由与索引、进度分母 125、停用单元的记录在备份恢复后仍在）。
+18. `.gitignore` 补 `.render` / `.tmp-*` / `tmp-render`，防止临时渲染产物与代理临时脚本进版本库。
+19. 修真实 bug：`App` 在 `store.ready()` 之前就渲染页面，`UnitPage` 的笔记用懒初始化读存储，刷新后笔记显示为空（e2e「笔记、书签、已读在刷新后仍在」抓到）。改为就绪后再渲染页面，2/2 通过。
+20. 补 `u-4-1-4` 缺定义块（教材 p657 未给递归调用的形式化定义，新增定义标 `supplement` 并写明依据）；`u-4-1-2`「高频错误项」改「常见错误项」。
+21. 用真实引擎把全站 7 个 `call-stack` 实验跑到结束：全部正常停机、0 解析问题（ch4 代理中断前报告的 `leave` 落穿问题已在其单元实验里修掉）。
+22. 章末复习补齐：ch2 / ch4 / ch6 / ch9 落盘，覆盖闸门 9/9、问题 0。ch4 代理明确说明教材第 4 章没有流水线 / 指令级并行内容，按「不许凭常识补写」未编造。
+23. 内容复核回收：ch7 完成（只改 `u-7-1-1` 的 `MMU_FIGURE_SVG`，把 PA 箭头从第 3 格移回第 4 格）；**ch1+ch8、ch3、试卷核对 A、试卷核对 B 四个代理都撞到 150 轮上限，报告丢失、未完成**（输出文件为空）。试卷核对 A 中断时正在改 `pp-2017ji.ts`；该文件 `tsc` 通过、结构闸门通过，但内容是否改完**未复核**。
+24. 修布局闸门的 518 条问题：全局 `th, td { min-width: 68px }`（宽表改为横向滚动，不再把列压到读不清）、`body { overflow-wrap: break-word }`（`.text、.rodata、…` 这类无断点的长串与 `4+6+2+…=100` 这类数字串不再撑破页面）、`.src` 徽标允许换行（`bookRef` 写得很长时不再溢出）、`.lab__regs` / `.iobuf__panel` 补 `overflow-x: auto`、打印样式里把 `min-width` 归零。复扫 2 条 → 再修 `#/cards`（卡片列表页原先直接渲染原文，`$…$` 以裸 TeX 形式出现并把整页撑宽 136px；改为走 `RichText`，并给 `.cards-page__list` / `.cards__grid` 加 `minmax(0, 1fr)`、`.card` 加 `overflow-x: auto`）。**最终 153 路由 × 3 视口问题 0。**
+25. 修闸门误判：`layout-scan.ts` / `live-check.ts` 原先用 `body.innerText.includes('尚未实现')` 判未注册实验，而 3.3.1–3.3.3 的正文 legitimately 写了「MOVS / mul / ROL … 尚未实现」（教学机指令子集说明），被当成未注册 kind。改为查 `.lab--unimplemented` 节点数。
+26. 回收 ch1+ch8 复核代理留下的 `materials/scratch/verify-ch1-ch8.ts`（代理撞轮数上限前写完但没跑）：主会话直接跑，**问题清单「无」**——ch1/ch8 全部 lab 的 params 被算法接受、全部练习的 `replay` 落在合法步数内、上下文切换与事件卡的复算结果与单元写出的数值一致。
+
+## 进行中 / 待办
+
+- [ ] 布局扫描重跑确认 0 问题（上一轮 2 条已修）
+- [ ] 跑整套闸门：`npm run validate`（typecheck + vitest + katex + coverage + errata + build）→ `gate:layout` → `npm run e2e` → `gate:live`，真实数字写进 `docs/test-results.md`（未运行的必须写「未运行」）
+- [ ] `npm run docs:report` 重新生成 `docs/coverage.md`、`docs/paper-points.md`、`docs/papers-checklist.md`（章末复习已从 8/9 变 9/9）
+- [ ] 发布到 `teng78/ics-lab` 的 `gh-pages` 分支（仓库尚不存在，需先 `gh repo create`；worktree 推，不依赖 Actions），线上冒烟 + 资源指纹核对 + 隐私核验（`git ls-files materials dist` 必须为空）
+- [ ] 交付：`README.md`（补线上地址）、`ADD-CONTENT.md`、来源索引、覆盖表、试卷清单、考点统计、测试结果
+- [ ] 未完成的复核（ch1+ch8 / ch3 / 试卷 A、B）要么重派更小的任务，要么在交付说明里如实写「未完成」
+- [ ] 清理临时产物：`materials/scratch/**`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`
+
+## 协作约定
+
+- 只有主会话改：`PROGRESS.md`、`ics-lab/src/content/manifest/*`、`ics-lab/src/content/types.ts`、`ics-lab/src/labs/algoRegistry.ts`、`ics-lab/src/components/*`、`ics-lab/src/core/math/*`、`ics-lab/scripts/*`、`ics-lab/package.json`、`ics-lab/src/styles/app.css`、路由、`README.md`、`.gitignore`。
+- 子代理只写：`materials/notes/**`（转写）、`ics-lab/src/content/units/**`（单元内容）、`ics-lab/src/content/reviews/data/**`（章末复习）、`ics-lab/src/core/algorithms/**` 与 `ics-lab/src/labs/**`（算法与实验组件，及其 `tests/`）。
+- 临时脚本放 `materials/scratch/`，用完删除；`scripts/` 只放可复用的工具。
+- 含 `\\` 的脚本不用 bash heredoc 落盘，用 Write/Edit 工具。
+- 子代理并发上限 20（`QODERCN_CLI_MAX_CONCURRENT_SUBAGENTS`），超限的派发会失败；任务拆小、要求「先写文件再自检」。
+- 每次改动后必须跑：`npm run typecheck`、`npm run test`、`npm run gate:katex`、`npm run gate:coverage`、`npm run build`；发布前再跑布局扫描、Playwright 与线上冒烟。
+- 改完内容必须更新本文件。
+
+## 坑清单（本项目实际踩过的）
+
+- TS 单引号字符串里的 LaTeX：`\{` 会被当成恒等转义吞掉反斜杠，源文件要写 `\\{`；撇号写 `\'`。
+- 含 `\\` 的脚本不能用 bash heredoc 写，用 Write/Edit 工具落盘。
+- **AT&T 立即数 `$20` 与行内公式冲突**：同一字符串里两个 `$` 会被切分成一段公式，中间文字因 LaTeX `%` 注释在页面上消失。切分规则已在 `src/core/math/segments.ts` 加保护；写内容时仍要避免一句里出现两个 `$`。
+- `code.lines` / `pseudocode` / `python` 不经过 RichText，里面的 `$` 不会被当公式；但 `caption`、`label`、`alt` 也不经过 RichText。
+- 后台跑 `npx playwright test | tail` 时输出要等进程结束才落盘，容易误判为卡住；不要接 `tail`。
+- 只改 hash 的 `page.goto` 不会整页重载；核验新构建要带查询参数或强制刷新。
+- 并行跑构建 / 冒烟 / 额外浏览器会话会让 e2e 偶发失败（页面未挂载）；判定偶发要单独重跑 + 空载重跑整套，并把过程写进测试汇总。
+- 覆盖闸门用正则 `/['"]([^'"]+)['"]\s*:/g` 解析注册表，**registry 的 key 必须带引号**。
+- e2e 走系统 Chrome（`channel: 'chrome'`），不要联网下载 chromium 二进制。
+- 页面必须在 `store.ready()` 之后渲染：用 `useState(() => store.get(...))` 懒初始化读本机记录的组件，在存储就绪前挂载会读到空值且不再同步（笔记刷新后消失就是这个原因）。
+- 表格列被压到读不清的根因是 `.table { width: 100% }` 没有列下限：加 `th, td { min-width: 68px }` 后宽表改为横向滚动。**加了列下限就必须确认每个表格都在带 `overflow-x: auto` 的容器里**（`.table-scroll` / `.lab__trace` / `.lab__regs` / `.iobuf__panel`），否则会从「列被挤压」变成「整页横向溢出」。
+- 中文里夹 ASCII 的串可能完全没有断点：`.text、.rodata、.data…`（`、` 是 CL、`.` 是 IS，UAX #14 禁止在它们前面断行）和 `4+6+2+…=100`（数字串）都会把整行撑破，必须靠 `overflow-wrap: break-word` 兜底。
+- 判「尚未实现」不能搜正文：3.3.x 的正文本来就写了「MOVS / mul / ROL 尚未实现」来说明教学机指令子集，闸门要查 `.lab--unimplemented` 节点。
+

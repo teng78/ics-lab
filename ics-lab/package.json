@@ -1,0 +1,41 @@
+{
+  "name": "ics-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ICS Lab · 计算机系统实验室（前九章非星标教材 + 八套往年卷）",
+  "scripts": {
+    "dev": "vite --port 4173 --strictPort",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "vitest run",
+    "gate:katex": "vite-node scripts/katex-check.ts",
+    "gate:coverage": "vite-node scripts/coverage-report.ts",
+    "gate:errata": "vite-node scripts/errata-report.ts",
+    "gate:layout": "vite-node scripts/layout-scan.ts",
+    "gate:live": "vite-node scripts/live-check.ts",
+    "scaffold:unit": "vite-node scripts/scaffold-unit.ts",
+    "docs:report": "vite-node scripts/docs-report.ts",
+    "e2e": "playwright test",
+    "validate": "npm run typecheck && npm run test && npm run gate:katex && npm run gate:coverage && npm run gate:errata && npm run build",
+    "gates": "npm run validate"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vite-node": "^2.1.8",
+    "vitest": "^2.1.8"
+  }
+}

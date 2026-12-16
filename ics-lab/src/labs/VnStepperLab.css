@@ -1,0 +1,64 @@
+/* 冯·诺依曼教学机实验的补充样式；颜色一律走 app.css 的 CSS 变量以支持暗色 */
+
+.vn__panel {
+  min-width: 0;
+}
+
+.vn__word {
+  margin-left: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+}
+
+.vn__byte {
+  display: inline-block;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.vn__byte.is-instr {
+  background: var(--accent-soft);
+}
+
+.vn__byte.is-data {
+  background: var(--bg);
+}
+
+.vn__byte.is-fetch {
+  outline: 2px solid var(--accent);
+}
+
+.vn__byte.is-operand {
+  outline: 2px dashed var(--warn);
+}
+
+.vn__byte.is-written {
+  background: var(--warn-bg);
+  font-weight: 700;
+}
+
+.vn__trace table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.vn__trace th,
+.vn__trace td {
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vn__trace tr.is-failed {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.vn__detail {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+}

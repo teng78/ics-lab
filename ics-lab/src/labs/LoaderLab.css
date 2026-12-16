@@ -1,0 +1,80 @@
+/* 装入与执行（5.7）：段表、处理器状态、内存映像、事件 */
+
+.loadlab__segments,
+.loadlab__controls,
+.loadlab__panel,
+.loadlab__step,
+.loadlab__memory,
+.loadlab__fetch {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  overflow-x: auto;
+}
+
+.loadlab__segments h5,
+.loadlab__panel h5,
+.loadlab__step h5,
+.loadlab__memory h5,
+.loadlab__fetch h5 {
+  margin: 0 0 0.3rem;
+}
+
+.loadlab__segments table,
+.loadlab__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.loadlab__segments th,
+.loadlab__segments td,
+.loadlab__panel th,
+.loadlab__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.loadlab__segments tr.is-current,
+.loadlab__panel tr.is-current {
+  background: var(--accent-soft);
+}
+
+.loadlab__state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.loadlab__segment {
+  margin-bottom: 0.6rem;
+}
+
+.loadlab__memory .lab__byte {
+  display: inline-block;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+}
+
+.loadlab__fetch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.loadlab__fetch-row input {
+  margin-left: 0.3rem;
+  font-family: var(--mono);
+}
+
+@media (max-width: 900px) {
+  .loadlab__state {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

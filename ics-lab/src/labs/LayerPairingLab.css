@@ -1,0 +1,106 @@
+/* 抽象层配对实验的补充样式；颜色走 app.css 的 CSS 变量 */
+
+.lp__perspectives {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 0.2rem;
+}
+
+.lp__persp-label {
+  color: var(--fg-soft);
+  font-size: 0.85rem;
+}
+
+.lp__perspectives button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.lp__sees {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+}
+
+.lp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lp__col {
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.lp__list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.3rem 0;
+}
+
+.lp__item {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.2rem 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.lp__item.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lp__item.is-hidden {
+  opacity: 0.45;
+}
+
+.lp__item.is-correct {
+  border-left: 4px solid var(--ok);
+}
+
+.lp__item.is-wrong {
+  border-left: 4px solid var(--bad);
+  background: var(--bad-bg);
+}
+
+.lp__item.is-taken {
+  background: var(--bg-soft);
+}
+
+.lp__pick {
+  flex: 1 1 auto;
+  text-align: left;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.1rem 0.2rem;
+}
+
+.lp__chosen {
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.lp__clear {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .lp__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

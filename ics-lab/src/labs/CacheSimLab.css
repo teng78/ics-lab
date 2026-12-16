@@ -1,0 +1,95 @@
+/* 6.4 cache 模拟：访问序列表 + 行状态表 */
+
+.cache__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+  margin-bottom: 0.3rem;
+}
+
+.cache__panel,
+.cache__predict,
+.cache__editor {
+  margin-top: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+}
+
+.cache__scroll {
+  overflow-x: auto;
+}
+
+.cache__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.cache__table th,
+.cache__table td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cache__table tr.is-current {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.cache__table td.is-hit {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.cache__table td.is-miss {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.cache__dec {
+  color: var(--fg-soft);
+}
+
+.cache__predict-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.cache__predict-row label {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+}
+
+.cache__predict-row label.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cache__notes,
+.cache__stats {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.cache__editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.cache__editor-row input,
+.cache__editor-row select {
+  margin-left: 0.3rem;
+  font-family: var(--mono);
+}

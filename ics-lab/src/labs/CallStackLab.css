@@ -1,0 +1,98 @@
+/* 4.1 过程调用实验：约定对照横幅、展开说明、栈帧与栈槽表。颜色全部走 app.css 的变量，暗色自动跟随。 */
+
+.callstack__banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  color: var(--fg);
+  padding: 0.45rem 0.7rem;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.callstack__banner--ia32 {
+  background: var(--intuition-bg);
+  border-color: var(--accent);
+}
+
+.callstack__warnings {
+  background: var(--warn-bg);
+  border: 1px dashed var(--warn);
+  border-radius: var(--radius);
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.7rem 0.4rem 1.4rem;
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+
+.callstack__panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.callstack__panel h5 {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.callstack__panel h5:first-child {
+  margin-top: 0;
+}
+
+.callstack__panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.callstack__panel th,
+.callstack__panel td {
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.callstack__panel th {
+  color: var(--fg-soft);
+  font-weight: 600;
+}
+
+.callstack__list {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+
+.callstack__list li {
+  margin-bottom: 0.2rem;
+}
+
+.callstack__role {
+  margin-left: 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-size: 0.72rem;
+  padding: 0 0.3rem;
+}
+
+.callstack__expansion {
+  margin: 0.2rem 0 0.2rem 2.2rem;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+}
+
+.callstack__expansion li {
+  margin-bottom: 0.1rem;
+}
+
+.callstack__slot--ret {
+  background: var(--accent-soft);
+}
