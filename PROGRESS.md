@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。本轮实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 753 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**。布局扫描已从 518 条问题降到 2 条并修完，正在重跑确认；e2e / 线上冒烟**本轮尚未重跑**，尚未发布。
+单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。本轮实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 753 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**；布局扫描 153 路由 × 3 视口**问题 0**；e2e 10/10 通过。**已发布**：仓库 `teng78/ics-lab`（`main` 源码 + `gh-pages` 构建产物），线上 <https://teng78.github.io/ics-lab/>，线上冒烟 153 路由**问题 0**、144 个 js/css 指纹与本地 `dist` 一致。剩余未完成项只有内容复核（见「进行中 / 待办」）。
 
 ## 用户硬性规则（每次改动都不得突破）
 
@@ -103,16 +103,19 @@
 24. 修布局闸门的 518 条问题：全局 `th, td { min-width: 68px }`（宽表改为横向滚动，不再把列压到读不清）、`body { overflow-wrap: break-word }`（`.text、.rodata、…` 这类无断点的长串与 `4+6+2+…=100` 这类数字串不再撑破页面）、`.src` 徽标允许换行（`bookRef` 写得很长时不再溢出）、`.lab__regs` / `.iobuf__panel` 补 `overflow-x: auto`、打印样式里把 `min-width` 归零。复扫 2 条 → 再修 `#/cards`（卡片列表页原先直接渲染原文，`$…$` 以裸 TeX 形式出现并把整页撑宽 136px；改为走 `RichText`，并给 `.cards-page__list` / `.cards__grid` 加 `minmax(0, 1fr)`、`.card` 加 `overflow-x: auto`）。**最终 153 路由 × 3 视口问题 0。**
 25. 修闸门误判：`layout-scan.ts` / `live-check.ts` 原先用 `body.innerText.includes('尚未实现')` 判未注册实验，而 3.3.1–3.3.3 的正文 legitimately 写了「MOVS / mul / ROL … 尚未实现」（教学机指令子集说明），被当成未注册 kind。改为查 `.lab--unimplemented` 节点数。
 26. 回收 ch1+ch8 复核代理留下的 `materials/scratch/verify-ch1-ch8.ts`（代理撞轮数上限前写完但没跑）：主会话直接跑，**问题清单「无」**——ch1/ch8 全部 lab 的 params 被算法接受、全部练习的 `replay` 落在合法步数内、上下文切换与事件卡的复算结果与单元写出的数值一致。
+27. 发布：`git init` + 首提 `60fcbbe`（325 个文件，无 `materials/` / `dist` / 二进制）→ `gh repo create teng78/ics-lab --public` 推 `main`；再用 `git worktree add --detach` + `checkout --orphan gh-pages` + `git rm -rf .` 清空后拷入 `dist/` 与 `.nojekyll`，强推 `gh-pages`（206 个文件：`.nojekyll` / `favicon.svg` / `index.html` / `assets/`），随后移除 worktree。Pages 源 = `gh-pages` 根目录，状态 `built`，线上 <https://teng78.github.io/ics-lab/>。
+28. 修 `scripts/live-check.ts` 两处会误判的地方：① 指纹核验原先要求本地 dist 的每个 js/css 都出现在线上首页 HTML 里，而 143 个懒加载分片不在首页里，会全量误报——改为「首页引用的资源必须在本地 dist 存在」+「本地 dist 的每个 js/css 逐个带 `?v=` 与 `Cache-Control: no-cache` 请求线上，必须 200」；② 线上加载比本地慢，原先固定 `waitForTimeout(150)` 会把还没挂载的页面判成「没有 h1」——改为 `waitForSelector('h1', { timeout: 10000 })`。实测：153 路由 · 首页引用 2 个 · 逐个请求 144 个 · **问题 0**。
+29. `npm run docs:report` 重新生成 `docs/coverage.md` / `docs/paper-points.md` / `docs/papers-checklist.md`（125/125 单元 · 8 套卷 · 84 个考点条目，内容与已提交版本一致）。
 
 ## 进行中 / 待办
 
-- [ ] 布局扫描重跑确认 0 问题（上一轮 2 条已修）
-- [ ] 跑整套闸门：`npm run validate`（typecheck + vitest + katex + coverage + errata + build）→ `gate:layout` → `npm run e2e` → `gate:live`，真实数字写进 `docs/test-results.md`（未运行的必须写「未运行」）
-- [ ] `npm run docs:report` 重新生成 `docs/coverage.md`、`docs/paper-points.md`、`docs/papers-checklist.md`（章末复习已从 8/9 变 9/9）
-- [ ] 发布到 `teng78/ics-lab` 的 `gh-pages` 分支（仓库尚不存在，需先 `gh repo create`；worktree 推，不依赖 Actions），线上冒烟 + 资源指纹核对 + 隐私核验（`git ls-files materials dist` 必须为空）
-- [ ] 交付：`README.md`（补线上地址）、`ADD-CONTENT.md`、来源索引、覆盖表、试卷清单、考点统计、测试结果
-- [ ] 未完成的复核（ch1+ch8 / ch3 / 试卷 A、B）要么重派更小的任务，要么在交付说明里如实写「未完成」
-- [ ] 清理临时产物：`materials/scratch/**`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`
+- [x] 布局扫描重跑确认 0 问题
+- [x] 跑整套闸门并把真实数字写进 `docs/test-results.md`（未运行的已显式标注）
+- [x] `npm run docs:report` 重新生成 `docs/coverage.md`、`docs/paper-points.md`、`docs/papers-checklist.md`
+- [x] 发布到 `teng78/ics-lab` 的 `gh-pages` 分支 + 线上冒烟 + 资源指纹核对 + 隐私核验（本地 `git ls-files materials dist` 为空；远端 `gh-pages` 无教材/试卷/笔记文件）
+- [x] 交付：`README.md`（已补线上地址与实际发布命令）、`ics-lab/ADD-CONTENT.md`、来源索引 `docs/sources.md`、覆盖表、试卷清单、考点统计、测试结果
+- [ ] **未完成的复核**（交付说明里如实写「未完成」）：ch1+ch8 逐页对照教材图面、ch3 全章、试卷核对 A / B；`pp-2017ji.ts` 在试卷核对 A 中断时正在被修改，内容是否改完未复核（结构闸门与 `tsc` 通过）。要继续做就拆成更小的任务重派（每任务限定章节/单套卷，要求先写文件再自检）
+- [ ] 清理临时产物：`materials/scratch/**`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`（全部已 gitignore，不影响已发布内容；`materials/` 本体是后续复核要用的本地资料，**不要删**）
 
 ## 协作约定
 
@@ -139,4 +142,8 @@
 - 表格列被压到读不清的根因是 `.table { width: 100% }` 没有列下限：加 `th, td { min-width: 68px }` 后宽表改为横向滚动。**加了列下限就必须确认每个表格都在带 `overflow-x: auto` 的容器里**（`.table-scroll` / `.lab__trace` / `.lab__regs` / `.iobuf__panel`），否则会从「列被挤压」变成「整页横向溢出」。
 - 中文里夹 ASCII 的串可能完全没有断点：`.text、.rodata、.data…`（`、` 是 CL、`.` 是 IS，UAX #14 禁止在它们前面断行）和 `4+6+2+…=100`（数字串）都会把整行撑破，必须靠 `overflow-wrap: break-word` 兜底。
 - 判「尚未实现」不能搜正文：3.3.x 的正文本来就写了「MOVS / mul / ROL 尚未实现」来说明教学机指令子集，闸门要查 `.lab--unimplemented` 节点。
+- 线上冒烟的指纹核验不能只看首页 HTML：懒加载分片（`u-*.js` / `pp-*.js` / `ch*.js`）不在首页里，要逐个带 `?v=` 请求核对是否 200。
+- 线上加载比本地慢，固定 `waitForTimeout` 会把未挂载页面误判成「没有 h1」；改为 `waitForSelector('h1', { timeout })`。
+- 后台命令接 `| tail` 会把输出憋到进程结束才落盘（live-check 那次输出文件一直是空的）；后台跑闸门不要接 `tail`。
+- `gh api` / `git push` 偶发 `EOF` / `TLS connect error`（网络抖动），直接重试即可，不要当成权限或配置问题。
 

@@ -14,7 +14,7 @@
 | 构建 | `npm run build` | 成功（`index` 约 993 kB / gzip 293 kB） |
 | 布局扫描 | `npm run gate:layout` | 153 条路由 × 3 档视口（1440×900 / 1280×720 / 390×844）· **问题 0** |
 | 端到端 | `npm run e2e` | 10/10 通过（`backup` 1 · `learning-records` 2 · `publish-scope` 3 · `unit-3-2-3` 4） |
-| 线上冒烟 | `npm run gate:live` | 未运行（发布后补，见下） |
+| 线上冒烟 | `npm run gate:live` | 基准 `https://teng78.github.io/ics-lab` · 路由 153 条 · 首页引用资源 2 个 + 逐个请求 144 个 js/css（全部 200 且与本地 `dist` 同名）· **问题 0** |
 
 `npm run validate` = typecheck + test + katex + coverage + errata + build，本轮整链通过。
 
@@ -35,7 +35,13 @@
 - `.lab__regs` / `.iobuf__panel` 缺 `overflow-x: auto` → 补上。
 - `#/cards` 列表页直接渲染原文，`$…$` 以裸 TeX 出现并把页面撑宽 136px → 改为走 `RichText`，并给卡片列表加 `minmax(0, 1fr)` 与 `overflow-x: auto`。
 
+## 发布与隐私核验
+
+- 发布：worktree 强推 `gh-pages`（`dist/` + `.nojekyll`），Pages 源 = `gh-pages` 分支根目录，状态 `built`。
+- 线上：<https://teng78.github.io/ics-lab/>（公开，无需登录）。
+- 远端 `gh-pages` 共 206 个文件：`.nojekyll`、`favicon.svg`、`index.html` + `assets/`；无 `materials/`、无 PDF / PNG / 笔记。
+- 本地 `git ls-files materials dist` 输出为空。
+
 ## 未运行 / 未完成
 
-- **线上冒烟（`gate:live`）未运行**：发布到 `gh-pages` 之后补跑，并核对线上资源指纹与本地 `dist` 一致。
 - **内容复核未全部完成**：第 7 章复核完成并改了一处（`u-7-1-1` 的 MMU 图箭头落格）；第 1+8 章、第 3 章、两份试卷核对共 4 个复核代理撞到 150 轮上限，报告丢失。其中第 1+8 章代理留下的复算脚本已由主会话跑完（**问题清单「无」**），但**逐页对照教材图面的部分未完成**；试卷核对代理中断时正在改 `pp-2017ji.ts`，该文件类型检查与结构闸门通过，**内容是否改完未复核**。
