@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。全站内容复核已完成（27 个小范围代理，覆盖第 1–6、8、9 章单元、8 套试卷、9 份章末复习；第 7 章此前已复核）。复核后实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 754 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**、`lint:content` **问题 0 · 提示 3**；布局扫描 153 路由 × 3 视口**问题 0**；e2e 13/13 通过。**线上仍是复核前的构建**：复核改动的 88 个文件与重建的 `dist/` 只在本地，未提交、未推送（仓库 `teng78/ics-lab`，线上 <https://teng78.github.io/ics-lab/>）。
+单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。全站内容复核已完成（27 个小范围代理，覆盖第 1–6、8、9 章单元、8 套试卷、9 份章末复习；第 7 章此前已复核）。复核后实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 754 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**、`lint:content` **问题 0 · 提示 3**；布局扫描 153 路由 × 3 视口**问题 0**；e2e 13/13 通过。**复核后的内容已发布**：仓库 `teng78/ics-lab`（`main` = `db961d2`，`gh-pages` = `9f7349a`），线上 <https://teng78.github.io/ics-lab/>，线上冒烟 153 路由**问题 0**、144 个 js/css 与本地 `dist` 一致。
 
 ## 用户硬性规则（每次改动都不得突破）
 
@@ -113,6 +113,8 @@
 34. 试卷复核代理顺手改了两处页面显示（越界但合理，保留）：`PaperDetailPage` / `PapersPage` 对 `pages = 0` / `pdfPage = 0` 的 `pp-2024` 不再显示「卷面 p0」「0 页」，改为「卷面页码未核实」「无卷面页数（回忆稿）」「无」。
 35. 把两个可复用工具从临时目录搬进仓库：`materials/scratch/audit-lint.ts` → `ics-lab/scripts/content-lint.ts`（`npm run lint:content`）、`materials/scratch/dump-labs.ts` → `ics-lab/scripts/lab-dump.ts`（`npm run dump:labs`，需先起 `npm run preview`）。临时目录随本轮清理删除，这两个工具是复核工作流的一部分，保留。
 36. 复测整套闸门并更新 `ics-lab/docs/test-results.md`（含布局扫描首跑 1 条冷启动偶发、空载重跑为 0 的过程，以及 `gate:live` 本轮未运行的原因）。
+37. 用户授权后发布复核成果：`main` 提交 `db961d2`（93 个文件）→ 推 `origin/main` → `npm run build` → 临时 worktree + `--orphan` 分支拷 `dist/` 与 `.nojekyll` → 强推 `origin/gh-pages`（`9f7349a`，206 个文件，顶层只有 `.nojekyll` / `assets` / `favicon.svg` / `index.html`）→ 移除 worktree 与临时分支。隐私核验：`git ls-files materials dist` 为 0。
+38. 修 `scripts/live-check.ts` 的指纹核验盲区：原先用 `page.goto(BASE + '/')` 读首页 HTML，CDN 缓存的旧 `index.html` 会让新包被误判成「线上资源在本地 dist 里找不到」。改为 `context.request.get(BASE + '/?v=' + stamp, { headers: { 'Cache-Control': 'no-cache' } })`（与逐个请求 js/css 的做法一致）。修后线上冒烟 153 路由**问题 0**。
 
 ## 进行中 / 待办
 
@@ -123,7 +125,7 @@
 - [x] 交付：`README.md`（已补线上地址与实际发布命令）、`ics-lab/ADD-CONTENT.md`、来源索引 `docs/sources.md`、覆盖表、试卷清单、考点统计、测试结果
 - [x] **全站内容复核**（27 个小范围代理，报告在 `materials/notes/audit/*.md`；复核代理明确留下的「未核实」全部保留，未凭常识补写）
 - [x] 清理临时产物：`materials/scratch/**`、`materials/audit-dump/**`、`materials/_tmp_*.txt`、`materials/_tmp_render`、`materials/tmp-render`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`（`materials/` 本体是后续复核要用的本地资料，保留；实验导出可用 `npm run dump:labs` 重新生成）
-- [ ] **复核后的内容尚未发布**：88 个改动文件与重建的 `dist/` 只在本地，未 commit、未 push。要上线需：`git add` 指定文件 → commit → push `main` → `npm run build` → worktree 推 `gh-pages` → `npm run gate:live` → `git ls-files materials dist` 复核为空
+- [x] **复核后的内容已发布**：`main` = `db961d2`，`gh-pages` = `9f7349a`，线上冒烟 153 路由问题 0、144 个 js/css 与本地 `dist` 一致；`git ls-files materials dist` 为空
 
 ## 协作约定
 
@@ -152,6 +154,7 @@
 - 中文里夹 ASCII 的串可能完全没有断点：`.text、.rodata、.data…`（`、` 是 CL、`.` 是 IS，UAX #14 禁止在它们前面断行）和 `4+6+2+…=100`（数字串）都会把整行撑破，必须靠 `overflow-wrap: break-word` 兜底。
 - 判「尚未实现」不能搜正文：3.3.x 的正文本来就写了「MOVS / mul / ROL 尚未实现」来说明教学机指令子集，闸门要查 `.lab--unimplemented` 节点。
 - 线上冒烟的指纹核验不能只看首页 HTML：懒加载分片（`u-*.js` / `pp-*.js` / `ch*.js`）不在首页里，要逐个带 `?v=` 请求核对是否 200。
+- 读线上首页 HTML 本身也要带 `?v=` + `Cache-Control: no-cache`：`page.goto` 拿到的是 CDN 缓存的旧 `index.html`，会把刚发布的包误判成「线上资源在本地 dist 里找不到」。
 - 线上加载比本地慢，固定 `waitForTimeout` 会把未挂载页面误判成「没有 h1」；改为 `waitForSelector('h1', { timeout })`。
 - 后台命令接 `| tail` 会把输出憋到进程结束才落盘（live-check 那次输出文件一直是空的）；后台跑闸门不要接 `tail`。
 - `gh api` / `git push` 偶发 `EOF` / `TLS connect error`（网络抖动），直接重试即可，不要当成权限或配置问题。

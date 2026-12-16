@@ -15,7 +15,7 @@
 | 内容 lint | `npm run lint:content` | 单元 125 · 试卷 8 · 复习 9 · **问题 0 · 提示 3**（3 条提示都是「不写考频 / 不含预测」这类否定句） |
 | 布局扫描 | `npm run gate:layout` | 153 条路由 × 3 档视口（1440×900 / 1280×720 / 390×844）· **问题 0**（首跑在 390×844 的 `#/` 报过一次「没有 h1」，空载单独重跑为 0，判为冷启动偶发） |
 | 端到端 | `npm run e2e` | 13/13 通过（`backup` 1 · `learning-records` 2 · `publish-scope` 3 · `unit-3-1-2` 3 · `unit-3-2-3` 4） |
-| 线上冒烟 | `npm run gate:live` | **未运行**：本轮只改了本地内容与实验组件，没有重新发布，线上仍是复核前的构建 |
+| 线上冒烟 | `npm run gate:live` | 基准 `https://teng78.github.io/ics-lab` · 路由 153 条 · 首页引用资源 2 个 + 逐个请求 144 个 js/css（全部 200 且与本地 `dist` 同名）· **问题 0**（首跑报 2 条指纹不一致，原因是 CDN 缓存的首页 HTML 指向旧包；改为用 `?v=` + `Cache-Control: no-cache` 取首页后为 0） |
 
 `npm run validate` = typecheck + test + katex + coverage + errata + build，本轮整链通过。
 
@@ -39,11 +39,11 @@
 
 ## 发布与隐私核验
 
-- 发布：worktree 强推 `gh-pages`（`dist/` + `.nojekyll`），Pages 源 = `gh-pages` 分支根目录，状态 `built`。
+- 发布：worktree 强推 `gh-pages`（`dist/` + `.nojekyll`），Pages 源 = `gh-pages` 分支根目录。
 - 线上：<https://teng78.github.io/ics-lab/>（公开，无需登录）。
 - 远端 `gh-pages` 共 206 个文件：`.nojekyll`、`favicon.svg`、`index.html` + `assets/`；无 `materials/`、无 PDF / PNG / 笔记。
 - 本地 `git ls-files materials dist` 输出为空。
-- **本轮复核后的内容尚未发布**：线上仍是复核前的构建；复核改动的 88 个文件与重建的 `dist/` 只在本地，未提交、未推送。
+- **复核后的内容已发布**：`main` = `db961d2`（93 个文件），`gh-pages` = `9f7349a`；线上首页引用 `assets/index-CmV4pdNa.js` / `assets/index-C7pJTLb4.css`，与本地 `dist` 一致，线上分片里能查到新增的「改初值 / 设为初值」。
 
 ## 内容复核（全站）
 
@@ -53,6 +53,5 @@
 
 ## 未运行 / 未完成
 
-- 线上冒烟 `gate:live` 本轮未运行（未重新发布）。
 - 复核代理明确留下的「未核实」全部保留，未凭常识补写教材原文；详见各报告。
 - 审计期间渲染的页图与实验导出（`materials/scratch/**`、`materials/audit-dump/**`）已按要求删除；实验导出可用 `npm run dump:labs`（需先起 `npm run preview`）重新生成，页图可用 `scripts/render_pdf_page.py` 重渲染。

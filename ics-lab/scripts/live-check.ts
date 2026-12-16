@@ -90,7 +90,10 @@ async function main(): Promise<void> {
   }
 
   if (localAssets.size > 0) {
-    const html = await page.goto(`${BASE}/`, { waitUntil: 'load' }).then((r) => r?.text() ?? '');
+    const stamp = Date.now();
+    const html = await context.request
+      .get(`${BASE}/?v=${stamp}`, { headers: { 'Cache-Control': 'no-cache' } })
+      .then((r) => r.text());
     const online = new Set<string>();
     for (const match of html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g)) {
       online.add(match[1].replace(/^assets\//, ''));
@@ -99,7 +102,6 @@ async function main(): Promise<void> {
       if (!localAssets.has(name)) problems.push(`线上资源 ${name} 在本地 dist 里找不到（指纹不一致或缓存未刷新）`);
     }
 
-    const stamp = Date.now();
     let checked = 0;
     for (const name of localAssets) {
       if (!name.endsWith('.js') && !name.endsWith('.css')) continue;
