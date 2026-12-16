@@ -8,6 +8,12 @@
 - 范围：9 章 / 36 节 / **125 个学习单元**；往年卷作为独立一章（8 套 · 72 题 · 209 小问）。
 - 学习记录（阅读、练习、错题、卡片、笔记、书签、模拟卷）**只存本机浏览器**，可导出/导入带 `schemaVersion` 的 JSON。
 
+## 线上地址
+
+- 站点：<https://teng78.github.io/ics-lab/>（任何人可直接访问，无需登录）
+- 仓库：<https://github.com/teng78/ics-lab>（公开）
+- Pages 源：`gh-pages` 分支根目录（只放构建产物 + `.nojekyll`，源码在 `main`）
+
 ## 本地启动
 
 固定端口 **4173**（`--strictPort`，被占用会直接报错而不是自动换端口）。
@@ -88,15 +94,19 @@ PROGRESS.md          跨会话账本
 
 ## 发布
 
-静态产物推到 `gh-pages` 分支（不需要 Actions workflow 权限）：
+静态产物推到 `gh-pages` 分支（不需要 Actions workflow 权限），发布后跑 `npm run gate:live` 核验：
 
 ```bash
 npm run build
-git worktree add -B gh-pages ../.gh-pages-tmp
-# 清空该 worktree 后拷入 dist/，并写 .nojekyll
+git worktree add --detach ../.gh-pages-tmp
+git -C ../.gh-pages-tmp checkout --orphan gh-pages
+git -C ../.gh-pages-tmp rm -rf .
+cp -r dist/. ../.gh-pages-tmp/ && touch ../.gh-pages-tmp/.nojekyll
 git -C ../.gh-pages-tmp add -A && git -C ../.gh-pages-tmp commit -m "publish"
-git push -f origin gh-pages
+git -C ../.gh-pages-tmp push -f origin gh-pages
 git worktree remove ../.gh-pages-tmp
+
+LIVE_BASE=https://teng78.github.io/ics-lab/ DIST_DIR=dist npm run gate:live
 ```
 
 ## 隐私边界

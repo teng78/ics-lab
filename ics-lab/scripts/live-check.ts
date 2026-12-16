@@ -6,6 +6,10 @@
  *
  * 抓：缺 h1、公式渲染失败、出现「尚未实现」、坏引用（指向不存在的单元 / 试卷）、
  *     整页横向溢出、控制台报错、线上资源与本地 dist 指纹不一致。
+ *
+ * 指纹核验方式：线上首页引用的资源必须在本地 dist 里存在；本地 dist 的每个 js/css
+ * 都必须能在线上取到（200）。懒加载分片不出现在首页 HTML 里，所以逐个请求核对，
+ * 而不是只比对首页文本。
  */
 
 import { readdirSync } from 'node:fs';
@@ -62,7 +66,7 @@ async function main(): Promise<void> {
       problems.push(`${route}：HTTP ${response.status()}`);
       continue;
     }
-    await page.waitForTimeout(150);
+    await page.waitForSelector('h1', { timeout: 10000 }).catch(() => undefined);
 
     const result = await page.evaluate(() => {
       const doc = document.documentElement;
@@ -94,13 +98,21 @@ async function main(): Promise<void> {
     for (const name of online) {
       if (!localAssets.has(name)) problems.push(`线上资源 ${name} 在本地 dist 里找不到（指纹不一致或缓存未刷新）`);
     }
+
+    const stamp = Date.now();
+    let checked = 0;
     for (const name of localAssets) {
-      if (name.endsWith('.js') || name.endsWith('.css')) {
-        if (!online.has(name) && !html.includes(name)) {
-          problems.push(`本地 dist 资源 ${name} 没有出现在线上首页`);
-        }
+      if (!name.endsWith('.js') && !name.endsWith('.css')) continue;
+      const response = await context.request.get(`${BASE}/assets/${name}?v=${stamp}`, {
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      checked += 1;
+      if (response.status() !== 200) {
+        problems.push(`本地 dist 资源 ${name} 线上取不到（HTTP ${response.status()}）`);
       }
+      await response.dispose();
     }
+    console.log(`指纹核验：首页引用 ${online.size} 个 · 逐个请求 ${checked} 个 js/css`);
   }
 
   await browser.close();
