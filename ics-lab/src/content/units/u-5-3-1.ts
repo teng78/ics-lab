@@ -141,7 +141,7 @@ const content: UnitContent = {
     {
       kind: 'code',
       lang: 'c',
-      caption: 'ELF 符号表每个表项的数据结构（教材 p1048）',
+      caption: 'ELF 符号表每个表项的数据结构（教材 p1047）',
       lines: [
         'typedef struct {',
         '    Elf32_Word     st_name;',
@@ -152,7 +152,7 @@ const content: UnitContent = {
         '    Elf32_Half     st_shndx;',
         '} Elf32_Sym;',
       ],
-      source: { tag: 'textbook', page: 1048 },
+      source: { tag: 'textbook', page: 1047 },
     },
     {
       kind: 'p',
@@ -188,9 +188,9 @@ const content: UnitContent = {
       lines: [
         '#define ELF32_ST_BIND(info)        (((info)>>4)',
         '#define ELF32_ST_TYPE(info)        (((info)&0xf)',
-        '#define ELF32_ST_INFO(bind,type)   (((bind)<<4)+((type)&0xf)',
+        '#define ELF32_ST_INFO(bind,type)   (((bind)<<4)+((type)&0xf))',
       ],
-      note: '扫描件上这三行宏的右括号不完整，此处按卷面原样转写，括号配对情况未核实。',
+      note: '已按 p1048 页图逐字核对：前两行右括号各缺一个（卷面如此），第三行括号配对完整；此处按卷面原样转写。',
       source: { tag: 'textbook', page: 1048 },
     },
     {

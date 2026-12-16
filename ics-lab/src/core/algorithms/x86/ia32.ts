@@ -593,7 +593,10 @@ function execute(state: MachineState, ins: Instruction): ExecResult {
       traces.push({ ...resolved.trace, role: 'src' });
       const esp = (state.regs.ESP - 4) >>> 0;
       state.regs.ESP = esp;
+      const before = readMem(state, esp, 4);
       writeMem(state, esp, 4, resolved.value);
+      const after = readMem(state, esp, 4);
+      writes.push({ kind: 'mem', addr: esp, size: 4, before, after });
       writes.push({ kind: 'reg', reg: 'ESP', bits: 32, size: 4, before: (esp + 4) >>> 0, after: esp });
       notes.push(`压栈：ESP ← ESP − 4，M[0x${esp.toString(16).toUpperCase()}] ← 0x${resolved.value.toString(16).toUpperCase()}`);
       return { operands: traces, reads, writes, notes };

@@ -100,7 +100,7 @@ const content: UnitContent = {
       lines: [
         'movw  %ax, %dx        # R[dx] ← R[ax]，字',
         'salw  $2, %ax         # R[ax] ← R[ax] << 2，字',
-        'addl  %edx, %eax      # R[ax] ← R[ax] + R[dx]，字',
+        'addl  %dx, %ax         # R[ax] ← R[ax] + R[dx]，字',
         'sarw  $1, %ax         # R[ax] ← R[ax] >> 1，字',
       ],
       source: { tag: 'textbook', page: 480, bookRef: '例 3.9' },
@@ -121,7 +121,7 @@ const content: UnitContent = {
       marks: [
         'short 是带符号整数，所以左移用 salw、右移用 sarw，而不是 shlw / shrw。',
         'SAL 与 SHL 的操作完全一样，差别只在 OF 是否按「移位前后符号位是否变化」设置。',
-        '教材 p480 该段第 3 行印作 `addl %edx, %eax`，注释标为「字」；两者位宽标注不一致，此处按原样转写（未核实是否为 addw）。',
+        '教材 p480 该段第 3 行印作 `addl %dx, %ax`：指令后缀 l 与操作数 %dx / %ax 以及注释「字」的位宽不一致，此处按教材原样转写（未核实教材是否应为 addw）。',
       ],
       source: { tag: 'textbook', page: 480, bookRef: '例 3.9' },
     },

@@ -1,8 +1,8 @@
 import type { UnitContent } from '../types';
 
 /**
- * 9.2.4 C标准I/O库函数（教材 PDF p1910–p1915；图 9.7 在 p1911，图 9.8 在 p1912，
- * 图 9.9 在 p1913，图 9.10 在 p1914–p1915）。
+ * 9.2.4 C标准I/O库函数（教材 PDF p1910–p1915；图 9.7 在 p1911，图 9.8 的图面在 p1911 底部、
+ * 图注在 p1912 顶部，图 9.9 在 p1913，图 9.10 在 p1914–p1915）。
  * 第一个 block 是考点速览；图 9.7 / 图 9.8 按教材图面重绘为 SVG（不含外层 <svg>）。
  * 实验用 io-buffer（bufferSize 16 / chunk 16 / deviceBytes 40），params 与 u-9-2-3 的不同。
  */
@@ -64,7 +64,7 @@ const FIG_97_SVG = `
 </g>
 `;
 
-/** 图 9.8 输出流缓冲区的工作原理（按教材 p1912 图面重绘）。 */
+/** 图 9.8 输出流缓冲区的工作原理（按教材 p1911 底部图面重绘）。 */
 const FIG_98_SVG = `
 <defs>
   <marker id="arw924c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -243,11 +243,11 @@ const content: UnitContent = {
     {
       kind: 'figure',
       id: 'fig-9-8',
-      caption: '图 9.8 输出流缓冲区的工作原理（按教材图面重绘）',
+      caption: '图 9.8 输出流缓冲区的工作原理（按教材 p1911 底部 / p1912 顶部的跨页图重绘）',
       viewBox: '0 0 680 312',
       svg: FIG_98_SVG,
       alt: '上方一条标「输出流缓冲」的横条被分成两段：左段「已写部分」、右段「未写部分」；未写部分内部有一条双向箭头标注 (fp)->cnt（未写部分宽度）；横条下方有两个向上的箭头，(fp)->base 指向缓冲区起始位置（横条最左端），(fp)->ptr 指向「已写部分」与「未写部分」的分界。右侧一条向下的箭头标注「输出 / 一次性写回文件中」，从上方缓冲指向下方的横条。下方一条标「fd 文件对应的字节流」的横条被分成三段，从左到右依次是「已出缓冲并写入 fd」「已写部分」「未写部分」；一个向上的箭头标注「文件当前指针」，指向「已出缓冲并写入 fd」与「已写部分」的分界。',
-      source: { tag: 'textbook', page: 1912, bookRef: '图 9.8' },
+      source: { tag: 'textbook', page: 1911, bookRef: '图 9.8' },
     },
     {
       kind: 'code',

@@ -959,7 +959,6 @@ const review: ChapterReview = {
         'pp-2023a-Q4-1',
         'pp-2023a-Q4-2',
         'pp-2023a-Q4-3',
-        'pp-2023a-Q6-6',
       ],
       source: {
         tag: 'exam',

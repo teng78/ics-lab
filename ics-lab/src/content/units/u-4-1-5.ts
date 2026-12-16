@@ -23,11 +23,11 @@ const mainFrameSvg = `
   <rect x="150" y="94" width="230" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
   <text x="265" y="112" text-anchor="middle">局部变量 a = 1</text>
   <rect x="150" y="122" width="230" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <rect x="150" y="122" width="78" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="189" y="140" text-anchor="middle">b = 1</text>
-  <rect x="228" y="122" width="92" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="274" y="140" text-anchor="middle">c = −1</text>
-  <rect x="320" y="122" width="60" height="28" fill="url(#hatch415)" stroke="#94a3b8"></rect>
+  <rect x="150" y="122" width="115" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="207" y="140" text-anchor="middle">b = 1</text>
+  <rect x="265" y="122" width="58" height="28" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="294" y="140" text-anchor="middle">c = −1</text>
+  <rect x="323" y="122" width="57" height="28" fill="url(#hatch415)" stroke="#94a3b8"></rect>
   <rect x="150" y="150" width="230" height="28" fill="#dcfce7" stroke="#94a3b8"></rect>
   <text x="265" y="168" text-anchor="middle">局部变量 d</text>
   <rect x="150" y="178" width="230" height="24" fill="#f1f5f9" stroke="#94a3b8"></rect>
@@ -48,8 +48,8 @@ const mainFrameSvg = `
 <text x="142" y="220" font-size="11" fill="#334155" text-anchor="end">+4</text>
 <line x1="98" y1="70" x2="144" y2="70" stroke="#475569" stroke-width="1.5" marker-end="url(#arw415)"></line>
 <text x="92" y="74" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
-<line x1="98" y1="244" x2="144" y2="244" stroke="#475569" stroke-width="1.5" marker-end="url(#arw415)"></line>
-<text x="92" y="248" font-size="12" fill="#0f172a" text-anchor="end">ESP</text>
+<line x1="98" y1="258" x2="144" y2="258" stroke="#475569" stroke-width="1.5" marker-end="url(#arw415)"></line>
+<text x="92" y="262" font-size="12" fill="#0f172a" text-anchor="end">ESP</text>
 <path d="M386 22 h8 v48 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
 <text x="402" y="50" font-size="11" fill="#0f172a">调用过程栈帧</text>
 <path d="M386 70 h8 v216 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
@@ -90,7 +90,7 @@ const content: UnitContent = {
         '见到「画栈帧 / 标出变量位置」→ 先读序言定边界：`push %ebp` → `mov %esp,%ebp` → `sub $n,%esp`；再把每条 `movl $imm, k(%esp)` 的 k 与变量对上号。',
         '例 4.2 的四个偏移要背下来：a 在 R[esp]+0x1c、b 在 R[esp]+0x1a、c 在 R[esp]+0x19、d 在 R[esp]+0x14；printf 的两个入口参数在 R[esp]（格式串首地址 0x8048520）与 R[esp]+4（d）。',
         '易错：`char c=-1` 参与比较时先符号扩展成全 1；与 `unsigned int` 比较按无符号比（c > a，d = 0），与 `unsigned short` 比较时两者都提升为 int 按带符号比（b > c，d = 1）。',
-        '易错：`setb` / `setg` 只写 AL，必须紧跟一条 `movzbl %al,%eax` 才能当 32 位结果用；教材第 13、14 行正是这一对。',
+        '易错：`setb` / `setg` 只写 AL，必须紧跟一条 `movzbl %al,%eax` 才能当 32 位结果用；教材第 12、13 行（第 22、23 行同理）正是这一对。',
       ],
       source: { tag: 'textbook', page: 659, bookRef: '4.1.5 非静态局部变量的存储分配' },
     },
@@ -122,9 +122,9 @@ const content: UnitContent = {
       caption: '表 4.1.5-1 func() 的入口参数与非静态局部变量实测地址（IA-32+Linux+GCC）',
       head: ['对象', '类别', '实测地址', '相对关系'],
       rows: [
-        ['param1', '入口参数', '0xffff2b50', '三者中最大'],
-        ['param2', '入口参数', '0xffff2b54', '比 param1 小 4'],
-        ['param3', '入口参数', '0xffff2b58', '比 param2 小 4'],
+        ['param1', '入口参数', '0xffff2b50', '三者中最小'],
+        ['param2', '入口参数', '0xffff2b54', '比 param1 大 4'],
+        ['param3', '入口参数', '0xffff2b58', '比 param2 大 4'],
         ['var1', '非静态局部变量', '0xffff2b34', '比 param1 小 0x1c'],
         ['var2', '非静态局部变量', '0xffff2b38', '比 var1 大 4'],
         ['var3', '非静态局部变量', '0xffff2b3c', '比 var2 大 4'],
@@ -209,7 +209,7 @@ const content: UnitContent = {
         ['printf 第 1 个入口参数（格式串首地址）', 'R[esp]', '第 17、27 行 movl $0x8048520,(%esp)', '4'],
         ['返回地址', 'R[esp]−4', '第 18、28 行 call 压栈', '4'],
       ],
-      note: 'a、b、c、d 四个变量共占 R[esp]+0x14 ~ R[esp]+0x1f 这 12 字节，其中 R[esp]+0x18、R[esp]+0x1b 等字节是填充。偏移量相对的是执行完第 5 行 subl $0x20,%esp 之后的 R[esp]。',
+      note: 'a、b、c、d 四个变量共占 R[esp]+0x14 ~ R[esp]+0x1f 这 12 字节：d 占 +0x14～+0x17、c 占 +0x19、b 占 +0x1a～+0x1b、a 占 +0x1c～+0x1f，只有 R[esp]+0x18 这 1 字节是填充（图 4.12 里的斜线格）。偏移量相对的是执行完第 5 行 subl $0x20,%esp 之后的 R[esp]。',
       source: { tag: 'textbook', page: 661, bookRef: '例 4.2 解答①②③' },
     },
     {
@@ -218,7 +218,7 @@ const content: UnitContent = {
       caption: '图 4.12 main 栈帧中的内容（按教材图面重绘）',
       viewBox: '0 0 560 340',
       svg: mainFrameSvg,
-      alt: '一列自上而下地址递减的存储单元：最上面是省略号，右侧方括号标为「调用过程栈帧」；第二格图面未印文字，左侧 EBP 箭头指向它与下一格的分界线；第三格是省略号；第四格「局部变量 a = 1」，左侧标 +0x1c；第五格被分成三段，依次是「b = 1」「c = −1」和一段斜线填充，左侧标 +0x18；第六格「局部变量 d」，左侧标 +0x14；第七格是省略号，左侧标 +8；第八格「入口参数 d」，左侧标 +4；第九格「字符串 "%d\\n" 首地址 0x8048520」，左侧 ESP 箭头指向这一格；第十格「返回地址」；最下面是省略号。右侧第二个方括号「main 的栈帧」覆盖第三格到第十格。',
+      alt: '一列自上而下地址递减的存储单元：最上面是省略号，右侧方括号标为「调用过程栈帧」；第二格图面未印文字，左侧 EBP 箭头指向它与下一格的分界线；第三格是省略号；第四格「局部变量 a = 1」，左侧标 +0x1c；第五格被分成三段，依次是「b = 1」「c = −1」和一段斜线填充，左侧标 +0x18；第六格「局部变量 d」，左侧标 +0x14；第七格是省略号，左侧标 +8；第八格「入口参数 d」，左侧标 +4；第九格「字符串 "%d\\n" 首地址 0x8048520」，左侧 ESP 箭头指向这一格的下沿（与第十格「返回地址」之间的分界线）；第十格「返回地址」；最下面是省略号。右侧第二个方括号「main 的栈帧」覆盖第三格到第十格。',
       source: { tag: 'textbook', page: 662, bookRef: '图 4.12' },
     },
     {

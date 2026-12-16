@@ -49,13 +49,13 @@ const callerTestFramesSvg = `
   <rect x="70" y="30" width="240" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
   <text x="190" y="46" text-anchor="middle">d = 4</text>
   <rect x="70" y="54" width="240" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <rect x="70" y="54" width="70" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="105" y="70" text-anchor="middle">c = 3</text>
-  <rect x="140" y="54" width="70" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="175" y="70" text-anchor="middle">b = 2</text>
-  <rect x="210" y="54" width="50" height="24" fill="url(#hatch416)" stroke="#94a3b8"></rect>
-  <rect x="260" y="54" width="50" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="285" y="70" text-anchor="middle">a = 1</text>
+  <rect x="70" y="54" width="100" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="120" y="70" text-anchor="middle">c = 3</text>
+  <rect x="170" y="54" width="72" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="206" y="70" text-anchor="middle">b = 2</text>
+  <rect x="242" y="54" width="30" height="24" fill="url(#hatch416)" stroke="#94a3b8"></rect>
+  <rect x="272" y="54" width="38" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="291" y="70" text-anchor="middle">a = 1</text>
   <rect x="70" y="78" width="240" height="24" fill="#fef3c7" stroke="#94a3b8"></rect>
   <text x="190" y="94" text-anchor="middle">参数 8 = &amp;d</text>
   <rect x="70" y="102" width="240" height="24" fill="#fef3c7" stroke="#94a3b8"></rect>
@@ -66,13 +66,13 @@ const callerTestFramesSvg = `
   <rect x="400" y="30" width="240" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
   <text x="520" y="46" text-anchor="middle">d = 8</text>
   <rect x="400" y="54" width="240" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <rect x="400" y="54" width="70" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="435" y="70" text-anchor="middle">c = 6</text>
-  <rect x="470" y="54" width="70" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="505" y="70" text-anchor="middle">b = 4</text>
-  <rect x="540" y="54" width="50" height="24" fill="url(#hatch416)" stroke="#94a3b8"></rect>
-  <rect x="590" y="54" width="50" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
-  <text x="615" y="70" text-anchor="middle">a = 2</text>
+  <rect x="400" y="54" width="100" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="450" y="70" text-anchor="middle">c = 6</text>
+  <rect x="500" y="54" width="72" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="536" y="70" text-anchor="middle">b = 4</text>
+  <rect x="572" y="54" width="30" height="24" fill="url(#hatch416)" stroke="#94a3b8"></rect>
+  <rect x="602" y="54" width="38" height="24" fill="#dbeafe" stroke="#94a3b8"></rect>
+  <text x="621" y="70" text-anchor="middle">a = 2</text>
   <rect x="400" y="78" width="240" height="24" fill="#fef3c7" stroke="#94a3b8"></rect>
   <text x="520" y="94" text-anchor="middle">参数 8 = &amp;d</text>
   <rect x="400" y="102" width="240" height="24" fill="#fef3c7" stroke="#94a3b8"></rect>
@@ -669,21 +669,22 @@ const content: UnitContent = {
         kind: 'numeric',
         level: 2,
         prompt:
-          '例 4.5 中 `double a = 10;`。a 的 64 位机器数按字节序列为 40H、24H、00H、00H、00H、00H、00H、00H。把这 8 个字节按小端读成两个 32 位数后，高 32 位对应的十进制值是多少？',
+          '例 4.5 中 `double a = 10;`。a 的 64 位机器数为 0 100 0000 0010 0100 0000…，教材 p666 给出的字节序列为 40H、24H、00H、00H、00H、00H、00H、00H。这 64 位机器数的高 32 位对应的十进制值是多少？',
         answer: '1076101120',
         accepted: ['1076101120', '1 076 101 120', '0x40240000'],
         unit: '十进制无符号整数',
         hints: [
-          '小端方式下高 32 位由字节 40H、24H、00H、00H 组成，按小端拼成 0x40240000。',
+          '64 位机器数写成十六进制是 0x4024000000000000，高 32 位就是前 8 个十六进制数字 0x40240000。',
           '教材 p666 给出的结论：高 32 位的值为 1 076 101 120，低 32 位的值为 0。',
+          '注意教材的字节序列是自高地址向低地址列的（40H、24H 在高地址）；按小端内存顺序反过来才是 00H、…、24H、40H，别把它当成低地址在前的内存序列去拼 32 位数。',
         ],
         solution: [
           '10 = 1010B = 1.01B × 2^3，故 s = 0、e = 1023 + 3 = 100 0000 0010B、f = 0100 0…0B。',
-          '64 位机器数为 0 100 0000 0010 0100 0000…，十六进制字节序列为 40H、24H、00H、00H、00H、00H、00H、00H。',
-          '按小端把前 4 个字节拼成 32 位数：0x40240000 = 1 076 101 120。',
-          '后 4 个字节拼成 0x00000000 = 0，这就是 IA-32 上 printf 用 "%d" 读到 0 的原因。',
+          '64 位机器数为 0 100 0000 0010 0100 0000…，即 0x4024000000000000；教材 p666 把它的字节序列写成 40H、24H、00H、00H、00H、00H、00H、00H（自高地址向低地址）。',
+          '高 32 位 = 0x40240000 = 1 076 101 120，低 32 位 = 0x00000000 = 0。',
+          '因为 IA-32 是小端方式，a 的高位部分在栈中的高地址、低位部分在低地址，printf 用 "%d" 从 R[ebp]+12 起读 4 字节，读到的正是低 32 位 0，所以打印 a=0。',
         ],
-        keyStep: '小端下高 32 位 = 0x40240000 = 1076101120',
+        keyStep: '高 32 位 = 0x40240000 = 1076101120',
         source: { tag: 'original' },
       },
     },

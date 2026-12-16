@@ -58,8 +58,8 @@ const content: UnitContent = {
     {
       kind: 'code',
       lang: 'text',
-      caption: '启动可执行文件 test 的命令行',
-      lines: ['$ ./test'],
+      caption: '启动可执行文件 test 的命令行（教材 p1177 印面的提示符为 linux>）',
+      lines: ['linux> ./test'],
       source: { tag: 'textbook', page: 1177 },
     },
     {

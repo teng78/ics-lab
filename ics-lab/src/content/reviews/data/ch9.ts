@@ -170,11 +170,11 @@ const review: ChapterReview = {
       kind: 'example',
       id: 'ex-rev9-filecopy',
       label: '例 R9-1 同一个文件拷贝的两种写法，系统调用次数差多少',
-      text: '例 9.2 用两种方式实现 filecopy：一种用 C 标准 I/O 库函数 getc() / putc() 逐字符拷贝，另一种直接用系统级 I/O 函数 read() / write() 配合缓冲区。问两种写法各要发起多少次系统调用。',
+      text: '例 9.2 用两种方式实现 filecopy：方式一用 C 标准 I/O 库函数 getc() / putc() 逐字符拷贝，方式二直接用系统级 I/O 函数 read() / write()，每次只读写一个字符。问两种写法各要发起多少次系统调用。',
       steps: [
-        'getc() / putc() 版本：缓冲区空时由 _fillbuf() 发起一次 read 系统调用读入最多 BUFSIZ = 1024 字节，缓冲区满时由 _flushbuf() 发起一次 write 系统调用；按字符循环时每处理一个字符都可能触发一次底层调用，教材给出的口径是 2n 次系统调用（n 为字符数）。',
-        'read() / write() 版本：每次 read() 尽量读满缓冲区，文件小于 1024 字节时只需要 1 次 read 加 1 次 write，共 2 次系统调用。',
-        '结论：差别来自「库函数把多次小读写合并成一次大读写」，也就是流缓冲区的作用；判断题里要先问「这次调用最终发起几次系统调用」，而不是「调用了几次库函数」。',
+        '方式一（getc() / putc() 版本）：缓冲区空时由 _fillbuf() 通过 read 系统调用把最多 BUFSIZ = 1024 个字符一次读入流缓冲区，以后每次读字符都可直接从流缓冲区读入，无须再调用 read()；因此若输入文件长度小于 1024 字节，read 和 write 系统调用都仅需 1 次，共 2 次系统调用。',
+        '方式二（read() / write() 版本）：每次调用 read() 和 write() 都只读写一个字符，因此当文件长度为 n 字节时共需执行 2n 次系统调用。',
+        '结论：方式二的系统调用次数更多；差别来自「库函数把多次小读写合并成一次大读写」，也就是流缓冲区的作用。判断题里要先问「这次调用最终发起几次系统调用」，而不是「调用了几次库函数」。',
       ],
       marks: [
         '一次系统级 I/O 函数调用 = 一次系统调用；库函数调用次数不等于系统调用次数。',
@@ -548,7 +548,7 @@ const review: ChapterReview = {
         '动态加载器依次加载 hello 依赖的动态库文件并进行加载时动态链接，此时初始化 hello 进程中的 GOT 表项；完成后跳转到 hello 的入口函数 _start() 的第一条指令；由于加载器并未把 hello 文件从外存读入主存，取指令时会再发生一次页故障。',
         '_start() 属于 C 语言运行时环境的一部分（在标准库 libc 中定义），它调用 __libc_start_main()，后者完成一系列初始化工作后调用 main()。',
         'main() 调用 printf() 时采用延迟绑定：调用跳到对应的 PLT 表项 printf@plt（桩函数），桩函数跳到对应 GOT 表项所指的位置；初次调用时该 GOT 表项默认指向 PLT[0]，PLT[0] 跳到位于 GOT[2] 的延迟绑定函数 _dl_runtime_resolve()；后者取得 printf 的实际地址并写入对应的 GOT 表项，完成后跳转到 printf 执行。',
-        'printf() 最终调用系统级 I/O 函数 write(1, "Hello world!\\n", 13) 触发 write 系统调用，处理过程与 read 类似，但调用 sys_write() 而不是 sys_read()；sys_write() 用 fd = 1 查打开文件描述符表得到 stdout 的文件表项，再调用 vfs_write()；vfs_write() 发现该文件表项关联 /dev/tty，最终调用 tty_write() 把字符串显示在当前终端上；之后依次从 tty_write()、vfs_write() 和 sys_write() 中返回，sys_write() 返回 13，系统调用处理函数把 13 设置到 EAX。',
+        'printf() 最终调用系统级 I/O 函数 write(1, "Hello world！\\n", 13) 触发 write 系统调用，处理过程与 read 类似，但调用 sys_write() 而不是 sys_read()；sys_write() 用 fd = 1 查打开文件描述符表得到 stdout 的文件表项，再调用 vfs_write()；vfs_write() 发现该文件表项关联 /dev/tty，最终调用 tty_write() 把字符串显示在当前终端上；之后依次从 tty_write()、vfs_write() 和 sys_write() 中返回，sys_write() 返回 13，系统调用处理函数把 13 设置到 EAX。',
         'main() 返回 __libc_start_main 后调用 exit()，exit() 最终调用 exit_group 系统调用：回收当前进程的所有资源（进程控制块、虚拟地址空间相关的页表和数据结构、打开的文件等），唤醒父进程 shell 并通知其子进程已结束，最后调用 schedule() 调度一个新进程执行；shell 从 wait 系统调用返回，再次输出命令行提示符并调用 fgets(buf, 80, stdin) 等待新的命令。',
       ],
       source: { tag: 'textbook', page: 2095, bookRef: '9.5.5 hello进程的加载和执行（p2095–p2097）' },
@@ -671,9 +671,9 @@ const review: ChapterReview = {
         {
           item: '库函数调用次数与系统调用次数',
           condition: '例 9.2 的两种 filecopy 写法',
-          algorithm: 'getc / putc 版本按字符循环，共 2n 次系统调用；read / write 版本每次读满缓冲区，文件小于 1024 字节时只有 1 次 read 加 1 次 write',
-          complexity: '2n 次 对 2 次',
-          pitfall: '把「库函数调用次数」当成「系统调用次数」',
+          algorithm: '方式一（getc / putc）第一次通过 read 系统调用把最多 1024 个字符一次读入流缓冲区，输入文件小于 1024 字节时 read 与 write 各 1 次；方式二（read / write）每次只读写一个字符，文件长度 n 字节时共 2n 次系统调用',
+          complexity: '方式一 2 次 对 方式二 2n 次',
+          pitfall: '把「库函数调用次数」当成「系统调用次数」；把两种方式的次数记反（教材明确「方式二的系统调用次数更多」）',
         },
         {
           item: 'I/O 子系统的分层',
@@ -910,7 +910,7 @@ const review: ChapterReview = {
         {
           item: 'hello 的输出链与返回值',
           condition: 'printf 最终调用系统级 I/O 函数 write',
-          algorithm: 'write(1, "Hello world!\\n", 13) → write 系统调用 → sys_write()（不是 sys_read()）→ 用 fd = 1 查打开文件描述符表得 stdout 文件表项 → vfs_write() → /dev/tty → tty_write() 显示 → 依次返回，sys_write() 返回 13 并写入 EAX',
+          algorithm: 'write(1, "Hello world！\\n", 13) → write 系统调用 → sys_write()（不是 sys_read()）→ 用 fd = 1 查打开文件描述符表得 stdout 文件表项 → vfs_write() → /dev/tty → tty_write() 显示 → 依次返回，sys_write() 返回 13 并写入 EAX',
           complexity: '长度 13 = 12 个可见字符 + 1 个换行符',
           pitfall: '把 sys_write 写成 sys_read；把长度说成 12',
         },
@@ -952,7 +952,7 @@ const review: ChapterReview = {
       intermediates: [
         '系统调用号：IA-32+Linux 中 read 为 3、write 为 4；系统调用号放在 EAX，返回值也写回 EAX。',
         'sys_read() / sys_write() 用 fd 查当前进程的打开文件描述符表（fd = 0 是 stdin、fd = 1 是 stdout），再调 vfs_read() / vfs_write()，发现关联 /dev/tty 后调 tty_read() / tty_write()。',
-        'hello 输出长度：write(1, "Hello world!\\n", 13) 中 13 = 12 个可见字符 + 1 个换行符，sys_write() 的返回值也是 13；9.5.3 中 sys_read() 返回 8（"./hello" 7 个字符 + 回车）。',
+        'hello 输出长度：write(1, "Hello world！\\n", 13) 中 13 = 12 个可见字符 + 1 个换行符，sys_write() 的返回值也是 13；9.5.3 中 sys_read() 返回 8（"./hello" 7 个字符 + 回车）。',
       ],
       pitfalls: [
         '把系统调用服务例程（sys_read / sys_write）排在系统调用处理程序（system_call）之前。',

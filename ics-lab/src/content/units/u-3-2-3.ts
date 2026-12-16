@@ -77,7 +77,7 @@ const content: UnitContent = {
       id: 'def-offset-addressing',
       label: '定义 3.2.3-2 偏移寻址（变址 / 基址 / 相对）',
       text: '变址寻址、基址寻址和相对寻址非常类似，都是把某个寄存器的内容与一个形式地址相加生成有效地址，统称偏移寻址。变址寻址中形式地址 A 是基准地址，变址寄存器 I 存偏移量；基址寻址中基址寄存器 B 给出基准地址，形式地址 A 是偏移量；相对寻址的基准地址隐含由 PC 给出。',
-      source: { tag: 'textbook', page: 409 },
+      source: { tag: 'textbook', page: 410 },
     },
     {
       kind: 'formula',
@@ -259,7 +259,7 @@ const content: UnitContent = {
         level: 2,
         prompt: '已知 EBX = 0x1000、ECX = 3，指令中的存储器操作数写作 `0x10(%ebx,%ecx,2)`。求有效地址（十六进制）。',
         answer: '0x1016',
-        accepted: ['0x1016', '4122'],
+        accepted: ['0x1016', '4118'],
         unit: '字节地址（段内偏移）',
         hints: ['EA = (B) + (I) × S + A。', 'S = 2，A = 0x10 = 16。'],
         solution: [

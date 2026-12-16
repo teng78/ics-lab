@@ -425,7 +425,7 @@ const content: UnitContent = {
           { label: 'C', text: 'gcc -static -o myfunc func.o libx.a libz.a liby.a' },
           { label: 'D', text: 'gcc -static -o myfunc func.o libz.a libx.a liby.a' },
         ],
-        answer: 'ABC',
+        answer: 'A,B,C',
         hints: ['准则：每个库成员中的外部引用符号，命令行中至少有一个包含其定义的静态库排在它后面。', 'libx.a 引用 libz.a，所以 libz.a 必须在 libx.a 之后。'],
         solution: [
           '约束只有一条：libx.a 的成员引用 libz.a 中的符号 → libz.a 必须排在 libx.a 之后。',

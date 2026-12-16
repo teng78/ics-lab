@@ -75,7 +75,12 @@ const review: ChapterReview = {
         '见到「三地址 / 二地址 / 一地址 / 零地址」→ 按指令中显式给出的地址码个数分，不按实际操作数个数分。',
         '见到累加器型 / 栈型 → 栈型的操作数来自栈顶和（或）次栈顶，是零地址或一地址，指令字短但不灵活。',
       ],
-      source: { tag: 'textbook', page: 357, bookRef: '3.1.1–3.1.4' },
+      source: {
+        tag: 'textbook',
+        page: 357,
+        bookRef: '3.1.1–3.1.4',
+        note: '机器指令与汇编指令在 p357；ISA 概述在 p358；三地址 / 累加器型 / 栈型 / Load-Store 型与 CISC 在 p359，RISC 在 p360；.i / .s / .o 后缀、gcc 分步命令与「gcc 用十进制、objdump 用十六进制」在 p361–p363。',
+      },
     },
     {
       kind: 'table',
@@ -88,7 +93,12 @@ const review: ChapterReview = {
         ['链接', '（无阶段选项）', '可执行文件', '把多个 .o 合并并重定位，指令地址变成最终地址'],
       ],
       note: 'test.o 里 add 在相对地址 0，链接后落在 0804 83d4H；地址在链接这一步才变成最终值，机器代码本身没有被改写。',
-      source: { tag: 'textbook', page: 360, bookRef: '3.1.4 机器代码生成过程' },
+      source: {
+        tag: 'textbook',
+        page: 360,
+        bookRef: '3.1.4 机器代码生成过程',
+        note: '四个步骤在 p360；gcc -E / -S / -c 分步命令在 p361；「test.o 从相对地址 0 开始」在 p363；链接后 add 落在 0804 83d4H 在 p364。',
+      },
     },
     {
       kind: 'table',
@@ -121,7 +131,12 @@ const review: ChapterReview = {
         'RISC 未在 PC 市场占优势的两点原因：软件向后兼容性；CISC 已经吸收部分 RISC 技术（Pentium 4 把简单指令转成类 RISC 指令，复杂指令用微程序实现）。',
         '典型数据：VAX 11/780 有 16 种寻址方式、9 种数据格式、303 条指令；Intel x86 同样是 CISC。',
       ],
-      source: { tag: 'textbook', page: 359, bookRef: '3.1.3 指令系统设计风格' },
+      source: {
+        tag: 'textbook',
+        page: 359,
+        bookRef: '3.1.3 指令系统设计风格',
+        note: 'VAX 11/780 的数据与 CISC 判据在 p359；RISC 的特点与「未在 PC 市场占优势的两点原因」在 p360。',
+      },
     },
 
     /* ------------------------------------------------------------------ */
@@ -149,7 +164,7 @@ const review: ChapterReview = {
         ['long double', 't', '80（IA-32 存 12 B，x86-64 存 16 B）', 'x87 扩展精度'],
       ],
       note: '字 = 16 位、双字 = 32 位、四字 = 64 位（Intel 由 16 位架构发展而来）。双字整数与双精度浮点数的后缀都是 l，不歧义，因为操作码字段已经区分了类型。',
-      source: { tag: 'textbook', page: 402, bookRef: '3.2.1 操作数类型 · 表 3.1' },
+      source: { tag: 'textbook', page: 403, bookRef: '3.2.1 操作数类型 · 表 3.1（表体在 p403；「字 = 16 位、双字 = 32 位、四字 = 64 位」在 p402）' },
     },
     {
       kind: 'p',
@@ -203,7 +218,12 @@ const review: ChapterReview = {
       kind: 'formula',
       tex: 'EA = (B) + (I) × S + A',
       label: '存储器操作数的有效地址（B 基址寄存器、I 变址寄存器、S 比例系数、A 位移量）',
-      source: { tag: 'textbook', page: 411, bookRef: '3.2.3 寻址方式' },
+      source: {
+        tag: 'textbook',
+        page: 411,
+        bookRef: '3.2.3 寻址方式 · 图 3.6',
+        note: '比例系数 S 的取值与含义在 p411；「基址寄存器内容 + 变址值 + 位移量三者相加」的表述在 p412。',
+      },
     },
     {
       kind: 'list',
@@ -239,7 +259,7 @@ const review: ChapterReview = {
         ['相对寻址', 'EA = (PC) + A', '基准地址隐含由 PC 给出，A 为带符号整数', '实现公共子程序的浮动或相对转移'],
       ],
       note: '三者都是「某个寄存器的内容 + 一个形式地址」，统称偏移寻址。',
-      source: { tag: 'textbook', page: 409, bookRef: '3.2.3 寻址方式' },
+      source: { tag: 'textbook', page: 409, bookRef: '3.2.3 寻址方式 · 偏移寻址（变址寻址与相对寻址在 p409，基址寻址与「三者统称偏移寻址」在 p410）' },
     },
     {
       kind: 'p',
@@ -316,7 +336,7 @@ const review: ChapterReview = {
         ['立即数', '0～4', '按需', '按小端存放'],
       ],
       note: '本站按教材图 3.7 各字段上限相加得到 17 字节；教材未给出指令总长上限，17 字节属推算值。',
-      source: { tag: 'textbook', page: 412, bookRef: '3.2.4 机器指令格式 · 图 3.7' },
+      source: { tag: 'textbook', page: 413, bookRef: '3.2.4 机器指令格式 · 图 3.7（图在 p412，五个字段的正文在 p413）' },
     },
     {
       kind: 'list',
@@ -329,7 +349,12 @@ const review: ChapterReview = {
         '多字节立即数与位移量按小端存放；只有 1 字节立即数，或位移与立即数全为 0 的指令，看不出字节序。',
         '相对转移 disp8 的基准是下一条指令的地址。',
       ],
-      source: { tag: 'textbook', page: 412, bookRef: '3.2.4 机器指令格式' },
+      source: {
+        tag: 'textbook',
+        page: 413,
+        bookRef: '3.2.4 机器指令格式',
+        note: 'Mod/R/M、SIB 与 REX 前缀的表述在 p413；「相对转移 disp8 的基准是下一条指令的地址」见 3.3.4 例 3.11（p483）；「第 1 字节以 0100 开头即 REX 前缀」为本站按 REX 编码 0100WRXB 归纳。',
+      },
     },
     {
       kind: 'example',
@@ -372,7 +397,12 @@ const review: ChapterReview = {
         ['输入 / 输出', 'IN / OUT', '与 I/O 端口交换数据'],
       ],
       note: '除部分标志传送指令外，其他传送指令均不影响标志位。MOVS / MOVZ 的目的地址只能是寄存器；目的为存储单元时必须拆成两条。',
-      source: { tag: 'textbook', page: 472, bookRef: '3.3.1 传送指令' },
+      source: {
+        tag: 'textbook',
+        page: 472,
+        bookRef: '3.3.1 传送指令',
+        note: '通用数据传送、数据交换、入栈/出栈、地址传送四类与「除部分标志传送指令外均不影响标志位」在 p472；输入/输出指令、标志传送指令与「LEA 是 MOV 指令的一个变形」在 p473；「目的为存储单元时需拆成两条」见例 3.3 的解答（p474）。',
+      },
     },
     {
       kind: 'callout',
@@ -383,7 +413,12 @@ const review: ChapterReview = {
         '写成 movw 2(%edx), %ax 会取到 1234H——偏移量写错一个数，结果完全不同。',
         'x86-64 下 movl 的目的为寄存器时会清高 32 位（相当于 movzlq）；movq 的立即数最多 32 位、需符号扩展，64 位立即数要用 movabsq；cltq 等价于 movslq %eax,%rax。',
       ],
-      source: { tag: 'textbook', page: 473, bookRef: '3.3.1 传送指令' },
+      source: {
+        tag: 'textbook',
+        page: 474,
+        bookRef: '3.3.1 传送指令 · 例 3.3（截断与图 3.11 在 p474）',
+        note: 'x86-64 下 movl 清目的高 32 位、movq 立即数最多 32 位、movabsq 与 cltq 的说明在 p472。',
+      },
     },
     {
       kind: 'table',
@@ -396,7 +431,11 @@ const review: ChapterReview = {
         ['DIV / IDIV', '—', '—', '—', '—', '不影响任何标志'],
       ],
       note: 'NEG = 各位取反末位加 1：源为最小负数时结果无变化但 OF = 1；源为 0 时结果仍为 0 且 CF = 0；其余情况 CF = 1。',
-      source: { tag: 'textbook', page: 476, bookRef: '3.3.2 定点算术运算指令' },
+      source: {
+        tag: 'textbook',
+        page: 477,
+        bookRef: '3.3.2 定点算术运算指令 · 表 3.8（表体在 p477，各指令的说明在 p476）',
+      },
     },
     {
       kind: 'list',
@@ -411,7 +450,12 @@ const review: ChapterReview = {
         'AT&T 目的在右：cmpl %eax, %edx 算的是 R[edx] − R[eax]，只改标志、不写回结果。',
         'x86-64 无符号除法前要先清高半：movl $0, %edx 再 divq。',
       ],
-      source: { tag: 'textbook', page: 476, bookRef: '3.3.2 定点算术运算指令' },
+      source: {
+        tag: 'textbook',
+        page: 476,
+        bookRef: '3.3.2 定点算术运算指令',
+        note: '加/减、INC/DEC、NEG、CMP、MUL/IMUL 的说明在 p476；「两 / 三操作数 IMUL 按截断前的 2n 位乘积设置 OF 和 CF」、除运算指令与 CWD/CDQ/CQO 在 p477；「无符号除法前先清高半」见例 3.8（p479）。',
+      },
     },
     {
       kind: 'table',
@@ -420,14 +464,19 @@ const review: ChapterReview = {
       rows: [
         ['NOT', '不影响任何条件标志', '5 类逻辑运算指令里只有它不改标志'],
         ['AND / OR / XOR / TEST', 'OF = CF = 0，ZF / SF 按结果设置', 'TEST 只按按位与结果设置标志，不改原操作数'],
-        ['SHL / SAL', 'CF、OF 按移位结果设置，ZF / SF 按结果设置', '两者操作完全相同，差别只在 OF'],
+        ['SHL / SAL', 'CF 按移位结果设置，ZF / SF 按结果设置；OF 只有 SAL 按符号位变化设置', '两者操作完全相同，差别只在 OF'],
         ['SHR', '同上', '高位补 0'],
         ['SAR', '同上', '高位补符号位'],
         ['ROL / ROR', 'CF、OF', '循环移位，不经过 CF'],
         ['RCL / RCR', 'CF、OF', '把 CF 算进循环'],
       ],
-      note: '立即数只能作源、不能作目的，最多一个存储器操作数。移位位数可以是立即数或 CL 的低 m 位（CL 高位被忽略），被移位操作数的位数 w = 2^m：CL = FFH 时 shlb 移 7 位、shlw 移 15 位、shll 移 31 位、shlq 移 63 位；CL = 0x21 对 32 位操作数实际只移 1 位。',
-      source: { tag: 'textbook', page: 479, bookRef: '3.3.3 按位运算指令' },
+      note: '立即数只能作源、不能作目的，最多一个存储器操作数。移位位数可以是立即数或 CL 的低 m 位（CL 高位被忽略），被移位操作数的位数 w = 2^m：CL = FFH 时 shlb 移 7 位、shlw 移 15 位、shll 移 31 位、shlq 移 63 位；CL = 0x21 对 32 位操作数实际只移 1 位。教材 p479–p480 只写明移位指令对 CF（以及 SAL 的 OF）的处理；「移位后 ZF / SF 按结果设置」与循环移位的 OF 为本站按 x86 通行语义补充，教材未明写。',
+      source: {
+        tag: 'textbook',
+        page: 479,
+        bookRef: '3.3.3 按位运算指令',
+        note: '逻辑运算与「移位位数取 CL 的低 m 位、w = 2^m」在 p479；SHL / SAL / SHR / SAR / ROL / ROR / RCL / RCR 各条指令的定义在 p480。',
+      },
     },
     {
       kind: 'example',
@@ -465,7 +514,7 @@ const review: ChapterReview = {
         ['通用', 'jo / jno', 'OF = 1 / OF = 0'],
       ],
       note: 'SETcc 与 CMOVcc 的条件与本表完全一致：SETcc 的目的通常是 8 位寄存器；CMOVcc 的目的必须是 16 / 32 / 64 位寄存器，条件不成立时什么都不做。除陷阱指令外，其他程序执行流控制指令都不影响标志位。',
-      source: { tag: 'textbook', page: 481, bookRef: '3.3.4 程序执行流控制指令 · 表 3.9' },
+      source: { tag: 'textbook', page: 482, bookRef: '3.3.4 程序执行流控制指令 · 表 3.9（表题在 p481，表体在 p482；SETcc 与 CMOVcc 的说明在 p484–p485）' },
     },
     {
       kind: 'list',
@@ -476,24 +525,29 @@ const review: ChapterReview = {
         'CALL 先把返回地址（CALL 下一条指令的地址）入栈，再把目标地址装入 EIP/RIP；RET 先从栈顶取返回地址送 EIP/RIP，带立即数 n 时再执行 R[esp] ← R[esp] + n。',
         '陷阱指令 INT n（n 取 0～255）、into（OF = 1 时产生类型号 4 的异常）、sysenter；返回用 iret、sysexit。',
       ],
-      source: { tag: 'textbook', page: 481, bookRef: '3.3.4 程序执行流控制指令' },
+      source: {
+        tag: 'textbook',
+        page: 481,
+        bookRef: '3.3.4 程序执行流控制指令',
+        note: '直接 / 间接、相对 / 绝对跳转与「除陷阱指令外都不影响标志位」在 p481；CALL / RET 在 p485，陷阱指令 INT / into / sysenter / iret / sysexit 也在 p485。',
+      },
     },
     {
       kind: 'example',
       id: 'rev-3-ex-jmp',
       label: '例 3-4 由机器码求跳转目标',
-      text: '一条 jmp 位于 0x400449，占 5 字节，机器码为 e9 86 ff ff ff。求跳转目标地址。',
+      text: '一条 jmp 位于 0x400448，占 5 字节，机器码为 e9 86 ff ff ff。求跳转目标地址。',
       steps: [
-        'jmp 是相对跳转，基准地址是下一条指令的地址 = 0x400449 + 5 = 0x40044d。',
+        'jmp 是相对跳转，基准地址是下一条指令的地址 = 0x400448 + 5 = 0x40044d。',
         '后 4 字节按小端读成 0xffffff86，最高位为 1，是负数。',
         '0xffffff86 的真值 = −(0x100000000 − 0xffffff86) = −0x7a = −122。',
         '目标地址 = 0x40044d − 122 = 0x4003d3。',
       ],
       marks: [
-        '基准取成 0x400449（指令本身）会得到 0x4003cf，差 5 个字节。',
+        '基准取成 0x400448（指令本身）会得到 0x4003ce，差 5 个字节。',
         '把 0xffffff86 当无符号数 4294967174 会完全算错。',
       ],
-      source: { tag: 'supplement', note: '数据取自教材 3.3.4 例 3.11（p481–p485 内）的第 4 段；本页只保留计算链。' },
+      source: { tag: 'supplement', note: '数据取自教材 3.3.4 例 3.11 第 4 段（p483）；本页只保留计算链。' },
     },
 
     /* ------------------------------------------------------------------ */
@@ -692,7 +746,7 @@ const review: ChapterReview = {
           item: 'SAR 与 SHR',
           condition: '问右移高位补什么',
           algorithm: 'SAR 补符号位（带符号），SHR 补 0（无符号）',
-          pitfall: 'unsigned short 用 sarw 会得到错误的 7EC0H',
+          pitfall: 'unsigned short 要用 shlw / shrw（教材 p480：结果 7EC0H 属溢出）；误用 sarw 会保留符号位',
         },
         {
           item: '条件跳转判据',

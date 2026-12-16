@@ -121,7 +121,7 @@ const review: ChapterReview = {
         '见到「叶子过程」→ 被调用过程且不再调用其他过程，其栈帧中除保存的 EBP 外无须保留其他任何信息。',
         '见到「例 4.2 的两个 printf 各输出什么」→ 第一次输出 0：`unsigned int a` 与 `char c` 比较时 c 先扩展为全 1 再按无符号比较，c>a 成立，`setb` 得 0；第二次输出 1：`unsigned short b` 与 `char c` 都提升为 int 后按带符号比较，b>c 成立，`setg` 得 1。',
       ],
-      source: { tag: 'textbook', page: 649, bookRef: '4.1.2、4.1.5' },
+      source: { tag: 'textbook', page: 649, bookRef: '4.1.2、4.1.5（p649–p661）' },
     },
     {
       kind: 'table',
@@ -348,8 +348,8 @@ const review: ChapterReview = {
         '          if (c) goto loop;',
         '    done:',
       ],
-      note: '大多数编译器把这三种循环结构都转换为 do～while 形式来产生机器级代码。',
-      source: { tag: 'textbook', page: 836, bookRef: '4.2.2' },
+      note: '大多数编译器把这三种循环结构都转换为 do～while 形式来产生机器级代码（该句在教材 p835）。',
+      source: { tag: 'textbook', page: 836, bookRef: '4.2.2（p835–p836）' },
     },
     {
       kind: 'table',
@@ -664,7 +664,7 @@ const review: ChapterReview = {
         '见到「随便往缓冲区里填东西算不算攻击」→ 不算。教材明确指出：随意向缓冲区填内容造成溢出一般只会出现段错误，而不能达到攻击的目的。',
         '见到「英文名称」→ buffer overflow、buffer overrun、smash the stack、trash the stack、scribble the stack、mangle the stack、memory leak、overrun screw 等。',
       ],
-      source: { tag: 'textbook', page: 926, bookRef: '4.4.2' },
+      source: { tag: 'textbook', page: 929, bookRef: '4.4.2（p926–p929）' },
     },
     {
       kind: 'heading',
@@ -696,7 +696,7 @@ const review: ChapterReview = {
         'Visual Studio 的 Debug 版本做法：先用 0xCC（int 3 的机器指令）初始化栈帧（`sub esp,0DCh` 增长 220B，`rep stos dword ptr` 传 55 次），再在 R[ebp]−4 存入 `_security_cookie` 与 R[ebp] 异或得到的特殊值。',
         '栈随机化演示：a 在 R[esp]+0x28、p 在 R[esp]+0x2c，p 在高地址、a 在低地址且相邻；*p 的高 32 位是 p 的值（&a），低 32 位是 a 的值（10 = 0AH）；三次运行结果 −4.083169e-02、−1.102164e-02、−3.986657e-02，对应 &a 为 BFA4E7E4H、BF869284H、BFA46964H。教材补充说明：用与其类型不兼容的另一种类型访问变量属于未定义行为，该程序只为说明栈随机化机制。',
       ],
-      source: { tag: 'textbook', page: 930, bookRef: '4.4.3' },
+      source: { tag: 'textbook', page: 931, bookRef: '4.4.3（p930–p932）' },
     },
     {
       kind: 'callout',

@@ -534,7 +534,7 @@ const content: UnitContent = {
           { label: 'E', text: 'shell 进程在原地循环轮询键盘控制器的数据寄存器，直到读出扫描码' },
           { label: 'F', text: 'shell 进程直接返回用户态，重新输出命令行提示符' },
         ],
-        answer: 'ABCD',
+        answer: 'A,B,C,D',
         hints: ['教材 p2092 最后一段给了这一段的完整描述。', '「为充分利用 CPU 资源」这句话决定了不可能是忙等轮询。'],
         solution: [
           '教材原文：若 tty_read() 发现当前终端的输入缓冲区中无字符，则需要等待用户输入；为充分利用 CPU 资源，操作系统阻塞 shell 进程，并调用 schedule() 函数，通过调度器选择系统中另外一个用户进程 P 进行上下文切换，从而切换到用户进程 P 执行。',

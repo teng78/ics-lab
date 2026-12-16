@@ -2,7 +2,8 @@ import type { UnitContent } from '../types';
 
 /**
  * 4.1.2 变量的作用域和生存期（教材 PDF p649–p652）。
- * 第一个 block 是考点速览；末尾的栈帧图为本站自绘示意（教材原图 4.2 所在页渲染失败，版式未核对）。
+ * 第一个 block 是考点速览；末尾的栈帧图为本站自绘示意（教材原图 4.2 已在 p651 渲染核对，
+ * 原图是单列栈，本站改为左右两列以便对照 caller / add 的偏移）。
  */
 const callerAddFramesSvg = `
 <defs>
@@ -168,7 +169,7 @@ const content: UnitContent = {
     {
       kind: 'code',
       lang: 'asm',
-      caption: 'caller 过程对应的 IA-32 机器级代码（GCC 生成的 .s 文件，# 后为教材注释；序号为教材原编号）',
+      caption: 'caller 过程对应的 IA-32 机器级代码（GCC 生成的 .s 文件；序号为教材原编号，序号 5–13 的 # 注释为教材原注释，序号 2–4 的注释为本站补充——原书这三条指令后没有注释）',
       lines: [
         ' 1  caller:',
         ' 2      pushl   %ebp                  # 保存 P 的 EBP',
@@ -197,14 +198,14 @@ const content: UnitContent = {
       kind: 'figure',
       id: 'fig-4-2',
       caption:
-        '图 4.1.2-1 caller 与 add 的栈帧（本站自绘示意：格内地址与内容依据教材 p650–p652 的文字描述；教材原图 4.2 所在页渲染失败，原图的版式与箭头位置未核对）',
+        '图 4.1.2-1 caller 与 add 的栈帧（本站自绘示意：格内地址与内容依据教材 p650–p652 的文字描述与图 4.2；教材原图 4.2 为单列栈、右侧用大括号标「caller的栈帧」并标「add栈帧底部」，本站改为左右两列以便对照 caller / add 两侧的偏移）',
       viewBox: '0 0 520 336',
       svg: callerAddFramesSvg,
       alt: '左右两列栈帧示意。左列自上而下为：省略号、返回地址（返回 P）、EBP 在 P 中的旧值、sum（R[ebp]−4）、temp2 = 80（R[ebp]−8）、temp1 = 125（R[ebp]−12）、未使用（R[ebp]−16）、y = 80（R[ebp]−20）、x = 125（R[ebp]−24）、省略号；EBP 箭头指向「EBP 在 P 中的旧值」与「sum」之间的分界线，ESP 箭头指向「x = 125」一格的下沿；右侧用花括号标出「24 字节（subl $24, %esp）」，并在前两格右侧各标「4 字节」，底部注明「caller 栈帧：4 + 24 + 4 = 32 字节（浪费 4 字节）」。右列自上而下为：省略号、y = 80（R[ebp]+12）、x = 125（R[ebp]+8）、返回地址（R[ebp]+4）、EBP 在 caller 中的旧值、省略号；EBP 箭头指向「EBP 在 caller 中的旧值」一格的下沿，底部注明「add 栈帧（叶子过程）」。',
       source: {
         tag: 'supplement',
         page: 651,
-        note: '教材图 4.2 所在 PDF 页（p651）渲染失败，原图版式未核对；本图按 p650–p652 的文字描述自绘，格内偏移与内容以教材文字为准',
+        note: '教材图 4.2（p651）已渲染核对：原图为单列栈，自上而下依次是 EBP在P中的旧值、sum、temp2=80、temp1=125、未使用、80、125、返回地址、EBP在caller中的值；EBP 箭头指向「EBP在P中的旧值」下沿，ESP 箭头指向「125」下沿，第二个 EBP 箭头指向「EBP在caller中的值」下沿（右侧标 add栈帧底部）。本站自绘图把返回地址挪到 R[ebp]+4 一侧、把 add 栈帧单独画成右列，格内偏移与内容与原图一致',
       },
     },
     {

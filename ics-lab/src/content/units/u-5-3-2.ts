@@ -253,6 +253,7 @@ const content: UnitContent = {
       storage: '需要保存集合 E（模块名列表）、U（未解析符号列表）与 D（符号 → 定义模块的映射），空间与输入规模线性相关。',
       python: [
         'def resolve(order, modules):',
+        '    # 简化：defines / refs 只列符号名，且假定其中不含 local 绑定的定义',
         '    E, U, D = [], [], {}',
         '    for name in order:',
         '        m = modules[name]',

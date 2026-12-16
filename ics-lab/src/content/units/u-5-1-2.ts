@@ -114,7 +114,7 @@ const content: UnitContent = {
       label: '定义 5.1.2-2 可重定位文件与可执行文件的差别',
       text: '可重定位文件和可执行文件都是机器语言目标文件，不同的是前者由单个模块生成，后者由多个模块组合而成。对于前者，代码总是从 0 开始，对于后者，代码在 ABI 规范规定的虚拟地址空间中产生（虚拟地址空间的概念参见 5.2.4 节）。实际上，可重定位文件和可执行文件都不是可以直接显示的文本文件，而是不可显示的二进制文件，它们都按照一定的格式以二进制字节序列构成目标文件，其中包含二进制代码区、只读数据区、初始化数据区和未初始化数据区等。',
       counterexample: '用 `cat test.o` 想看反汇编——.o 是二进制字节序列，要用 objdump / readelf 这类工具按 ELF 格式解析。',
-      source: { tag: 'textbook', page: 976 },
+      source: { tag: 'textbook', page: 976, note: '前半段（都是机器语言目标文件、代码总是从 0 开始）在 p976 末段；后半段（不可显示的二进制文件、含二进制代码区 / 只读数据区 / 初始化数据区 / 未初始化数据区）在 p978' },
     },
     {
       kind: 'p',
@@ -150,7 +150,13 @@ const content: UnitContent = {
         '页图在 80483e0 这一行之后被截断，其后的指令地址与内容**未核实**。',
         '结论：差别只在「地址这一列」——机器代码本身没有被改写，被改写的是需要重定位的地址字段。',
       ],
-      source: { tag: 'textbook', page: 977, bookRef: 'objdump -d test', verified: false },
+      source: {
+        tag: 'textbook',
+        page: 977,
+        bookRef: 'objdump -d test',
+        verified: false,
+        note: '本次复核已渲染 p977 页图核对：080483d4 <add>: 起 6 行（80483d4 / 80483d5 / 80483d7 / 80483da / 80483dd / 80483e0，机器代码 55 / 89 e5 / 83 ec 10 / 8b 45 0c / 8b 55 08 / 8d 04 02）与转写一致；该行之后被页边截断，其后内容仍未核实',
+      },
     },
     {
       kind: 'table',
@@ -338,7 +344,7 @@ const content: UnitContent = {
         prompt: '在实验里把顺序改成 cpp → ld → cc1 → as 后提交判定。判定结果与「链接（ld）」的正确序号分别是？',
         options: [
           { label: 'A', text: '只有 ld 位置不对；ld 的正确序号是 4' },
-          { label: 'B', text: '四个阶段全部位置不对；ld 的正确序号是 4' },
+          { label: 'B', text: '三个阶段（ld、cc1、as）位置不对，cpp 位置正确；ld 的正确序号是 4' },
           { label: 'C', text: '只有 cc1 与 as 位置不对；ld 的正确序号是 2' },
           { label: 'D', text: '判为正确，因为四个阶段都在列表里；ld 的正确序号是 4' },
         ],

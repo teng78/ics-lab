@@ -27,8 +27,8 @@ const canaryFrameSvg = `
   <rect x="140" y="176" width="220" height="24" fill="#f1f5f9" stroke="#94a3b8"></rect>
   <text x="250" y="192" text-anchor="middle">⋮</text>
 </g>
-<line x1="64" y1="72" x2="136" y2="72" stroke="#475569" stroke-width="1.5" marker-end="url(#arw443)"></line>
-<text x="58" y="76" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
+<line x1="64" y1="98" x2="136" y2="98" stroke="#475569" stroke-width="1.5" marker-end="url(#arw443)"></line>
+<text x="58" y="102" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
 <path d="M366 100 h8 v22 h-8" fill="none" stroke="#f59e0b" stroke-width="1.5"></path>
 <text x="382" y="108" font-size="11" fill="#0f172a">恢复阶段先检查</text>
 <text x="382" y="124" font-size="11" fill="#0f172a">这一格是否被改</text>
@@ -160,7 +160,7 @@ const content: UnitContent = {
       viewBox: '0 0 520 240',
       svg: canaryFrameSvg,
       alt: '一列自上而下地址递减的存储单元：最上面是省略号；接着「返回地址（R[ebp]+4）」；再往下是「EBP 的旧值（R[ebp]）」，左侧 EBP 箭头指向它的下边界；再往下是「金丝雀（哨兵）值」一格（黄色），右侧括号标注「恢复阶段先检查这一格是否被改」；再往下是「buffer[15] ~ buffer[0]（16 字节缓冲区）」一大格；最下面是省略号。',
-      source: { tag: 'textbook', page: 931, bookRef: '4.4.3 栈破坏检测', note: '教材 p931 只用文字描述金丝雀的位置并给出 VS 的机器级代码；本图为本站按该描述重绘的示意图' },
+      source: { tag: 'supplement', page: 931, bookRef: '4.4.3 栈破坏检测', note: '教材 p931 只用文字描述金丝雀的位置并给出 VS 的机器级代码；本图为本站按该描述重绘的示意图' },
     },
     {
       kind: 'p',

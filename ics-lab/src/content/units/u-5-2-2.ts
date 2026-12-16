@@ -105,7 +105,12 @@ const content: UnitContent = {
     {
       kind: 'p',
       text: '可重定位文件主要包含代码和数据等部分，它可以与其他可重定位文件链接，从而创建可执行文件或共享库文件。如图 5.4 所示，ELF 可重定位文件由 ELF 头、节头表和不同的节组成——图 5.4 自上而下依次是 ELF 头、.text 节、.rodata 节、.data 节、.bss 节、.symtab 节、.rel.text 节、.rel.data 节、.debug 节、.line 节、.strtab 节、节头表。',
-      source: { tag: 'textbook', page: 988, bookRef: '图 5.4 ELF 可重定位文件' },
+      source: {
+        tag: 'textbook',
+        page: 988,
+        bookRef: '图 5.4 ELF 可重定位文件',
+        note: '首句「可重定位文件主要包含代码和数据等部分……由 ELF 头、节头表和不同的节组成」是 p988 正文；图 5.4 本身印在 p989，方框自上而下的顺序已按 p989 页图逐格核对',
+      },
     },
     {
       kind: 'definition',
@@ -275,7 +280,7 @@ const content: UnitContent = {
       text: '节头表由若干表项组成，每个表项描述某个节的节名、在文件中的偏移、大小、访问属性、对齐方式等信息，目标文件中每个节都有一个表项与之对应。32 位系统对应的数据结构为 Elf32_Shdr，节头表中每个表项占 40 字节；64 位系统对应的数据结构为 Elf64_Shdr，占 64 字节，其中描述的成员与 Elf32_Shdr 类似。',
       counterexample:
         '把「Size of section headers: 40」读成「节头表共 40 字节」——40 是**一个表项**的大小；节头表大小由 e_shentsize 与 e_shnum 共同指定（教材 p990），readelf -S test.o 的首行「There are 11 section headers」给的就是项数。',
-      source: { tag: 'textbook', page: 991 },
+      source: { tag: 'textbook', page: 991, note: 'Elf32_Shdr 每项 40 字节的说明在 p991；「64 位系统对应的数据结构为 Elf64_Shdr，占 64 字节」一句在 p992 首行' },
     },
     {
       kind: 'code',

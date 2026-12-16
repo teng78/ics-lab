@@ -286,7 +286,7 @@ const content: UnitContent = {
 <text x="200" y="43" font-size="14" text-anchor="middle" fill="#0369a1">根据 PC 取指令</text>
 <line x1="200" y1="60" x2="200" y2="86" stroke="#0ea5e9" marker-end="url(#arrowFlow)"/>
 <rect x="90" y="88" width="220" height="44" fill="#f8fafc" stroke="#0ea5e9"/>
-<text x="200" y="115" font-size="14" text-anchor="middle" fill="#0369a1">指令译码，PC ← PC + 1</text>
+<text x="200" y="115" font-size="14" text-anchor="middle" fill="#0369a1">指令译码，PC ← PC + “1”</text>
 <line x1="200" y1="132" x2="200" y2="158" stroke="#0ea5e9" marker-end="url(#arrowFlow)"/>
 <rect x="90" y="160" width="220" height="44" fill="#f8fafc" stroke="#0ea5e9"/>
 <text x="200" y="187" font-size="14" text-anchor="middle" fill="#0369a1">取操作数并执行</text>

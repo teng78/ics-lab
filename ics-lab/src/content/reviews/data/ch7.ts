@@ -55,7 +55,12 @@ const review: ChapterReview = {
     {
       kind: 'p',
       text: '任何一个地址转换题，第一步都写「页内偏移占几位、虚拟页号占几位」这两行，再往下做。页内偏移在转换前后逐位相同（虚拟页和物理页一样大），所以判断两个地址是否同页只比较高位的虚拟页号，判断是否同主存块只把地址向下取到块大小边界。物理地址的低位必须与虚拟地址的低位完全一致，这是最省事的验算。',
-      source: { tag: 'textbook', page: 1559, bookRef: '7.2.3 页式虚拟存储地址转换' },
+      source: {
+        tag: 'supplement',
+        page: 1559,
+        bookRef: '7.2.3 页式虚拟存储地址转换',
+        note: '本站串讲；字段划分与「页内偏移在转换前后相等」依据教材 p1559 7.2.3 正文',
+      },
     },
     {
       kind: 'formula',
@@ -118,7 +123,12 @@ const review: ChapterReview = {
         ['第 5 种', '缺失', '缺失', '缺失', '至少 2 次，并要访问外存', '缺页由操作系统的缺页异常处理程序处理'],
       ],
       note: '第 6、7、8 种（页缺失却 TLB 命中或 cache 命中）不可能：页不在主存，快表里一定没有该页表项，cache 里也一定没有该信息。',
-      source: { tag: 'textbook', page: 1589, bookRef: '表 7.1' },
+      source: {
+        tag: 'textbook',
+        page: 1589,
+        bookRef: '表 7.1',
+        note: '「组合 / TLB / page / cache」四列取自教材表 7.1；「主存访问次数」与「谁来处理」两列取自表 7.1 正下方 p1589 的说明段，表 7.1 本身只有「说明」一列',
+      },
     },
     {
       kind: 'callout',
@@ -148,7 +158,12 @@ const review: ChapterReview = {
         'VIPT 的代价是限制 cache 大小：页大小 4KB 时索引字段位数 + 块内地址字段位数不能超过 12 位，即一路 cache 行的总大小不能超过页大小。所以通常只在 L1 cache 采用 VIPT，L2 / L3 一般用 PIPT。',
         'PIVT（实索引虚标记）无明显优点，却同时包含 PIPT 与 VIVT 的缺点，实际中很少使用；本站互动实验里这一档的 mode 参数写作 tip，教材写作 PIVT，别把索引与标记写反。',
       ],
-      source: { tag: 'textbook', page: 1590, bookRef: '7.3.3 cache 的 4 种查找方式' },
+      source: {
+        tag: 'textbook',
+        page: 1590,
+        bookRef: '7.3.3 cache 的 4 种查找方式',
+        note: '四种方式与 VIPT 的限制取自教材 p1590；最后一条里「本站互动实验的 mode 参数写作 tip」为本站说明，非教材原文',
+      },
     },
     {
       kind: 'formula',

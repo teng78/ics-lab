@@ -251,7 +251,7 @@ const content: UnitContent = {
           { label: 'C', text: '函数内部的条件跳转 jne / jle 的相对位移字段' },
           { label: 'D', text: 'push 立即数压入 .rodata 中格式串地址的 4 字节字段' },
         ],
-        answer: 'ABD',
+        answer: 'A,B,D',
         hints: ['判断标准：汇编时这个字段的最终值能不能确定？', '相对转移指令的目标是本模块内的已知位置，位移在汇编时就能算出来。'],
         solution: [
           'A：call 的目标是外部符号 swap，汇编时地址未知 → 需要重定位（R_386_PC32）。',
@@ -357,7 +357,7 @@ const content: UnitContent = {
           back: '找 `fc ff ff ff`（−4，call 的 rel32 占位）与 `00 00 00 00`（绝对地址占位）；被改的是这 4 个字节，r_offset 指向字段而不是指令开头。函数内部的相对转移（jne / jle / jmp）不需要重定位。',
           oneLine: '占位字段 = 待重定位字段；相对转移不算。',
           tags: ['5.4.1', '解题技巧'],
-          source: { tag: 'supplement', page: 1084, note: '占位值与「相对转移不需要重定位」的判据见教材 p1084；归纳为本站补充' },
+          source: { tag: 'supplement', page: 1084, note: '占位值 fc ff ff ff 与 init = −4 见教材 p1084；「相对转移不需要重定位」教材 5.4 未明说，为本站归纳' },
         },
         {
           id: 'u-5-4-1-c4',

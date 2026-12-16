@@ -342,7 +342,7 @@ const content: UnitContent = {
       invariant: '索引 i 对应的表项要么是该 case 自己的标号，要么是 default 标号 Ld；任何索引都不会指向「未定义」的位置。',
       pseudocode: [
         '1  base ← min C；max ← max C；n ← max − base',
-        '2  输出：addl $base, 判别式寄存器        // 索引值 = x − base',
+        '2  输出：subl $base, 判别式寄存器        // 索引值 = x − base（base 为负时等价于 addl $|base|，例 4.9 的 base=-3 即 addl $3）',
         '3  输出：cmpl $n, 索引寄存器；ja Ld      // 无符号比较，负值与越界都落到 default',
         '4  for i = 0 .. n:',
         '5      if (base + i) ∈ C:',

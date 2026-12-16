@@ -26,9 +26,9 @@ const FIG_922_SVG = `
   <rect x="196" y="156" width="150" height="38" fill="#e0f2fe" stroke="#0284c7"></rect>
   <text x="271" y="180">状态/控制寄存器</text>
 
-  <rect x="196" y="240" width="170" height="52" fill="#e0f2fe" stroke="#0284c7"></rect>
-  <text x="281" y="262">地址译码和</text>
-  <text x="281" y="280">I/O 控制逻辑</text>
+  <rect x="196" y="240" width="188" height="52" fill="#e0f2fe" stroke="#0284c7"></rect>
+  <text x="290" y="262">地址译码和</text>
+  <text x="290" y="280">I/O 控制逻辑</text>
 
   <rect x="410" y="76" width="74" height="58" fill="#f0f9ff" stroke="#0284c7"></rect>
   <text x="447" y="100">外设</text>
@@ -59,16 +59,16 @@ const FIG_922_SVG = `
   <line x1="70" y1="282" x2="192" y2="282" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
 
   <line x1="271" y1="194" x2="271" y2="236" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
-  <line x1="350" y1="105" x2="406" y2="105" marker-end="url(#arw943a)"></line>
-  <line x1="406" y1="245" x2="370" y2="245" marker-end="url(#arw943a)"></line>
-  <line x1="366" y1="266" x2="406" y2="266" marker-end="url(#arw943a)"></line>
+  <path d="M346 105 H370 V238" fill="none" marker-start="url(#arw943a)" marker-end="url(#arw943a)"></path>
+  <path d="M384 248 H392 V105 H406" fill="none" marker-start="url(#arw943a)" marker-end="url(#arw943a)"></path>
+  <line x1="384" y1="266" x2="406" y2="266" marker-end="url(#arw943a)"></line>
 
   <line x1="484" y1="88" x2="512" y2="88" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
-  <line x1="484" y1="104" x2="512" y2="104" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
-  <line x1="484" y1="120" x2="512" y2="120" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
+  <line x1="484" y1="104" x2="512" y2="104" marker-start="url(#arw943a)"></line>
+  <line x1="484" y1="120" x2="512" y2="120" marker-end="url(#arw943a)"></line>
   <line x1="484" y1="228" x2="512" y2="228" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
-  <line x1="484" y1="244" x2="512" y2="244" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
-  <line x1="484" y1="260" x2="512" y2="260" marker-end="url(#arw943a)" marker-start="url(#arw943a)"></line>
+  <line x1="484" y1="244" x2="512" y2="244" marker-start="url(#arw943a)"></line>
+  <line x1="484" y1="260" x2="512" y2="260" marker-end="url(#arw943a)"></line>
 </g>
 <text x="14" y="372" font-size="10" fill="#334155">外设处理逻辑可以有多个（图中用 ⋮ 表示），每个外设对应自己的处理逻辑；状态与控制方向相反，有些控制器把它们合并为一个寄存器。</text>
 `;
@@ -165,7 +165,7 @@ const content: UnitContent = {
       caption: '图 9.22 I/O 接口（设备控制器）的通用结构（按教材图面重绘）',
       viewBox: '0 0 600 382',
       svg: FIG_922_SVG,
-      alt: '一个大方框表示设备控制器，左上标注「主机侧（I/O 总线）」，右上标注「设备侧（接口电缆）」。方框内左侧自上而下是「数据缓冲寄存器」「状态/控制寄存器」「地址译码和 I/O 控制逻辑」；右侧是上下两个「外设处理逻辑」方框，中间用省略号表示可以有多个。左侧三条水平箭头标「数据线」「地址线」「控制线」接入方框，其中数据线分出一路接到状态/控制寄存器；状态/控制寄存器与地址译码和 I/O 控制逻辑之间有双向箭头；地址译码和 I/O 控制逻辑与右侧的外设处理逻辑之间有箭头相连。右侧每个外设处理逻辑各引出三条标「数据」「状态」「控制」的箭头指向设备侧。',
+      alt: '一个大方框表示设备控制器，左上标注「主机侧（I/O 总线）」，右上标注「设备侧（接口电缆）」。方框内左侧自上而下是「数据缓冲寄存器」「状态/控制寄存器」「地址译码和 I/O 控制逻辑」；右侧是上下两个「外设处理逻辑」方框，中间用省略号表示可以有多个。左侧三条水平箭头标「数据线」「地址线」「控制线」接入方框，其中数据线分出一路接到状态/控制寄存器；状态/控制寄存器与地址译码和 I/O 控制逻辑之间有双向箭头；数据缓冲寄存器右侧引出一条线向下接到地址译码和 I/O 控制逻辑（双向）；地址译码和 I/O 控制逻辑右侧引出一条线向上接到上面的外设处理逻辑（双向），另有一条单向箭头指向下面的外设处理逻辑。右侧每个外设处理逻辑各引出三条标「数据」「状态」「控制」的箭头：数据双向，状态指向外设处理逻辑，控制指向设备侧。',
       source: { tag: 'textbook', page: 2025, bookRef: '图 9.22' },
     },
     {
@@ -206,7 +206,7 @@ const content: UnitContent = {
           't = 8：数据进了哪个寄存器？这时 CPU 在做什么？',
           't = 9：就绪信息写进了哪里？',
           't = 10–12：CPU 取数前先读了什么？取数用的是哪一类指令？',
-          '把 t = 9 与 t = 4 放到同一层看：状态和控制为什么可能合并成一个寄存器？',
+          '把 t = 4（控制信息写入控制寄存器）与 t = 9（就绪 / 错误信息写入状态寄存器）放在一起看：状态和控制为什么可能合并成一个寄存器？',
         ],
         params: {
           layers: [
@@ -237,7 +237,7 @@ const content: UnitContent = {
           '层按「离用户最近 → 离硬件最近」排列；层号变大记为下行（命令往设备送），变小记为上行（状态与数据往回送）。',
           '每一步的所属层都由事件里的 layer 字段显式指定，不依赖关键词推断。',
           't = 7 与 t = 8 故意分成两步：教材 p2024 把「数据格式的转换」（移位寄存器做串-并 / 并-串）和「数据缓冲」（数据缓冲寄存器）列为两项不同职能。',
-          't = 4 与 t = 9 落在同一层「状态/控制寄存器」：教材 p2025 指出状态信息和控制信息传送方向相反、CPU 通常交错访问，所以有些设备控制器把它们合并为一个寄存器。',
+          't = 4 落在「状态/控制寄存器」层、t = 9 落在「外设处理逻辑」层，但两步写的是同一个状态/控制寄存器：教材 p2025 指出状态信息和控制信息传送方向相反、CPU 通常交错访问，所以有些设备控制器把它们合并为一个寄存器。',
           '本实验只演示一次「写命令 → 读回数据」的最短路径，不演示中断服务程序的三个阶段（见 9.3.3）与 I/O 端口编址（见 9.4.4）。',
         ],
         source: {

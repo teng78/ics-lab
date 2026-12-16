@@ -1106,6 +1106,20 @@ td {
   margin-top: 0.4rem;
 }
 
+.lab__reg-edit {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+.lab__reg-edit input {
+  width: 5.5rem;
+  font-family: var(--mono);
+}
+
 .lab__byte-edit input {
   width: 3.5rem;
   font-family: var(--mono);

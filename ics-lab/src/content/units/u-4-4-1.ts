@@ -31,17 +31,17 @@ const funFrameSvg = `
 <text x="130" y="167" font-size="11" fill="#334155" text-anchor="end">−16</text>
 <line x1="64" y1="72" x2="136" y2="72" stroke="#475569" stroke-width="1.5" marker-end="url(#arw441)"></line>
 <text x="58" y="76" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
-<path d="M366 24 h8 v48 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
-<text x="382" y="52" font-size="11" fill="#0f172a">调用过程栈帧</text>
-<path d="M366 74 h8 v102 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
-<text x="382" y="129" font-size="11" fill="#0f172a">fun 的栈帧</text>
+<path d="M366 24 h8 v22 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
+<text x="382" y="39" font-size="11" fill="#0f172a">调用过程栈帧</text>
+<path d="M366 48 h8 v128 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
+<text x="382" y="116" font-size="11" fill="#0f172a">fun 的栈帧</text>
 <text x="14" y="216" font-size="10" fill="#334155">d63…d0 是 double 型数据 3.14 的机器数；a[1]、a[0] 是 long int 数组 a 的两个元素。</text>
 `;
 
 const content: UnitContent = {
   unitId: 'u-4-4-1',
   contentVersion: 1,
-  opening: '`a[i] = 1073741824` 里数组 a 只有两个元素，i 只取 1、2、3、4 都在下标范围之外——为什么 i = 2 时返回值从 3.14 变成 3.1399998664856，i = 4 时函数照样返回 3.14，随后却发生存储保护错？',
+  opening: '`a[i] = 1073741824` 里数组 a 只有两个元素（合法下标只有 0 和 1），i 取 2、3、4 就都落在下标范围之外——为什么 i = 2 时返回值从 3.14 变成 3.1399998664856，i = 4 时函数照样返回 3.14，随后却发生存储保护错？',
   source: { tag: 'textbook', page: 925, bookRef: '4.4.1 数组的越界访问' },
   requires: ['u-4-1-5', 'u-4-3-1'],
   terms: [
@@ -140,7 +140,7 @@ const content: UnitContent = {
       caption: '图 4.26 fun 栈帧中数据的存放情况（按教材图面重绘）',
       viewBox: '0 0 520 224',
       svg: funFrameSvg,
-      alt: '一列自上而下地址递减的存储单元：最上面是省略号（调用过程栈帧），接着是「EBP 在调用过程中的旧值」，然后是「d63 d62 … d33 d32」和「d31 d30 … d1 d0」两格（合起来是 double 型数据 3.14 的机器数），再往下是「a[1]」和「a[0]」两格，最下面是省略号。左侧 EBP 箭头指向「EBP 在调用过程中的旧值」这一格的下边界；左侧标注 −08 对齐「d31 d30 … d1 d0」这一格，−16 对齐「a[0]」这一格。右侧两个方括号分别标出「调用过程栈帧」（覆盖最上面的省略号与 EBP 旧值一格）和「fun 的栈帧」（覆盖 d 的两格与 a[1]、a[0]）。',
+      alt: '一列自上而下地址递减的存储单元：最上面是省略号（调用过程栈帧），接着是「EBP 在调用过程中的旧值」，然后是「d63 d62 … d33 d32」和「d31 d30 … d1 d0」两格（合起来是 double 型数据 3.14 的机器数），再往下是「a[1]」和「a[0]」两格，最下面是省略号。左侧 EBP 箭头指向「EBP 在调用过程中的旧值」这一格的下边界；左侧标注 −08 对齐「d31 d30 … d1 d0」这一格，−16 对齐「a[0]」这一格。右侧两个方括号分别标出「调用过程栈帧」（只覆盖最上面的省略号一格）和「fun 的栈帧」（覆盖 EBP 旧值一格、d 的两格与 a[1]、a[0]）。',
       source: { tag: 'textbook', page: 926, bookRef: '图 4.26' },
     },
     {

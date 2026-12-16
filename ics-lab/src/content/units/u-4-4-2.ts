@@ -38,8 +38,8 @@ const outputsFrameSvg = `
   <rect x="140" y="306" width="220" height="24" fill="#f1f5f9" stroke="#94a3b8"></rect>
   <text x="250" y="322" text-anchor="middle">⋮</text>
 </g>
-<line x1="64" y1="98" x2="136" y2="98" stroke="#475569" stroke-width="1.5" marker-end="url(#arw442)"></line>
-<text x="58" y="102" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
+<line x1="64" y1="124" x2="136" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arw442)"></line>
+<text x="58" y="128" font-size="12" fill="#0f172a" text-anchor="end">EBP</text>
 <path d="M366 24 h8 v72 h-8" fill="none" stroke="#0ea5e9" stroke-width="1.5"></path>
 <text x="382" y="56" font-size="11" fill="#0f172a">调用过程</text>
 <text x="382" y="72" font-size="11" fill="#0f172a">main 的栈帧</text>

@@ -64,7 +64,7 @@ const content: UnitContent = {
         'int open（char *name，int flags，mode_t perms）；',
       ],
       note: 'perms 是 mode_t；flags 是 int。这些带 O_ 的常数在 System V UNIX 的头文件 fcntl.h 或 BSD 版本的头文件 sys/file.h 中定义。',
-      source: { tag: 'textbook', page: 1908 },
+      source: { tag: 'textbook', page: 1907 },
     },
     {
       kind: 'table',
@@ -213,7 +213,7 @@ const content: UnitContent = {
     {
       kind: 'code',
       lang: 'c',
-      caption: '例 9.1 的主要过程（教材 p1909–p1910 图）',
+      caption: '例 9.1 的主要过程（教材 p1909 代码框）',
       lines: [
         'void mmapcopy(int fd,int size) {',
         '    char *bufp=mmap(NULL,size,PROT_READ,MAP_PRIVATE,fd,0);',
@@ -231,7 +231,7 @@ const content: UnitContent = {
         '}',
       ],
       note: '头文件：sys/types.h、sys/stat.h、unistd.h、sys/mman.h、fcntl.h。',
-      source: { tag: 'textbook', page: 1910, bookRef: '例 9.1' },
+      source: { tag: 'textbook', page: 1909, bookRef: '例 9.1' },
     },
     {
       kind: 'lab',
@@ -244,10 +244,10 @@ const content: UnitContent = {
         tasks: [
           '第 1 条 read(fd, buf, 5)：缓冲区空，底层读能一次交满 5 字节吗？',
           '第 2 条 read(fd, buf, 4)：缓冲区里还剩什么？还要发几次底层读？',
-          '设备事件（EOF）计入库函数调用次数吗？',
-          '第 3 条 read(fd, buf, 6)：返回值是多少？状态是「短读」还是「EOF」？',
-          '第 4 条 read(fd, buf, 2)：已经见过 EOF 之后还会再发底层读吗？',
-          '第 5 条 write(fd, buf, 5)：写方向什么时候才刷出？序列结束时还剩多少字节没写到底层？',
+          '第 3 条是设备事件（EOF），它计入库函数调用次数吗？',
+          '第 4 条 read(fd, buf, 6)：返回值是多少？状态是「短读」还是「EOF」？',
+          '第 5 条 read(fd, buf, 2)：已经见过 EOF 之后还会再发底层读吗？',
+          '第 6 条 write(fd, buf, 5)：写方向什么时候才刷出？序列结束时还剩多少字节没写到底层？',
           '把 chunk 从 3 改成 8 再跑一遍，短读次数变成多少？',
         ],
         params: {
@@ -380,19 +380,19 @@ const content: UnitContent = {
         kind: 'numeric',
         level: 2,
         prompt:
-          '接着上一题，跑完第 4 条 read(fd, buf, 2) 之后，实验里累计发生过几次底层 read()？',
+          '接着上一题，跑完第 5 条 read(fd, buf, 2) 之后，实验里累计发生过几次底层 read()？',
         answer: '4',
         accepted: ['4', '四次', '4 次'],
         unit: '次',
         hints: [
-          '把第 1、2、3、4 条 read 各触发了几次底层读分别数出来再相加。',
-          '第 3 条之前插了一条设备侧 EOF 事件；第 4 条时库函数已经见过 EOF。',
+          '把第 1、2、4、5 条 read 各触发了几次底层读分别数出来再相加。',
+          '第 3 条是设备侧 EOF 事件；第 5 条时库函数已经见过 EOF。',
         ],
         solution: [
           '第 1 条 read(fd, buf, 5)：2 次底层读（两次都短读）。',
           '第 2 条 read(fd, buf, 4)：缓冲区里还剩 1 字节先拷出，剩下 3 字节再发 1 次底层读 → 1 次。',
-          '第 3 条 read(fd, buf, 6)：缓冲区空且设备已到 EOF，底层读返回 0 → 1 次，同时库函数记下 EOF。',
-          '第 4 条 read(fd, buf, 2)：库函数已记录 EOF，直接返回 0，不再发起底层 read() → 0 次。',
+          '第 4 条 read(fd, buf, 6)：缓冲区空且设备已到 EOF，底层读返回 0 → 1 次，同时库函数记下 EOF。',
+          '第 5 条 read(fd, buf, 2)：库函数已记录 EOF，直接返回 0，不再发起底层 read() → 0 次。',
           '合计 2 + 1 + 1 + 0 = 4 次。',
         ],
         keyStep: '见过 EOF 之后的读不再发起底层系统调用',
@@ -407,7 +407,7 @@ const content: UnitContent = {
         kind: 'choice',
         level: 2,
         prompt:
-          '跑完第 5 条 write(fd, buf, 5) 之后，缓冲区里还剩多少字节、已经真正写到底层多少字节？',
+          '跑完第 6 条 write(fd, buf, 5) 之后，缓冲区里还剩多少字节、已经真正写到底层多少字节？',
         options: [
           { label: 'A', text: '缓冲区剩 0 字节，已写出 5 字节' },
           { label: 'B', text: '缓冲区剩 3 字节，已写出 2 字节' },

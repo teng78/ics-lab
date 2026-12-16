@@ -61,9 +61,10 @@ const stackFramesSvg = `
   <text x="538" y="236">⋮</text>
 </g>
 <g stroke="#475569" stroke-width="1.4" fill="none">
-  <line x1="186" y1="292" x2="186" y2="30" marker-end="url(#arw41)"></line>
-  <line x1="406" y1="292" x2="406" y2="30" marker-end="url(#arw41)"></line>
-  <line x1="626" y1="292" x2="626" y2="30" marker-end="url(#arw41)"></line>
+  <line x1="186" y1="178" x2="186" y2="30" marker-start="url(#arw41)" marker-end="url(#arw41)"></line>
+  <line x1="406" y1="178" x2="406" y2="30" marker-start="url(#arw41)" marker-end="url(#arw41)"></line>
+  <line x1="406" y1="282" x2="406" y2="178" marker-start="url(#arw41)" marker-end="url(#arw41)"></line>
+  <line x1="626" y1="178" x2="626" y2="30" marker-start="url(#arw41)" marker-end="url(#arw41)"></line>
 </g>
 <g font-size="10" fill="#334155">
   <text x="190" y="34">高地址</text>
@@ -85,13 +86,13 @@ const stackFramesSvg = `
 </g>
 <g stroke="#dc2626" stroke-width="1.4" fill="none">
   <line x1="2" y1="178" x2="24" y2="178" marker-end="url(#arw41)"></line>
-  <line x1="214" y1="206" x2="244" y2="206" marker-end="url(#arw41)"></line>
+  <line x1="214" y1="192" x2="244" y2="192" marker-end="url(#arw41)"></line>
   <line x1="214" y1="282" x2="244" y2="282" marker-end="url(#arw41)"></line>
   <line x1="442" y1="178" x2="464" y2="178" marker-end="url(#arw41)"></line>
 </g>
 <g font-size="10" fill="#dc2626">
   <text x="0" y="181">ESP</text>
-  <text x="212" y="209">EBP</text>
+  <text x="212" y="195">EBP</text>
   <text x="212" y="285">ESP</text>
   <text x="440" y="181">ESP</text>
 </g>
@@ -213,7 +214,7 @@ const content: UnitContent = {
         caption: '图 4.1 IA-32 中过程调用时栈和栈帧的变化（按教材图面重绘）',
         viewBox: '0 0 680 326',
         svg: stackFramesSvg,
-        alt: '三个竖直的栈示意图，自左到右为 a）过程 Q 被调用前、b）过程 Q 执行中、c）返回到过程 P 时。三幅图自上而下都依次是：省略号、调用者保存寄存器（必要时）、参数 n、省略号、参数 1、返回地址，右侧竖直箭头自下而上，底端标「低地址」、顶端标「高地址」。a）中 ESP 箭头指向「返回地址」一格的下沿，右侧标注「调用过程栈帧」。b）在「返回地址」之下多出「EBP 的旧值」「被调用者保存寄存器（存在时）」「非静态局部变量」三格：EBP 箭头指向「EBP 的旧值」与「被调用者保存寄存器」之间的分界线，ESP 箭头指向「非静态局部变量」一格的下沿；「返回地址」与「EBP 的旧值」之间的分界线用粗线标出，右侧自上而下分别标注「调用过程栈帧」与「当前栈帧」。c）与 a）相同，ESP 箭头重新指回「返回地址」一格的下沿。',
+        alt: '三个竖直的栈示意图，自左到右为 a）过程 Q 被调用前、b）过程 Q 执行中、c）返回到过程 P 时。三幅图自上而下都依次是：省略号、调用者保存寄存器（必要时）、参数 n、省略号、参数 1、返回地址；每幅图右侧各有一条双箭头竖线标出「调用过程栈帧」的范围，顶端标「高地址」、底端标「低地址」。a）中 ESP 箭头指向「返回地址」一格的下沿，这一行同时用粗线标出，是「调用过程栈帧」的下边界。b）在「返回地址」之下多出「EBP 的旧值」「被调用者保存寄存器（存在时）」「非静态局部变量」三格：EBP 箭头指向「EBP 的旧值」这一格，ESP 箭头指向「非静态局部变量」一格的下沿；「返回地址」与「EBP 的旧值」之间的分界线用粗线标出，其上方的双箭头标「调用过程栈帧」、下方的双箭头标「当前栈帧」。c）与 a）相同，ESP 箭头重新指回「返回地址」一格的下沿。',
       },
       source: { tag: 'textbook', page: 649, bookRef: '图 4.1' },
     },

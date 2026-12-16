@@ -148,6 +148,7 @@ const content: UnitContent = {
         '    if cands[victim].valid and cands[victim].dirty:',
         '        writes = 1                        # 脏行整块写回主存',
         '    cands[victim] = Line(valid=True, tag=tag, dirty=False)  # 装入新块，脏位清 0',
+        '    lines[group_first + victim] = cands[victim]  # 切片是副本，必须写回 lines 才算替换',
         '    cands[victim].dirty = True           # CPU 写入，脏位置 1',
         '    return {"hit": False, "mem_writes": writes}',
       ],

@@ -91,7 +91,12 @@ const content: UnitContent = {
         ['ALU、通用寄存器、状态寄存器', '数据通路', '最基本的操作部件和状态部件'],
       ],
       note: '教材 p1180：图 5.29 所示的数据通路非常简单，只包括最基本的操作部件和状态部件，如 ALU、通用寄存器和状态寄存器等，其余都是控制逻辑或与其密切相关的逻辑。',
-      source: { tag: 'textbook', page: 1180, bookRef: '图 5.29' },
+      source: {
+        tag: 'textbook',
+        page: 1180,
+        bookRef: '图 5.29',
+        note: 'PC / IR / ID / 启停控制逻辑 / 脉冲源见 p1180；时序信号产生部件、操作控制信号形成部件、总线控制逻辑、中断机构见 p1181',
+      },
     },
     {
       kind: 'definition',

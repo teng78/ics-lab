@@ -172,7 +172,7 @@ const paper: Paper = {
     perQuestionOneLine: [
       {
         questionId: 'pp-2021-Q1',
-        line: '由 m2.o 的 push/sub/call 序列与 m1.o 的序言推出两个栈帧，getbyte 的 EBP 比 main 的 EBP 低 44 字节，key 在 EBP+8、idx 在 EBP+0xc。',
+        line: '由 m2.o 的 push/sub/call 序列与 m1.o 的序言推出两个栈帧，getbyte 的 EBP 比 main 的 EBP 低 48 字节，key 在 EBP+8、idx 在 EBP+0xc。',
       },
       {
         questionId: 'pp-2021-Q2',
@@ -256,7 +256,7 @@ const paper: Paper = {
               method:
                 'm1.o 中 getbyte 偏移 0x0 的 push %ebp、0x1 的 mov %esp,%ebp 建立帧指针，0x3 的 sub（立即数 0x10）把栈顶再压低 16 字节；0x6 的 movb 把 0xff 存到 -0x9(%ebp)，0xf 的 mov 把 st_head 存到 -0x4(%ebp)，0x12 的 movl 把 0 存到 -0x8(%ebp)。',
               substitution:
-                'getbyte 的帧指针 EBP_g = EBP_m-44。于是 EBP_g+0 = EBP_m-44（call 压入的返回地址）、EBP_g+4 = EBP_m-40、EBP_g+8 = EBP_m-36、EBP_g+0xc = EBP_m-32。',
+                'call 压入返回地址后 ESP = EBP_m-44，getbyte 序言的 push %ebp 再压低 4 字节并由 mov %esp,%ebp 建立帧指针，故 EBP_g = EBP_m-48。于是 EBP_g+0 = EBP_m-48（保存的 main 的 EBP）、EBP_g+4 = EBP_m-44（call 压入的返回地址）、EBP_g+8 = EBP_m-40（实参 key）、EBP_g+0xc = EBP_m-36（实参 idx）。',
               result:
                 'getbyte 栈帧：EBP_g+0 保存的 main 的 EBP、EBP_g+4 返回地址、EBP_g+8 形参 key、EBP_g+0xc 形参 idx、EBP_g-4 局部变量 p、EBP_g-8 局部变量 pp、EBP_g-9 局部变量 b；EBP_g-0x10 是 sub 之后的栈顶，EBP_g-0x10 至 EBP_g-0xa 为未用填充。',
               basis: '三条存数指令的位移操作数 -0x9、-0x4、-0x8 直接给出 b、p、pp 相对 EBP 的位置（教材 4.1.5 非静态局部变量的存储分配）。',
@@ -272,14 +272,14 @@ const paper: Paper = {
           ],
           answer: {
             value:
-              'main 栈帧（设 main 的 EBP 为 EBP_m）：EBP_m+4 = main 的返回地址；EBP_m+0 = 保存的旧 EBP；EBP_m-4 = push %ecx 保存的 %ecx；EBP_m-8 至 EBP_m-24 = sub（立即数 0x14）留出的 20 字节，其中 EBP_m-9 = 局部变量 c（char）；EBP_m-32 至 EBP_m-25 = sub（立即数 0x8）留出的 8 字节（栈对齐用）；EBP_m-36 = 实参 idx = 2；EBP_m-40 = 实参 key = 0xab；EBP_m-44 = call 压入的返回地址（main 中偏移 0x20 处指令）。getbyte 栈帧（EBP_g = EBP_m-44）：EBP_g+0 = 保存的 main 的 EBP；EBP_g+4 = 返回地址（main+0x20）；EBP_g+8 = 形参 key = 0xab；EBP_g+0xc = 形参 idx = 2；EBP_g-4 = 局部变量 p（struct Record *）；EBP_g-8 = 局部变量 pp（struct Record *）；EBP_g-9 = 局部变量 b（char）；EBP_g-0x10 = 栈顶，EBP_g-0x10 至 EBP_g-0xa 为未用填充。',
+              'main 栈帧（设 main 的 EBP 为 EBP_m）：EBP_m+4 = main 的返回地址；EBP_m+0 = 保存的旧 EBP；EBP_m-4 = push %ecx 保存的 %ecx；EBP_m-5 至 EBP_m-24 = sub（立即数 0x14）留出的 20 字节，其中 EBP_m-9 = 局部变量 c（char）；EBP_m-32 至 EBP_m-25 = sub（立即数 0x8）留出的 8 字节（栈对齐用）；EBP_m-36 = 实参 idx = 2；EBP_m-40 = 实参 key = 0xab；EBP_m-44 = call 压入的返回地址（main 中偏移 0x20 处指令）。getbyte 栈帧（EBP_g = EBP_m-48）：EBP_g+0 = 保存的 main 的 EBP；EBP_g+4 = 返回地址（main+0x20）；EBP_g+8 = 形参 key = 0xab；EBP_g+0xc = 形参 idx = 2；EBP_g-4 = 局部变量 p（struct Record *）；EBP_g-8 = 局部变量 pp（struct Record *）；EBP_g-9 = 局部变量 b（char）；EBP_g-0x10 = 栈顶，EBP_g-0x10 至 EBP_g-0xa 为未用填充。',
             status: '独立推导',
             origin: '按 m2.o 与 m1.o 反汇编的 push/sub/call 序列逐条手推栈指针变化，并按教材 4.1.1 IA-32 过程调用约定与 4.1.5 非静态局部变量存储分配核对。',
           },
           verification:
             '反查：EBP_g+4 处应是返回地址，m2.o 中 call 指令位于偏移 0x1b、下一条指令在 0x20，故返回地址是 main+0x20，与 EBP_m-44 一致；EBP_g+0xc 处是 idx，m1.o 偏移 0x2c 的 mov 0xc(%ebp),%eax 正是取 idx，偏移 0x24 的 cmp %eax,0x8(%ebp) 正是取 key，两处位移与推导吻合。',
           scoring:
-            '两个栈帧的帧指针关系（EBP_g = EBP_m-44）、四个形参/实参位置、三个局部变量位置、以及 c 落在 EBP_m-9，各占一部分；漏标未用填充或漏标保存的 %ecx 属于细节失分。',
+            '两个栈帧的帧指针关系（EBP_g = EBP_m-48）、四个形参/实参位置、三个局部变量位置、以及 c 落在 EBP_m-9，各占一部分；漏标未用填充或漏标保存的 %ecx 属于细节失分。',
           commonErrors: [
             '把 main 里 sub（立即数 0x14）与 sub（立即数 0x8）算成一次 0x1c，导致 c 的位置与实参位置整体错位。',
             '认为 push %ecx 是给局部变量用的，其实它只是保存寄存器，落在 EBP_m-4。',
@@ -294,10 +294,10 @@ const paper: Paper = {
         },
       ],
       summary:
-        '看见「反汇编 + 画栈帧」就按 push/sub/call 顺序逐条推 ESP：先在 main 里把两个 sub 和两次 push 实参、一次 call 的净效果算出来，定出 EBP_g = EBP_m-44；再在 getbyte 里用三条存数指令的位移（-0x9、-0x4、-0x8）反查局部变量 b、p、pp 的位置。最容易错的是把两次 sub 合并、以及把 key 与 idx 的相对位置搞反。',
+        '看见「反汇编 + 画栈帧」就按 push/sub/call 顺序逐条推 ESP：先在 main 里把两个 sub 和两次 push 实参、一次 call 的净效果算出来，再算上 getbyte 序言的 push %ebp，定出 EBP_g = EBP_m-48；再在 getbyte 里用三条存数指令的位移（-0x9、-0x4、-0x8）反查局部变量 b、p、pp 的位置。最容易错的是把两次 sub 合并、漏掉 getbyte 自己的 push %ebp、以及把 key 与 idx 的相对位置搞反。',
       pitfalls: [
         'main 的栈帧里还有 push %ecx 占掉的 4 字节与两次 sub 留出的 28 字节，漏掉会把 c 的位置算错。',
-        'getbyte 的 EBP 是 main 的 EBP 减 44，不是减 40。',
+        'getbyte 的 EBP 是 main 的 EBP 减 48（call 压入返回地址 4 字节 + getbyte 的 push %ebp 4 字节），不是减 44。',
         '局部变量 b 只有 1 字节，与 pp 相邻但不能把 pp 写成从 -0x9 开始。',
       ],
       unitLinks: ['u-4-1-1', 'u-4-1-5', 'u-3-3-1'],
@@ -1211,7 +1211,7 @@ const paper: Paper = {
           originalNumber: '(4)',
           score: 5,
           prompt:
-            '假设程序执行到 getbyte 函数中偏移量为 0x6 的 movb 指令时，EBP 寄存器的值为 0xbffff5d8，则按照图中所示出的 main 函数调用 getbyte 函数时传递的实际参数值，getbyte 函数自执行偏移量 0x19 处的 jmp 指令到偏移量 0x7d 处的 nop 指令之间，对函数参数 key 和 idx 的访问是否会发生数据 Cache 缺失？请给出详细解释。',
+            '假设程序执行到 getbyte 函数中偏移量为 0x6 的 movb 指令时，EBP 寄存器的值为 0xbffff5d8，则按照图中所示出的 main 函数调用 getbyte 函数时传递的实际参数值，getbyte 函数自执行偏移量 0x19 处的 jmp 指令到偏移量 0x7d 处的 nop 指令之间，对函数参数 key 和 idx 的访问是否会发生数据 Cache 缺失？请给出详细解释。（5 分）',
           analysis: [
             {
               title: '算出 key、idx 与 movb 写入地址',

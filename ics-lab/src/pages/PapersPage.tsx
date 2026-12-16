@@ -88,7 +88,7 @@ export function PapersPage() {
                         <a href={`#/papers/${paper.paperId}`}>{paper.title}</a>
                         {paper.subtitle && <span className="papers__sub">{paper.subtitle}</span>}
                       </td>
-                      <td>{paper.pages}</td>
+                      <td>{paper.pages > 0 ? paper.pages : '无'}</td>
                       <td>{paper.totalScore === null ? '未核实' : paper.totalScore}</td>
                       <td>
                         {paper.questions.length} / {subs}

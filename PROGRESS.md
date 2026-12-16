@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。本轮实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 753 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**；布局扫描 153 路由 × 3 视口**问题 0**；e2e 10/10 通过。**已发布**：仓库 `teng78/ics-lab`（`main` 源码 + `gh-pages` 构建产物），线上 <https://teng78.github.io/ics-lab/>，线上冒烟 153 路由**问题 0**、144 个 js/css 指纹与本地 `dist` 一致。剩余未完成项只有内容复核（见「进行中 / 待办」）。
+单元内容已全部落盘：125/125 个单元文件（第 1–9 章齐），27 种实验 kind 全部实现并注册，章末复习 9/9 已落盘。全站内容复核已完成（27 个小范围代理，覆盖第 1–6、8、9 章单元、8 套试卷、9 份章末复习；第 7 章此前已复核）。复核后实测：`tsc` 0 错、`vitest` 29 文件 615 项全通过、`gate:katex` 754 片段 0 失败、`gate:errata` 23 条 0 问题、`gate:coverage` 125/125 单元 · 520 道原创练习 · 558 张复习卡 · 128 个互动 · 8 套卷 72 题 209 小问 · 章末复习 9/9 · **问题 0**、`lint:content` **问题 0 · 提示 3**；布局扫描 153 路由 × 3 视口**问题 0**；e2e 13/13 通过。**线上仍是复核前的构建**：复核改动的 88 个文件与重建的 `dist/` 只在本地，未提交、未推送（仓库 `teng78/ics-lab`，线上 <https://teng78.github.io/ics-lab/>）。
 
 ## 用户硬性规则（每次改动都不得突破）
 
@@ -106,6 +106,13 @@
 27. 发布：`git init` + 首提 `60fcbbe`（325 个文件，无 `materials/` / `dist` / 二进制）→ `gh repo create teng78/ics-lab --public` 推 `main`；再用 `git worktree add --detach` + `checkout --orphan gh-pages` + `git rm -rf .` 清空后拷入 `dist/` 与 `.nojekyll`，强推 `gh-pages`（206 个文件：`.nojekyll` / `favicon.svg` / `index.html` / `assets/`），随后移除 worktree。Pages 源 = `gh-pages` 根目录，状态 `built`，线上 <https://teng78.github.io/ics-lab/>。
 28. 修 `scripts/live-check.ts` 两处会误判的地方：① 指纹核验原先要求本地 dist 的每个 js/css 都出现在线上首页 HTML 里，而 143 个懒加载分片不在首页里，会全量误报——改为「首页引用的资源必须在本地 dist 存在」+「本地 dist 的每个 js/css 逐个带 `?v=` 与 `Cache-Control: no-cache` 请求线上，必须 200」；② 线上加载比本地慢，原先固定 `waitForTimeout(150)` 会把还没挂载的页面判成「没有 h1」——改为 `waitForSelector('h1', { timeout: 10000 })`。实测：153 路由 · 首页引用 2 个 · 逐个请求 144 个 · **问题 0**。
 29. `npm run docs:report` 重新生成 `docs/coverage.md` / `docs/paper-points.md` / `docs/papers-checklist.md`（125/125 单元 · 8 套卷 · 84 个考点条目，内容与已提交版本一致）。
+30. 全站内容复核收尾：把此前撞轮数上限的复核拆成 27 个小范围代理重派（每代理限定章节 / 单套卷 / 单份复习，要求先写报告文件再验算，增量追加），覆盖第 1–6、8、9 章单元、8 套试卷、9 份章末复习。报告在 `materials/notes/audit/*.md`；主要错因是来源页码漂移、重绘图与教材图不一致、`accepted` 数值算错。共改 88 个文件（+592 / −369）。
+31. 复核查出的引擎缺陷：`pushl` 写栈单元却不计入「数据写」统计（`popl` 的读是计入的）。已在 `src/core/algorithms/x86/ia32.ts` 的 push 分支补记内存写；唯一记录旧口径的 `u-3-3-1` 实验 note 同步改写。
+32. 复核查出的界面能力缺口：`X86StepperLab` 只有「改内存字节」「改地址表达式」，没有寄存器初值编辑，导致 u-3-1-1「把 ECX 改成别的值重跑」与 u-3-1-2「把 EDX 改成 20 再重跑」在页面上做不到。已补寄存器表下方的「改初值」一行（选寄存器 + 十进制 / 0x 十六进制 + 「设为初值」，改完机器重建并从第 1 步重新开始）；`u-3-1-2` 的程序改为第 2 步 `movl %ecx, %edx`（初值 ECX = 13），使该任务真的能翻转第 4 步的跳转；新增 `tests/e2e/unit-3-1-2.spec.ts`（3 项）锁行为。**注意：新按钮叫「设为初值」，不能叫「应用」——`unit-3-2-3.spec.ts` 用 `getByRole('button', { name: '应用' })`，同名会触发 Playwright 严格模式失败。**
+33. 复核遗留项定夺：ch6 章末复习的 cache 真题回链删掉 `pp-2023a-Q6-6`（该题考 TLB 标记位数，primary 是 `u-7-2-4`，本章复习无 TLB 内容）；`u-6-4-4` 算法 Python 片段补 `lines[group_first + victim] = cands[victim]`（切片是副本，不写回则替换不生效）；ch9 章末复习 3 处 `"Hello world!"` 统一为教材 p2097 的全角 `！`；`pp-2024` 的 Q4 / Q5 `kind`（fill / short）是按回忆稿措辞推断的，已在题干与 `limitations` 里写明「卷面题型未核实」；`u-8-2-2` 的 `examFocus.refs` 补 `pp-2014ji-Q1-4`（该小问 points 里 `u-8-2-2` 为 primary，且 items 第 4 条正是它的口径）。
+34. 试卷复核代理顺手改了两处页面显示（越界但合理，保留）：`PaperDetailPage` / `PapersPage` 对 `pages = 0` / `pdfPage = 0` 的 `pp-2024` 不再显示「卷面 p0」「0 页」，改为「卷面页码未核实」「无卷面页数（回忆稿）」「无」。
+35. 把两个可复用工具从临时目录搬进仓库：`materials/scratch/audit-lint.ts` → `ics-lab/scripts/content-lint.ts`（`npm run lint:content`）、`materials/scratch/dump-labs.ts` → `ics-lab/scripts/lab-dump.ts`（`npm run dump:labs`，需先起 `npm run preview`）。临时目录随本轮清理删除，这两个工具是复核工作流的一部分，保留。
+36. 复测整套闸门并更新 `ics-lab/docs/test-results.md`（含布局扫描首跑 1 条冷启动偶发、空载重跑为 0 的过程，以及 `gate:live` 本轮未运行的原因）。
 
 ## 进行中 / 待办
 
@@ -114,8 +121,9 @@
 - [x] `npm run docs:report` 重新生成 `docs/coverage.md`、`docs/paper-points.md`、`docs/papers-checklist.md`
 - [x] 发布到 `teng78/ics-lab` 的 `gh-pages` 分支 + 线上冒烟 + 资源指纹核对 + 隐私核验（本地 `git ls-files materials dist` 为空；远端 `gh-pages` 无教材/试卷/笔记文件）
 - [x] 交付：`README.md`（已补线上地址与实际发布命令）、`ics-lab/ADD-CONTENT.md`、来源索引 `docs/sources.md`、覆盖表、试卷清单、考点统计、测试结果
-- [ ] **未完成的复核**（交付说明里如实写「未完成」）：ch1+ch8 逐页对照教材图面、ch3 全章、试卷核对 A / B；`pp-2017ji.ts` 在试卷核对 A 中断时正在被修改，内容是否改完未复核（结构闸门与 `tsc` 通过）。要继续做就拆成更小的任务重派（每任务限定章节/单套卷，要求先写文件再自检）
-- [ ] 清理临时产物：`materials/scratch/**`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`（全部已 gitignore，不影响已发布内容；`materials/` 本体是后续复核要用的本地资料，**不要删**）
+- [x] **全站内容复核**（27 个小范围代理，报告在 `materials/notes/audit/*.md`；复核代理明确留下的「未核实」全部保留，未凭常识补写）
+- [x] 清理临时产物：`materials/scratch/**`、`materials/audit-dump/**`、`materials/_tmp_*.txt`、`materials/_tmp_render`、`materials/tmp-render`、`.render`、`.tmp-pages`、`.tmp-render`、`.tmp_render`、`tmp-render`、`ics-lab/tmp`、`ics-lab/test-results`（`materials/` 本体是后续复核要用的本地资料，保留；实验导出可用 `npm run dump:labs` 重新生成）
+- [ ] **复核后的内容尚未发布**：88 个改动文件与重建的 `dist/` 只在本地，未 commit、未 push。要上线需：`git add` 指定文件 → commit → push `main` → `npm run build` → worktree 推 `gh-pages` → `npm run gate:live` → `git ls-files materials dist` 复核为空
 
 ## 协作约定
 
@@ -124,7 +132,8 @@
 - 临时脚本放 `materials/scratch/`，用完删除；`scripts/` 只放可复用的工具。
 - 含 `\\` 的脚本不用 bash heredoc 落盘，用 Write/Edit 工具。
 - 子代理并发上限 20（`QODERCN_CLI_MAX_CONCURRENT_SUBAGENTS`），超限的派发会失败；任务拆小、要求「先写文件再自检」。
-- 每次改动后必须跑：`npm run typecheck`、`npm run test`、`npm run gate:katex`、`npm run gate:coverage`、`npm run build`；发布前再跑布局扫描、Playwright 与线上冒烟。
+- 每次改动后必须跑：`npm run typecheck`、`npm run test`、`npm run gate:katex`、`npm run gate:coverage`、`npm run build`；改内容还要跑 `npm run lint:content`；发布前再跑布局扫描、Playwright 与线上冒烟。
+- 复核报告一律写进 `materials/notes/audit/<范围名>.md`（开工先建文件，每复核完一个单元 / 一套卷 / 一份复习就追加一段）；任务书在 `materials/notes/audit/BRIEF*.md`。
 - 改完内容必须更新本文件。
 
 ## 坑清单（本项目实际踩过的）

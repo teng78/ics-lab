@@ -142,7 +142,7 @@ const content: UnitContent = {
         '把 printf() 说成系统调用封装函数：printf 属于 C 标准 I/O 库函数，在用户态执行；它最终转到系统级 I/O 函数 write()，由 write() 对应的指令序列中的陷阱指令使 CPU 从用户态转到内核态。',
       figure: {
         id: 'fig-9-3-inline',
-        caption: '图 9.3 C 标准 I/O 库函数与 UNIX 系统级 I/O 函数（按教材 p1903 页图重绘）。',
+        caption: '图 9.3 C 标准 I/O 库函数与 UNIX 系统级 I/O 函数之间的关系（按教材 p1903 页图重绘）。',
         svg: FIG_9_3_SVG,
         viewBox: '0 0 620 310',
         alt: '左上方一个浅蓝方框，两列六行列出 C 标准 I/O 库函数：fopen 与 fclose、fread 与 fwrite、fscanf 与 fprintf、sscanf 与 sprintf、fgets 与 fputs、fflush 与 fseek。左下方一个浅蓝方框，两列三行列出 UNIX 系统级 I/O 函数：open 与 read、write 与 lseek、stat 与 close。右侧一个大方框，标题「C 语言应用程序」，框内左下角有一个小框写「C 标准 I/O 库函数」，其下是一个通栏小框写「UNIX 系统级 I/O 函数（通过系统调用访问）」。两条虚线箭头从右侧大框分别指向左上方的库函数框和左下方的系统级 I/O 函数框。',
@@ -162,7 +162,7 @@ const content: UnitContent = {
       kind: 'figure',
       id: 'fig-9-4',
       caption:
-        '图 9.4 从 main() 调用 printf() 到 sys_write() 的调用与返回（按教材 p1903 底部 / p1904 顶部的跨页图重绘）。左虚线区「用户空间，运行在用户态」里依次是用户程序 main()、printf() 标准库函数、write() 封装函数；右虚线区「内核空间，运行在内核态」里依次是系统调用处理程序 system_call()、系统调用服务例程 sys_write()。上方四条箭头是调用方向（main→printf 实线、printf→write 虚线、write→system_call 实线、system_call→sys_write 实线），下方四条箭头是返回方向（sys_write→system_call 实线、system_call→write 实线、write→printf 虚线、printf→main 实线）。',
+        '图 9.4 IA-32/x86-64+Linux 系统中 write 操作执行过程（按教材 p1903 底部 / p1904 顶部的跨页图重绘）。左虚线区「用户空间，运行在用户态」里依次是用户程序 main()、printf() 标准库函数、write() 封装函数；右虚线区「内核空间，运行在内核态」里依次是系统调用处理程序 system_call()、系统调用服务例程 sys_write()。上方四条箭头是调用方向（main→printf 实线、printf→write 虚线、write→system_call 实线、system_call→sys_write 实线），下方四条箭头是返回方向（sys_write→system_call 实线、system_call→write 实线、write→printf 虚线、printf→main 实线）。',
       svg: FIG_9_4_SVG,
       viewBox: '0 0 830 230',
       alt: '左边一个虚线框，标注「用户空间，运行在用户态」，框内并排三个代码框，第一个写 main() { … printf(); … }，第二个写 printf() { … xxxx(); … }，第三个写 write() { … int $0x80 … }。右边一个虚线框，标注「内核空间，运行在内核态」，框内并排两个代码框，第四个写 system_call() { … xxxx(); … }，第五个写 sys_write() { … }。五个代码框之间上方有向右的箭头表示调用：main 到 printf 是实线，printf 到 write 是虚线，write 到 system_call 是实线，system_call 到 sys_write 是实线；下方有向左的箭头表示返回：sys_write 到 system_call 是实线，system_call 到 write 是实线，write 到 printf 是虚线，printf 到 main 是实线。五个代码框下方分别标注：用户程序、printf() 标准库函数、write() 封装函数、系统调用处理程序、系统调用服务例程。',
@@ -261,7 +261,7 @@ const content: UnitContent = {
     {
       kind: 'code',
       lang: 'c',
-      caption: '图 9.6 使用 C 标准库函数复制文件的示例程序（教材 p1906 代码框，原样）',
+      caption: '图 9.6 使用 C 标准库函数的示例程序（教材 p1906 代码框，原样）',
       lines: [
         'void filecopy(FILE *infp, FILE *outfp) {',
         '    ssize_t len;',
@@ -287,7 +287,7 @@ const content: UnitContent = {
         question:
           '先预测下一步发生在图 9.4 的哪一个代码框里、是往下走（调用）还是往上走（返回），再逐步推进。重点看三处：第 9 步陷阱指令之后跨过用户态 / 内核态分界线的那一步，第 11 步 system_call() 按系统调用号分发的那一步，以及第 14 步回到陷阱指令后面一条指令的那一步。',
         tasks: [
-          '第 1–3 步：请求还在用户空间。main()、printf()、write() 这三个代码框各命中几步？',
+          '第 1–3 步：请求还在用户空间，这三步落在 main() 与 printf() 两个代码框里。整个实验里 main()、printf()、write() 这三个代码框各命中几步？',
           '第 4–8 步：图 9.5 的第 2～6 行分别把什么送进了哪个寄存器？',
           '第 9 步：这条指令叫什么？它让 CPU 从什么态转到什么态？',
           '第 10–11 步：CPU 切换到内核态后首先执行的是谁？它靠哪个寄存器里的什么值做分发？',

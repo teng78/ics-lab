@@ -216,7 +216,7 @@ const content: UnitContent = {
       intermediates: [
         '1 KB = 1024 B、1 MB = 1 048 576 B、1 GB = 1 073 741 824 B；16 KB = 16 × 1024 = 16384 B。',
         'IA-32（32 位机器）下：char 1 B、short int 2 B、int 4 B、long int 4 B、long long 8 B、char* 4 B、float 4 B、double 8 B。',
-        '64 位机器下只有 long int 与 char* 变成 8 B，其余七行与 32 位机器相同。',
+        '64 位机器下只有 long int 与 char* 变成 8 B，其余六行（char、short int、int、long long、float、double）与 32 位机器相同。',
         '比例系数 S 的取值 1、2、4、8 就是操作数的字节数，来源是元素类型而不是数组长度。',
       ],
       pitfalls: [

@@ -57,7 +57,12 @@ const content: UnitContent = {
       label: '定义 5.2.3-1 ELF 可执行文件的组成',
       text: 'ELF 可执行文件由 ELF 头、程序头表、节头表以及各个不同的节组成。程序头表（program header table）也称段头表（segment header table），它是一个结构体数组，用于描述可执行文件中这些连续的、具有相同访问属性的代码和数据段如何映射到存储空间（通常是虚拟地址空间）中，每个表项对应一个连续的存储段或特殊节。',
       counterexample: '节头表描述的是「文件里有哪些节」，程序头表描述的是「这些节怎么映射到内存」；可重定位文件只有链接视图，没有程序头表，实验里会明确提示「params.segments 未给出：这是一个只有链接视图的对象」。',
-      source: { tag: 'textbook', page: 995, bookRef: '图 5.6' },
+      source: {
+        tag: 'textbook',
+        page: 995,
+        bookRef: '图 5.6',
+        note: '首句「ELF 可执行文件由 ELF 头、程序头表、节头表以及各个不同的节组成」在 p994 末；图 5.6 印在 p995；第二句「程序头表用于描述这种映射关系，每个表项对应一个连续的存储段或特殊节」在 p996',
+      },
     },
     {
       kind: 'table',
@@ -146,16 +151,20 @@ const content: UnitContent = {
         ['LOAD', '0x000f0c', '0x08049f0c', '0x08049f0c', '0x00108', '0x00110', 'RW', '0x1000'],
         ['DYNAMIC', '0x000f20', '0x08049f20', '0x08049f20', '0x000d0', '0x000d0', 'RW', '0x4'],
         ['NOTE', '0x000148', '0x08048148', '0x08048148', '0x00044', '0x00044', 'R', '0X4'],
-        ['GNU_STACK', '0x000000', '0x0000000', '0x0000000', '0x00000', '0x00000', 'RW', '0x4'],
+        ['GNU_STACK', '0x000000', '0x00000000', '0x00000000', '0x000000', '0x000000', 'RW', '0x4'],
         ['GNU_RELRO', '0x000f0c', '0x08049f0c', '0x08049f0c', '0x000f4', '0x000f4', 'R', '0x1'],
       ],
-      note: 'INTERP 表项下方卷面另印一行「[Requesting program interpreter: /lib/ld-linux.so.2]」。GNU_STACK 的 VirtAddr / PhysAddr 卷面印成 0x0000000（7 位十六进制），NOTE 的 Align 卷面印成 0X4（大写 X），均按扫描件原样转写。',
+      note: 'INTERP 表项下方卷面另印一行「[Requesting program interpreter: /lib/ld-linux.so.2]」。NOTE 的 Align 卷面印成 0X4（大写 X），按扫描件原样转写；其余各列位数与同列其它表项一致（Offset 6 位、VirtAddr / PhysAddr 8 位、FileSiz / MemSiz 6 位）。',
       source: { tag: 'textbook', page: 996, bookRef: '图 5.7' },
     },
     {
       kind: 'p',
       text: '图 5.7 给出的程序头表中有 8 个表项，其中有两个是可装入段（Type=LOAD）对应的表项信息。第一个可装入段对应可执行文件中第 0x00000～0x004d3 字节的内容（包括 ELF 头、程序头表以及 .init 节、.text 节和 .rodata 节等），映射到虚拟地址 0x8048000 开始的长度为 0x004d4 字节的区域，按 0x1000 = 2^12 = 4KB 对齐，具有只读/执行权限（Flg=RE），它是一个只读代码段。',
-      source: { tag: 'textbook', page: 996 },
+      source: {
+        tag: 'textbook',
+        page: 996,
+        note: '前两句在 p996 末段；「按 0x1000 = 2^12 = 4KB 对齐，具有只读/执行权限（Flg=RE），它是一个只读代码段」一句接在 p997 首行',
+      },
     },
     {
       kind: 'p',

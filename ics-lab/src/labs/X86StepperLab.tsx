@@ -94,6 +94,8 @@ export function X86StepperLab({ spec, replay }: LabProps) {
   const [message, setMessage] = useState<string | null>(null);
   const [editingByte, setEditingByte] = useState<number | null>(null);
   const [byteText, setByteText] = useState('');
+  const [regPick, setRegPick] = useState<Reg32>('ECX');
+  const [regText, setRegText] = useState('');
   const [editLine, setEditLine] = useState<number | null>(null);
   const [addrBase, setAddrBase] = useState<string>('');
   const [addrIndex, setAddrIndex] = useState<string>('');
@@ -258,6 +260,21 @@ export function X86StepperLab({ spec, replay }: LabProps) {
     setMessage(`已把 0x${addr.toString(16).toUpperCase()} 改为 ${formatHex(value, 8)}，从第 1 步重新开始。`);
   };
 
+  const applyReg = (text: string) => {
+    const raw = text.trim();
+    const value = Number.parseInt(raw, /^[-+]?0x/i.test(raw) ? 16 : 10);
+    if (!Number.isFinite(value) || value < -0x80000000 || value > 0xffffffff) {
+      setMessage(`「${text}」不是 32 位整数（支持 20、0x14 或 -1）`);
+      return;
+    }
+    const next = value >>> 0;
+    setOverride({ ...init, registers: { ...(init.registers ?? {}), [regPick]: next } });
+    setRegText('');
+    setCheck(null);
+    setSelected([]);
+    setMessage(`已把 ${regPick} 初值改为 ${formatHex(next)}（十进制 ${formatSigned(next, 32)}），从第 1 步重新开始。`);
+  };
+
   const memoryBase = init.memory?.base ?? 0x1000;
   const memorySize = init.memory?.size ?? 64;
   const memRows: number[] = [];
@@ -349,7 +366,7 @@ export function X86StepperLab({ spec, replay }: LabProps) {
         </div>
 
         <div className="lab__regs">
-          <h5>寄存器</h5>
+          <h5>寄存器（可选一个改初值）</h5>
           <table>
             <tbody>
               {REG32.map((reg) => (
@@ -361,6 +378,30 @@ export function X86StepperLab({ spec, replay }: LabProps) {
               ))}
             </tbody>
           </table>
+          <div className="lab__reg-edit">
+            <label>
+              改初值
+              <select value={regPick} onChange={(e) => setRegPick(e.target.value as Reg32)}>
+                {REG32.map((reg) => (
+                  <option key={reg} value={reg}>
+                    {reg}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <input
+              value={regText}
+              placeholder="20 或 0x14"
+              aria-label={`${regPick} 初值`}
+              onChange={(e) => setRegText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') applyReg(regText);
+              }}
+            />
+            <button type="button" onClick={() => applyReg(regText)}>
+              设为初值
+            </button>
+          </div>
           <h5>标志位</h5>
           <p className="lab__flags">
             ZF={state.flags.ZF} SF={state.flags.SF} OF={state.flags.OF} CF={state.flags.CF}

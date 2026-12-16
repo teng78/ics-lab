@@ -128,7 +128,11 @@ function QuestionView({ question }: { question: Question }) {
         第 {question.originalNumber} 题
         {question.score !== undefined && <span className="paper__score">（{question.score} 分）</span>}
         <span className="paper__kind">{question.kind}</span>
-        <span className="paper__page">卷面 p{question.pdfPage}</span>
+        {question.pdfPage > 0 ? (
+          <span className="paper__page">卷面 p{question.pdfPage}</span>
+        ) : (
+          <span className="paper__page">卷面页码未核实</span>
+        )}
       </h3>
 
       <div className="paper__part">
@@ -257,7 +261,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
       <article className="page__main paper">
         <header className="paper__head">
           <p className="unit__crumb">
-            往年卷 · {paper.sourceFile} · {paper.pages} 页
+            往年卷 · {paper.sourceFile} · {paper.pages > 0 ? `${paper.pages} 页` : '无卷面页数（回忆稿）'}
           </p>
           <h1>{paper.title}</h1>
           {paper.subtitle && <p className="paper__subtitle">{paper.subtitle}</p>}
