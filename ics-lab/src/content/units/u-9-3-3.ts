@@ -149,7 +149,7 @@ const content: UnitContent = {
   unitId: 'u-9-3-3',
   contentVersion: 1,
   opening:
-    '键盘中断服务程序跑到一半，又来了一个优先级更高的网卡中断。CPU 是把键盘的处理扔掉，还是先停下来把网卡做完？做完之后又该回到哪里——键盘的服务程序，还是用户进程？',
+    '处理键盘中断时，CPU 又响应了优先级更高的网卡中断。网卡中断处理结束后，先返回键盘中断服务程序，还是直接返回用户进程？',
   source: { tag: 'textbook', page: 1977, bookRef: '9.3.3 中断服务程序' },
   requires: ['u-8-2-4', 'u-9-3-2'],
   terms: [

@@ -96,7 +96,7 @@ const MM_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-6-1-2',
   contentVersion: 1,
-  opening: '指令给出主存地址 0x1234，图 6.1 的数据线有 64 位：这一次访存到底取走了几个主存单元，0x1234 又是第几个存储字里的第几个字节？',
+  opening: '图 6.1 按字节编址，数据线宽 64 位。一次最多能传几个字节？地址 0x1234 在所在存储字内的偏移是多少？',
   source: { tag: 'textbook', page: 1211, bookRef: '6.1.2 主存储器的组成和基本操作' },
   requires: ['u-6-1-1'],
   terms: [

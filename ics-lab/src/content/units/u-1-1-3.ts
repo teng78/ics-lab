@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-1-3',
   contentVersion: 1,
-  opening: '一条指令执行完，CPU 凭什么知道下一条指令在哪？jmp 又是怎么把「自动」这件事改掉的？',
+  opening: '执行完一条指令，CPU 从哪里取下一条？如果刚执行的是 jmp 呢？',
   source: { tag: 'textbook', page: 23, bookRef: '1.1.3 程序和指令的执行过程' },
   requires: ['u-1-1-1', 'u-1-1-2'],
   terms: [

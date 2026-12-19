@@ -46,7 +46,7 @@ const content: UnitContent = {
   unitId: 'u-4-2-2',
   contentVersion: 1,
   opening:
-    '`for (i=1; i<=n; i++) result+=i;` 编译出来有两条条件跳转指令，例 4.10 的 for 循环却只有一条。少掉的那一条被编译器省在了哪里？',
+    '同样是 for 循环，一段汇编有两条条件跳转，例 4.10 却只有一条。两段代码分别在什么时候检查循环条件？',
   source: { tag: 'textbook', page: 835, bookRef: '4.2.2 循环语句的机器级表示' },
   requires: ['u-4-2-1', 'u-3-3-4'],
   terms: [

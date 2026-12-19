@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-6-1',
   contentVersion: 1,
-  opening: 'x = 0xFA、y = 0x7B 时，`!(x^y)` 和 `~(x^y)` 都是在「取反」，为什么一个得 00H、一个得 7EH？',
+  opening: '取 8 位数 x = 0xFA、y = 0x7B。只看结果的低 8 位，为什么 !(x^y) 得到 00H，而 ~(x^y) 得到 7EH？',
   source: { tag: 'textbook', page: 224, bookRef: '2.6.1 按位运算和逻辑运算' },
   requires: ['u-2-1-1', 'u-2-5-1'],
   terms: [

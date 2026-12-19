@@ -9,7 +9,7 @@ const content: UnitContent = {
   unitId: 'u-9-5-2',
   contentVersion: 1,
   opening:
-    'shell 已经被挂起、CPU 正在跑进程 P，此时你按下键盘上的一个「.」键——这个按键要经过哪几个部件、哪几层软件，才变成终端上回显的那个字符？',
+    'shell 已经阻塞，CPU 正在运行进程 P。这时按下句点键，从键盘发出中断请求到终端显示「.」，中间经过了哪些步骤？',
   source: { tag: 'textbook', page: 2093, bookRef: '9.5.2 用户从键盘输入命令行' },
   requires: ['u-9-5-1', 'u-9-4-5', 'u-9-3-3'],
   terms: [

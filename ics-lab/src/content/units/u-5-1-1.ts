@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-1-1',
   contentVersion: 1,
-  opening: '同一份 main.c，`gcc -E`、`gcc -S`、`gcc -c` 吐出来的东西为什么一个是文本、一个还是文本、一个却是二进制？汇编这一步到底把什么留到链接时才定？',
+  opening: '分别用 gcc -E、gcc -S 和 gcc -c 处理 main.c，哪一步开始生成二进制文件？哪些地址还要等到链接时才能确定？',
   source: { tag: 'textbook', page: 975, bookRef: '5.1.1 编译和汇编' },
   requires: ['u-1-2-2'],
   terms: [

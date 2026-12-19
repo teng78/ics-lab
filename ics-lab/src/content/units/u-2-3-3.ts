@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-3-3',
   contentVersion: 1,
-  opening: '同一个 32 位串 0xC0A00000，为什么既能算出 −5.0，又能在别的题里变成一个完全不同的数？',
+  opening: '按 IEEE 754 单精度格式解读 0xC0A00000，怎样从符号位、阶码和尾数字段算出 −5.0？',
   source: { tag: 'textbook', page: 160, bookRef: '2.3.3 IEEE 754 浮点数标准' },
   requires: ['u-2-3-1', 'u-2-3-2'],
   terms: [
@@ -290,7 +290,7 @@ const content: UnitContent = {
         'pp-2021-Q2-4',
         'pp-2023a-Q1-8',
       ],
-      source: { tag: 'exam', note: 'refs 全部取自 ics-lab/src/content/papers/data/ 下真实存在的 subId；不写考频、不做预测' },
+      source: { tag: 'exam', note: '题号对应已收录的往年卷小问。' },
     },
     {
       kind: 'exercise',

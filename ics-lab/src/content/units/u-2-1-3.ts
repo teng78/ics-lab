@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-1-3',
   contentVersion: 1,
-  opening: '机器里只有 0 和 1，小数点写不进去 —— 那 0.5 和 1073741824 凭什么共用同一串 32 位？',
+  opening: '0x40000000 既能表示 1073741824，也能表示 0.5。两种读法把小数点放在哪里？',
   source: { tag: 'textbook', page: 95, bookRef: '2.1.3 定点数与浮点数' },
   requires: ['u-2-1-1', 'u-2-1-2'],
   terms: [

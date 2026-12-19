@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-7-4',
   contentVersion: 1,
-  opening: 'CPU 从加电到断电只重复一件事：读出 PC 所指的指令并执行它。那遇到非法操作码、缺页、除数为 0 时，它靠什么停下来？停下来之后还能不能回到原来的地方？',
+  opening: '遇到非法操作码、缺页或除数为零时，CPU 怎样转去处理异常？处理结束后，哪些情况可以重新执行原指令？',
   source: { tag: 'textbook', page: 1181, bookRef: '5.7.4 打断程序正常执行的事件' },
   requires: ['u-5-7-3', 'u-5-7-2'],
   terms: [

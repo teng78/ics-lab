@@ -9,7 +9,7 @@ const content: UnitContent = {
   unitId: 'u-2-6-6',
   contentVersion: 1,
   opening:
-    '编译器把 `x * 20` 翻译成 `(x<<4)+(x<<2)`，却把 `x / 4` 翻译成「先加 3 再右移 2 位」——同样是乘除，为什么一个直接移位、一个要先加偏移量？',
+    '用算术右移两位代替整数除以 4，为什么正数可以直接移，负数却要先加 3？用 −7 试一下，两个结果相差多少？',
   source: { tag: 'textbook', page: 232, bookRef: '2.6.6 常量的乘除运算' },
   requires: ['u-2-6-1', 'u-2-6-2', 'u-2-6-5'],
   terms: [

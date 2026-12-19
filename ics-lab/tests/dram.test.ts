@@ -6,7 +6,7 @@ import {
   parseDramParams,
 } from '../src/core/algorithms/memory/dram';
 
-/** 16K×8 位 DRAM 芯片：16384 字节、字长 8 位、地址引脚 14 根（行列各 7 位） */
+/** 16K×8 位 DRAM 芯片：片内地址 14 位，行列各 7 位，分时共用 7 根地址引脚。 */
 const CHIP = { capacityBytes: 16384, wordBits: 8, addressPins: 14 };
 
 describe('6.2 DRAM 参数校验', () => {
@@ -15,10 +15,10 @@ describe('6.2 DRAM 参数校验', () => {
     expect(p).toEqual({ rows: 65536, cols: 32, address: 0x12345, chip: CHIP });
   });
 
-  it('芯片字数与地址引脚数对不上要报错', () => {
+  it('芯片字数与片内地址位数对不上要报错', () => {
     expect(() =>
       parseDramParams({ rows: 65536, cols: 32, address: 0, chip: { ...CHIP, addressPins: 13 } }),
-    ).toThrow(/与地址引脚数 13 不一致/);
+    ).toThrow(/与片内地址位数 13 不一致/);
   });
 
   it('目标字长不是 8 的整数倍要报错', () => {
@@ -74,6 +74,12 @@ describe('6.2 位扩展与字扩展由芯片规格推导', () => {
     expect(d.chipCols).toBe(128);
   });
 
+  it('14 位片内地址分两次发送，行列共用 7 根地址引脚', () => {
+    expect(d.params.chip.addressPins).toBe(14);
+    expect(d.physicalAddressPins).toBe(7);
+    expect(d.steps[1].lines.join('')).toContain('复用后需要 7 根地址引脚');
+  });
+
   it('位扩展 32 ÷ 8 = 4，字扩展 64K ÷ 16K = 4，共 16 片', () => {
     expect(d.bitExpansion).toBe(4);
     expect(d.wordExpansion).toBe(4);
@@ -109,6 +115,9 @@ describe('6.2 位扩展与字扩展由芯片规格推导', () => {
       }),
     );
     expect(narrow.chipWords).toBe(131072);
+    expect(narrow.chipRowBits).toBe(9);
+    expect(narrow.chipColBits).toBe(8);
+    expect(narrow.physicalAddressPins).toBe(9);
     expect(narrow.bitExpansion).toBe(32);
     expect(narrow.wordExpansion).toBe(1);
     expect(narrow.chipCount).toBe(32);

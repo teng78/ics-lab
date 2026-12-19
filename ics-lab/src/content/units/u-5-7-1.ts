@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-7-1',
   contentVersion: 1,
-  opening: '在 shell 里敲 ./test 回车之后，机器指令还没被执行过一次——那 18 个字节的 main 到底什么时候、从哪里进了内存？',
+  opening: '在 shell 中运行 ./test 时，加载器建立映射和 CPU 首次执行 main 是两个时刻。main 的 18 个字节什么时候才需要读入主存？',
   source: { tag: 'textbook', page: 1177, bookRef: '5.7.1 可执行文件的加载' },
   requires: ['u-5-1-2', 'u-5-2-4'],
   terms: [

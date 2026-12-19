@@ -125,7 +125,7 @@ const LRU_COUNTER_SVG = (() => {
 const content: UnitContent = {
   unitId: 'u-6-4-3',
   contentVersion: 1,
-  opening: '第 0 组的两个行里分别放着主存第 0 块和第 8 块，现在要装入第 16 块——它只能进第 0 组，淘汰哪一块？',
+  opening: '第 0 组的两行分别存着主存块 0 和 8。现在要把块 16 也放进这一组，还需要知道什么才能决定淘汰哪一块？',
   source: { tag: 'textbook', page: 1383, bookRef: '6.4.3 cache的替换算法' },
   requires: ['u-6-4-1', 'u-6-4-2'],
   terms: [

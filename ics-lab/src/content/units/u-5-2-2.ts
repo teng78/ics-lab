@@ -65,7 +65,7 @@ const content: UnitContent = {
   unitId: 'u-5-2-2',
   contentVersion: 1,
   opening:
-    '`readelf -S test.o` 里有两行读数一模一样：.bss 和 .rodata 的 Off 都是 00009c。同一段文件区间怎么可能同时放两个节？由此能推断出 .bss 的什么性质？',
+    '运行 readelf -S test.o，发现 .bss 和 .rodata 的文件偏移都是 00009c。两个节的内容会重叠吗？',
   source: { tag: 'textbook', page: 988, bookRef: '5.2.2 可重定位文件格式' },
   requires: ['u-5-2-1'],
   terms: [

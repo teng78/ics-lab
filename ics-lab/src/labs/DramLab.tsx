@@ -176,8 +176,8 @@ export function DramLab({ spec, replay }: LabProps) {
           （{hex(derivation.targetBytes)}）
         </span>
         <span>
-          芯片：{derivation.params.chip.capacityBytes} B、字长 {derivation.params.chip.wordBits} 位、地址引脚{' '}
-          {derivation.params.chip.addressPins} 根
+          芯片：{derivation.params.chip.capacityBytes} B、字长 {derivation.params.chip.wordBits} 位、片内地址{' '}
+          {derivation.params.chip.addressPins} 位，行列复用后需要 {derivation.physicalAddressPins} 根地址引脚
         </span>
         <span>
           当前地址：{hex(derivation.address)}（十进制 {derivation.address}）

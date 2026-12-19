@@ -1,138 +1,100 @@
 import { useEffect, useState } from 'react';
 import { loadReview } from '../content/reviews';
-import { manifest, unitsMissingContent, UNIT_TOTAL } from '../content';
+import { manifest, UNIT_TOTAL } from '../content';
 import { BlockRenderer } from '../components/BlockRenderer';
 import { Rail, RailShortcuts } from '../components/Rail';
-import { expectedPaperCount, paperIds } from '../content/papers';
-import { getProgress, readUnitIds, useStoreVersion } from '../data/learning';
+import { paperIds } from '../content/papers';
+import { getProgress, getSettings, getWrongBook, getBookmarks, allNotes, allCardRecords, readUnitIds, useStoreVersion } from '../data/learning';
+import { Icon, type IconName } from '../components/Icon';
+import { studyTools, UnitLinks } from '../components/Sidebar';
+
+const chapterIcons: IconName[] = ['cpu', 'binary', 'terminal', 'code', 'link', 'layers', 'disk', 'flow', 'io'];
 
 export function HomePage() {
   useStoreVersion();
   const read = new Set(readUnitIds());
-  const missing = unitsMissingContent();
-  const entry = manifest.entryUnitId;
-  const readCount = manifest.units.filter((u) => read.has(u.unitId)).length;
+  const readCount = manifest.units.filter(u => read.has(u.unitId)).length;
+  const percent = Math.round(readCount / UNIT_TOTAL * 100);
+  const lastId = getSettings().lastUnitId;
+  const last = lastId && manifest.unitById[lastId]?.hasContent ? manifest.unitById[lastId] : null;
+  const entry = last ?? manifest.units.find(u => u.hasContent && !read.has(u.unitId)) ?? manifest.units[0];
+  const [expanded, setExpanded] = useState<number[]>([]);
+  const counts = {
+    cards: allCardRecords().filter(r => r.state === 'mastered').length + ' 张已掌握',
+    wrong: getWrongBook().filter(r => !r.resolved).length + ' 道待订正',
+    notes: allNotes().length + ' 条',
+    bookmarks: getBookmarks().length + ' 个',
+    backup: '',
+  };
 
-  return (
-    <div className="page">
-      <div className="page__main home">
-        <h1>ICS Lab · 计算机系统实验室</h1>
-        <p className="home__lead">
-          《计算机系统：基于 x86+Linux 平台》第 1–9 章非星标内容的复习站：{UNIT_TOTAL} 个学习单元、
-          {expectedPaperCount} 套往年卷。每节先给考点速览，再给定义、定理、算法、可操作的实验和原创练习。
-        </p>
-
-        <section className="home__start">
-          <h2>从哪里开始</h2>
-          <p>
-            {entry ? (
-              <>
-                样板单元：<a href={`#/unit/${entry}`}>{manifest.unitById[entry]?.bookNumber} {manifest.unitById[entry]?.title}</a>
-                （先看这一节，实验与错题重放都在这里）
-              </>
-            ) : (
-              '发布配置没有指定入口单元。'
-            )}
-          </p>
-          <p>
-            已读 {readCount} / {UNIT_TOTAL} 个单元。
-            <a href="#/progress"> 打开进度表</a>
-          </p>
-        </section>
-
-        <section className="home__chapters">
-          <h2>教材章节</h2>
-          <ul className="home__chapter-list">
-            {manifest.chapters.map((chapter) => {
-              const done = chapter.unitIds.filter((id) => read.has(id)).length;
-              return (
-                <li key={chapter.id}>
-                  <a href={`#/chapter/${chapter.number}`}>
-                    第 {chapter.number} 章 {chapter.title}
-                  </a>
-                  <span className="home__count">
-                    {done} / {chapter.unitIds.length} 单元
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section className="home__papers">
-          <h2>往年卷</h2>
-          <p>
-            {paperIds.length} 套卷子独立成章，与教材进度分开统计。
-            <a href="#/papers"> 进入往年卷总览</a>
-          </p>
-        </section>
-
-        <section className="home__tools">
-          <h2>工具</h2>
-          <ul>
-            <li>
-              <a href="#/cards">复习卡</a>（可导出 Anki TSV）
-            </li>
-            <li>
-              <a href="#/wrong">错题本</a>（可回到出错现场）
-            </li>
-            <li>
-              <a href="#/search">全文搜索</a>
-            </li>
-            <li>
-              <a href="#/graph">知识关系图</a>
-            </li>
-            <li>
-              <a href="#/backup">备份与恢复</a>（版本化 JSON）
-            </li>
-          </ul>
-        </section>
-
-        <section className="home__privacy">
-          <h2>数据边界</h2>
-          <p>
-            阅读、练习、错题、卡片、笔记、书签只存在本机浏览器（IndexedDB，localStorage 只做进度镜像），没有账号、没有网络请求、没有遥测。换机器请用「备份与恢复」导出 JSON。
-          </p>
-        </section>
-
-        {missing.length > 0 && (
-          <section className="home__pending" role="status">
-            <h2>待补内容</h2>
-            <p>
-              还有 {missing.length} 个单元在发布清单里但正文未写（进度分母已计入）：
-              {missing.slice(0, 12).join('、')}
-              {missing.length > 12 ? ' …' : ''}
-            </p>
-          </section>
-        )}
+  return <div className="home">
+    <section className="course-intro">
+      <img className="processor" src="./processor.svg" alt="" width="660" height="272"/>
+      <h1>计算机系统</h1>
+      <p>基于 x86 + Linux 平台 · 第 1–9 章非星标内容</p>
+      <div className="metadata">
+        <span><Icon name="book"/>{manifest.chapters.length} 章</span>
+        <span><Icon name="layers"/>{UNIT_TOTAL} 个单元</span>
+        <a href="#/papers"><Icon name="paper"/>{paperIds.length} 套往年卷</a>
       </div>
-
-      <Rail title="站点">
-        <section className="rail__box">
-          <h3>规模</h3>
-          <p>
-            {manifest.counts.chapters} 章 · {manifest.counts.sections} 节 · {UNIT_TOTAL} 个学习单元
-          </p>
-          <p>往年卷 {paperIds.length} 套（独立成章）</p>
+      <div className="home-start">
+        <a className="primary" href={'#/unit/' + entry.unitId}>{last ? '继续学习' : '开始学习'}<Icon name="arrow"/></a>
+        <span>{entry.bookNumber} {entry.title}</span>
+      </div>
+    </section>
+    <div className="home-body">
+      <section className="chapter-index">
+        <div className="section-head">
+          <h2>课程目录</h2>
+          <button type="button" onClick={() => setExpanded(expanded.length ? [] : manifest.chapters.map(c => c.number))}>
+            {expanded.length ? '全部收起' : '全部展开'}
+            <Icon name="right" size={15}/>
+          </button>
+        </div>
+        <ol>
+          {manifest.chapters.map(ch => {
+            const done = ch.unitIds.filter(id => read.has(id)).length;
+            const open = expanded.includes(ch.number);
+            const toggle = () => setExpanded(open ? expanded.filter(n => n !== ch.number) : [...expanded,ch.number]);
+            return <li key={ch.id}>
+              <div className="chapter-row">
+                <a href={'#/chapter/' + ch.number}>
+                  <span className="chapter-symbol"><Icon name={chapterIcons[ch.number - 1] ?? 'book'} size={22}/></span>
+                  <span className="chapter-number">第 {ch.number} 章</span>
+                  <strong>{ch.title}</strong>
+                </a>
+                <button type="button" onClick={toggle} aria-expanded={open}
+                  aria-label={(open ? '收起' : '展开') + '第 ' + ch.number + ' 章'}>
+                  <span>{done} / {ch.unitIds.length} <span>单元</span></span>
+                  <Icon name="right" size={17}/>
+                </button>
+              </div>
+              {open && <UnitLinks ids={ch.unitIds}/>}
+            </li>;
+          })}
+        </ol>
+      </section>
+      <aside className="study-tools">
+        <section className="study-summary">
+          <div className="section-head"><h2>学习进度</h2><a href="#/progress">查看详情<Icon name="right" size={15}/></a></div>
+          <div className="progress-line"><strong>{percent}%</strong><span>已读 {readCount} / {UNIT_TOTAL} 个单元</span></div>
+          <progress aria-label="单元阅读进度" value={readCount} max={UNIT_TOTAL}/>
         </section>
-        <section className="rail__box">
-          <h3>怎么用</h3>
-          <ol>
-            <li>先读每节的「考点速览」</li>
-            <li>做实验，先预测再执行</li>
-            <li>做练习，错题自动进错题本</li>
-            <li>考前过一遍复习卡与往年卷</li>
-          </ol>
+        <section className="tool-list">
+          <h2>复习工具</h2>
+          {studyTools.map(([id, label, icon]) => <a key={id} href={'#/' + id}>
+            <Icon name={icon} size={19}/>{label}<small>{counts[id]}</small><Icon name="right" size={15}/>
+          </a>)}
         </section>
-        <RailShortcuts />
-      </Rail>
+      </aside>
     </div>
-  );
+  </div>;
 }
 
 export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
   useStoreVersion();
   const chapter = manifest.chapters.find((c) => c.number === chapterNumber);
+  const [loading, setLoading] = useState(true);
   const [review, setReview] = useState<Awaited<ReturnType<typeof loadReview>>>(null);
 
   useEffect(() => {
@@ -143,7 +105,8 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
       })
       .catch(() => {
         if (alive) setReview(null);
-      });
+      })
+      .finally(() => { if (alive) setLoading(false); });
     return () => {
       alive = false;
     };
@@ -213,7 +176,7 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
                             {unit.bookNumber} {unit.title}（待补）
                           </span>
                         )}
-                        <span className="chapter__pages">p{unit.pages.join('–p')}</span>
+                        <span className="chapter__pages">p{unit.pages[0]}{unit.pages.length > 1 && '–' + unit.pages[unit.pages.length-1]}</span>
                       </li>
                     ))}
                   </ul>
@@ -228,7 +191,7 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
           {review ? (
             <BlockRenderer blocks={review.blocks} unitId={`rev-${chapter.number}-summary`} />
           ) : (
-            <p className="sidebar__pending">本章章末复习尚未撰写（`src/content/reviews/data/ch{chapter.number}.ts`）。</p>
+            <p role="status">{loading ? "正在加载章末复习…" : "章末复习加载失败，请刷新重试。"}</p>
           )}
         </section>
       </div>
@@ -243,12 +206,8 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
         <section className="rail__box">
           <h3>跳转</h3>
           <ul>
-            <li>
-              <a href={`#/chapter/${chapter.number - 1}`}>上一章</a>
-            </li>
-            <li>
-              <a href={`#/chapter/${chapter.number + 1}`}>下一章</a>
-            </li>
+            {chapter.number > 1 && <li><a href={`#/chapter/${chapter.number - 1}`}>上一章</a></li>}
+            {chapter.number < manifest.chapters.length && <li><a href={`#/chapter/${chapter.number + 1}`}>下一章</a></li>}
             <li>
               <a href="#/papers">往年卷</a>
             </li>

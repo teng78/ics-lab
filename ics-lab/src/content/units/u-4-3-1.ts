@@ -96,7 +96,7 @@ const content: UnitContent = {
   unitId: 'u-4-3-1',
   contentVersion: 1,
   opening:
-    '数组 A 的首地址在 RDX、下标 i 在 RCX，要把 A[i] 取到 AX——汇编里为什么写成 `movw (%rdx,%rcx,2), %ax`？那个 2 是从哪来的，为什么不是 1？',
+    '数组 A 的首地址在 RDX，下标 i 在 RCX。用 movw (%rdx,%rcx,2), %ax 读取 A[i] 时，为什么要把下标乘以 2？',
   source: { tag: 'textbook', page: 855, bookRef: '4.3.1 数组的分配和访问' },
   requires: ['u-3-2-3', 'u-4-1-5'],
   terms: [

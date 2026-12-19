@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-6-4-4',
   contentVersion: 1,
-  opening: '写命中时只改了 cache 里的那份副本，主存里那份什么时候改？',
+  opening: '写命中后，主存中的数据会马上更新吗？写直达和写回策略分别在什么时候写主存？',
   source: { tag: 'textbook', page: 1387, bookRef: '6.4.4 cache的写策略' },
   requires: ['u-6-4-1', 'u-6-4-2', 'u-6-4-3'],
   terms: [

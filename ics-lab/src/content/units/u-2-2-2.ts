@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-2-2',
   contentVersion: 1,
-  opening: '同一台 32 位机器上，`printf("x = %u = %d\\n", x, x)` 里 x = −1，为什么先印出 4294967295、再印出 −1？',
+  opening: '设 int x = −1。将 x 转成 32 位 unsigned 后，用 %u 打印为什么是 4294967295？原来的 x 用 %d 打印又是多少？',
   source: { tag: 'textbook', page: 150, bookRef: '2.2.2 C语言中的整数及其相互转换' },
   requires: ['u-2-2-1'],
   terms: [
@@ -39,7 +39,7 @@ const content: UnitContent = {
     },
     {
       kind: 'p',
-      text: 'x 的机器数始终是 32 个 1，变的是 `printf` 的格式符 `%u` 与 `%d` 要求按哪一种整数解释它。带符号与无符号之间的转换不改机器数，只改解释方式——这条规则是本节所有「结果与直觉不符」的根源。',
+      text: '在教材的 32 位补码环境里，−1 和无符号数 4294967295 都用 32 个 1 表示。例题展示的是该环境下的输出。写 C 程序时，传给 printf 的类型要与格式符匹配。可用 %u 打印 (unsigned)x，用 %d 打印 x，直接把负的 int 传给 %u 会导致未定义行为。',
       source: { tag: 'supplement', page: 151, note: '本站开场；代码与输出取自教材 p151' },
     },
     {
@@ -205,7 +205,7 @@ const content: UnitContent = {
         '见到「`int i = −N; unsigned short usi = i;` 求 usi」→ 目标类型比源类型窄 → 第一步先写 −N 的 32 位补码，再按目标类型的模取值；模是 2^16，不是 2^32。',
         '见到「`unsigned char uc = −8; short s = uc;` 求 s」→ 目标类型比源类型宽 → 第一步先按源类型（8 位无符号）把 uc 的值定下来（248），再看目标类型能否表示该值；不要把 uc 当成带符号数。',
         '见到「两个 short 参与运算」→ 运算前先做整型提升 → 第一步先各自符号扩展成 int 再相加，不要在 16 位里相加。',
-        '见到「printf 的格式符 %u / %d 与变量类型不一致」→ 机器数不变，格式符决定解释 → 第一步先写出该变量的机器数，再看格式符。',
+        '题目若给出教材中的 printf 输出，可先写出变量的机器数，再按格式符分析该例的输出。若题目问 C 标准的保证，还须检查实参与格式符的类型是否匹配。',
         '见到「把所有 unsigned 改成 int 后哪条指令会变」→ 只有条件转移指令的判据会变 → 第一步找出 cmp 后面那条条件转移，说明它由无符号判据（jae / jbe）换成带符号判据（jge / jle）。',
       ],
       intermediates: [
@@ -237,7 +237,7 @@ const content: UnitContent = {
         id: 'u-2-2-2-x1',
         kind: 'choice',
         level: 1,
-        prompt: '在 32 位机器上执行 `int x = -1; printf("%u\\n", x);`，输出是？',
+        prompt: '若 unsigned 为 32 位，执行 `int x = -1; printf("%u\\n", (unsigned)x);` 会输出什么？',
         options: [
           { label: 'A', text: '−1' },
           { label: 'B', text: '4294967295' },

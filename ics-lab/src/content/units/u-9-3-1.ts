@@ -112,7 +112,7 @@ const FIG_911_SVG = `
 const content: UnitContent = {
   unitId: 'u-9-3-1',
   contentVersion: 1,
-  opening: '同一个 test.txt 被 open() 了两次，为什么两次 read 都读到字符 t，而不是第二次读到 e？',
+  opening: 'test.txt 里写着 test。分别打开这个文件两次，用两个文件描述符各读一个字符，为什么两次读到的都是 t？',
   source: { tag: 'textbook', page: 1968, bookRef: '9.3.1 设备无关的I/O软件层' },
   requires: ['u-9-2-3', 'u-9-2-4'],
   terms: [

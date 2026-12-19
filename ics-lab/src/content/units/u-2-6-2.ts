@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-6-2',
   contentVersion: 1,
-  opening: '同样是 `x >> 1`，8 位位串 0x81 变成 0xC0 还是 0x40？答案藏在「这个 x 是 unsigned 还是 int」里。',
+  opening: '8 位数 0x81 右移一位，结果可能是 0xC0，也可能是 0x40。两种移位分别在最高位补什么？',
   source: { tag: 'textbook', page: 224, bookRef: '2.6.2 左移和右移运算' },
   requires: ['u-2-2-1', 'u-2-6-1'],
   terms: [

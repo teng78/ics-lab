@@ -1,3 +1,4 @@
+import { blockAnchor, blockNames } from './anchors';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
  * 纯函数，页面只负责展示命中结果。
@@ -115,26 +116,27 @@ export function searchUnits(units: Unit[], needle: string): SearchHit[] {
     if (unit.content.opening.toLowerCase().includes(lower)) {
       hits.push(hit('unit', `${head} · 开场`, href, unit.content.opening, q));
     }
-    for (const block of unit.content.blocks) {
+    for (const [index, block] of unit.content.blocks.entries()) {
+      if (block.kind === 'exercise' || block.kind === 'cards') continue;
       const text = blockText(block);
       if (text.toLowerCase().includes(lower)) {
         const label =
           block.kind === 'definition' || block.kind === 'theorem' || block.kind === 'algorithm' || block.kind === 'example'
             ? block.label
-            : block.kind;
-        hits.push(hit('block', `${head} · ${label}`, href, text, q));
+            : block.kind === 'callout' ? block.title : blockNames[block.kind];
+        hits.push(hit('block', `${head} · ${label ?? blockNames[block.kind]}`, href + '?a=' + encodeURIComponent(blockAnchor(block,index)), text, q));
       }
     }
-    for (const exercise of unit.exercises) {
+    for (const [i, exercise] of unit.exercises.entries()) {
       const text = exerciseText(exercise);
       if (text.toLowerCase().includes(lower)) {
-        hits.push(hit('exercise', `${head} · 练习 ${exercise.id}`, `${href}?a=${encodeURIComponent(exercise.id)}`, text, q));
+        hits.push(hit('exercise', `${head} · 练习 ${i+1}`, `${href}?a=${encodeURIComponent(exercise.id)}`, text, q));
       }
     }
-    for (const card of unit.cards) {
+    for (const [i, card] of unit.cards.entries()) {
       const text = cardText(card);
       if (text.toLowerCase().includes(lower)) {
-        hits.push(hit('card', `${head} · 复习卡 ${card.id}`, href, text, q));
+        hits.push(hit('card', `${head} · 复习卡 ${i+1}`, href + '?a=' + encodeURIComponent(card.id), text, q));
       }
     }
     for (const term of unit.terms) {

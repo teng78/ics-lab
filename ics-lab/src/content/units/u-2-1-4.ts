@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-1-4',
   contentVersion: 1,
-  opening: '机器数 1000 1010 的真值是 −10 还是 −118？只看这 8 个 0/1 答不出来，那还缺什么？',
+  opening: '1000 1010 表示 −10 还是 −118？要算出真值，除了位串还需要知道什么？',
   source: { tag: 'textbook', page: 96, bookRef: '2.1.4 定点数的编码表示' },
   requires: ['u-2-1-1', 'u-2-1-2', 'u-2-1-3'],
   terms: [

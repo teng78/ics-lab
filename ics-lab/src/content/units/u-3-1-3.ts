@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-1-3',
   contentVersion: 1,
-  opening: '同一句 x = a + b + c，为什么累加器型机器要多写好几条指令？',
+  opening: '计算 x = a + b + c 时，中间结果放在哪里？这会怎样影响累加器型机器需要执行的指令数？',
   source: { tag: 'textbook', page: 359, bookRef: '3.1.3 指令系统设计风格' },
   requires: ['u-3-1-2'],
   terms: [

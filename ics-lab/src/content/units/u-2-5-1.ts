@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-5-1',
   contentVersion: 1,
-  opening: '「32 位机器」说的是字长 32 位，可 x86 上的一个字为什么只有 16 位？',
+  opening: '说一台机器的字长是 32 位，为什么 x86 指令里的一个「字」却只有 16 位？',
   source: { tag: 'textbook', page: 206, bookRef: '2.5.1 数据的宽度和单位' },
   requires: ['u-2-1-1'],
   terms: [

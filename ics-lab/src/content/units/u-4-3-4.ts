@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-4-3-4',
   contentVersion: 1,
-  opening: 'struct SD 的四个成员大小加起来只有 4 + 2 + 1 + 8 = 15 字节，为什么编译器给它分配 16 字节？多出来的那 1 字节放在哪里？',
+  opening: '结构体 SD 的四个成员共占 15 字节，编译器却分配了 16 字节。多出的那 1 字节放在哪两个成员之间？',
   source: { tag: 'textbook', page: 865, bookRef: '4.3.4 数据的对齐' },
   requires: ['u-4-3-2', 'u-4-3-3'],
   terms: [

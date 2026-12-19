@@ -1,3 +1,4 @@
+import { RichText } from '../components/Math';
 import { useMemo, useState } from 'react';
 import { manifest } from '../content';
 import { Rail, RailShortcuts } from '../components/Rail';
@@ -82,10 +83,10 @@ export function MockExamPage() {
       <div className="page__main mock">
         <h1>模拟卷</h1>
         <p className="mock__lead">
-          从已写单元的原创练习里按固定种子抽 {QUESTION_COUNT} 道（按章节配比）。同一个种子永远得到同一份卷，可直接打印。
+          从各章练习中抽取 {QUESTION_COUNT} 道题。记下组卷编号，下次输入相同编号就能重做这份试卷。
         </p>
         <div className="mock__controls">
-          <label htmlFor="mock-seed">种子</label>
+          <label htmlFor="mock-seed">组卷编号</label>
           <input
             id="mock-seed"
             type="number"
@@ -101,7 +102,7 @@ export function MockExamPage() {
         </div>
         {loading && <p>加载中…</p>}
         <p className="mock__count">
-          题库 {items.length} 道 · 本卷 {exam.length} 道 · 种子 {seed}
+          题库 {items.length} 道 · 本卷 {exam.length} 道 · 编号 {seed}
         </p>
 
         <ol className="mock__questions">
@@ -111,12 +112,12 @@ export function MockExamPage() {
                 <a href={`#/unit/${item.unitId}`}>{item.head}</a>
                 <span className="mock__level">难度 {item.exercise.level}</span>
               </p>
-              <p className="mock__prompt">{item.exercise.prompt}</p>
+              <p className="mock__prompt"><RichText text={item.exercise.prompt}/></p>
               {item.exercise.options && (
                 <ol className="mock__options">
                   {item.exercise.options.map((opt) => (
                     <li key={opt.label} value={opt.label.charCodeAt(0) - 64}>
-                      <span className="paper__opt-label">{opt.label}.</span> {opt.text}
+                      <span className="paper__opt-label">{opt.label}.</span> <RichText text={opt.text}/>
                     </li>
                   ))}
                 </ol>
@@ -131,7 +132,7 @@ export function MockExamPage() {
                   </p>
                   <ol>
                     {item.exercise.solution.map((line) => (
-                      <li key={line}>{line}</li>
+                      <li key={line}><RichText text={line}/></li>
                     ))}
                   </ol>
                 </div>
@@ -139,7 +140,7 @@ export function MockExamPage() {
             </li>
           ))}
         </ol>
-        {!loading && exam.length === 0 && <p>题库为空，先写单元内容。</p>}
+        {!loading && exam.length === 0 && <p>暂时没有可用的练习。请刷新后重试。</p>}
       </div>
 
       <Rail title="模拟卷">

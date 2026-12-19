@@ -40,7 +40,7 @@ const FIG_8_9_SVG = `
 const content: UnitContent = {
   unitId: 'u-8-2-3',
   contentVersion: 1,
-  opening: '磁盘控制器早就把数据准备好了，可 CPU 正在跑另一个进程。它凭什么打断别人？又凭什么在某些时候被打断了也照样不理？',
+  opening: '磁盘控制器发出中断请求时，CPU 正在运行另一个进程。它何时会响应？哪些情况下要暂缓处理？',
   source: { tag: 'textbook', page: 1748, bookRef: '8.2.3 中断的分类' },
   requires: ['u-8-2-1'],
   terms: [

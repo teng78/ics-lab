@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-2-4',
   contentVersion: 1,
-  opening: '同一个页面第二次被访问时，为什么 MMU 少访问了一次主存？',
+  opening: '第二次访问同一个虚拟页时，如果页表项仍在 TLB 里，MMU 可以省去哪一次访存？',
   source: { tag: 'textbook', page: 1560, bookRef: '7.2.4 快表' },
   requires: ['u-7-2-3'],
   terms: [

@@ -146,7 +146,7 @@ const FIG_915_SVG = `
 const content: UnitContent = {
   unitId: 'u-9-3-2',
   contentVersion: 1,
-  opening: '打印一个字符要 5ms。这 5ms 里 CPU 是在那儿一直查打印机状态，还是已经去干别的了？',
+  opening: '打印一个字符需要 5 ms。采用轮询和中断两种方式时，CPU 分别怎样度过这段等待时间？',
   source: { tag: 'textbook', page: 1971, bookRef: '9.3.2 设备驱动程序' },
   requires: ['u-9-3-1'],
   terms: [

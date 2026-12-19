@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-2-3',
   contentVersion: 1,
-  opening: 'main.o 里有 .rel.text，链接成可执行文件 main 之后这个节为什么不见了？ELF 头的 e_entry 里存的到底是文件偏移，还是虚拟地址？',
+  opening: 'main.o 里的 .rel.text 为什么在链接后消失了？可执行文件 ELF 头中的 e_entry 表示文件偏移还是虚拟地址？',
   source: { tag: 'textbook', page: 994, bookRef: '5.2.3 可执行文件格式' },
   requires: ['u-5-2-1', 'u-5-2-2'],
   terms: [

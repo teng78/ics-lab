@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-3-1',
   contentVersion: 1,
-  opening: '一个 32 位虚拟地址 0x00010040，MMU 到底把它切成哪几段、每一段分别拿去查哪张表？',
+  opening: '采用两级页表时，32 位虚拟地址 0x00010040 要拆成哪几段？每一段在地址转换中起什么作用？',
   source: { tag: 'textbook', page: 1587, bookRef: '7.3.1 层次化存储系统结构' },
   requires: ['u-7-2-2', 'u-7-2-3', 'u-7-2-4', 'u-6-4-2'],
   terms: [

@@ -6,13 +6,13 @@
  * 教学模型（参数含义）：
  * - `rows` × `cols` 是**目标存储模块**的存储矩阵：共 rows 行、每行一个存储字，
  *   每个存储字 cols 位。目标容量 = rows × cols ÷ 8 字节。
- * - `chip` 是选用的 DRAM 芯片规格：容量（字节）、字长（位）、地址引脚数。
+ * - `chip` 是选用的 DRAM 芯片规格：容量（字节）、字长（位）、片内地址位数。
  *   芯片字数 = 容量 × 8 ÷ 字长；地址引脚按行列复用，行地址与列地址分时送入。
  * - 位扩展倍数 = 目标字长 ÷ 芯片字长；字扩展倍数 = 目标字数 ÷ 芯片字数；
  *   芯片总数 = 位扩展倍数 × 字扩展倍数。
  * - 字节地址 → 模块内字地址 → 片选（哪一组芯片）→ 芯片内字地址 → 行地址 / 列地址。
  *
- * 不合法的组合（不能整除、芯片字数与地址引脚数对不上、地址越界）一律抛
+ * 不合法的组合（不能整除、芯片字数与片内地址位数对不上、地址越界）一律抛
  * LabParamError，由界面显示，不做截断或静默兜底。
  */
 
@@ -28,7 +28,7 @@ export interface DramChip {
   capacityBytes: number;
   /** 芯片字长（位） */
   wordBits: number;
-  /** 地址引脚数（行列复用后实际引脚数） */
+  /** 片内地址位数，沿用已有配置字段名。物理地址引脚数由行列位数推导。 */
   addressPins: number;
 }
 
@@ -61,6 +61,7 @@ export interface DramDerivation {
   chipWords: number;
   chipRowBits: number;
   chipColBits: number;
+  physicalAddressPins: number;
   chipRows: number;
   chipCols: number;
   /** 扩展 */
@@ -144,7 +145,7 @@ export function parseDramParams(raw: Record<string, unknown>): DramParams {
     throw new LabParamError(`params.chip.wordBits 必须是正整数（芯片字长，单位：位），收到「${String(chip.wordBits)}」`);
   }
   if (!isPositiveInt(chip.addressPins)) {
-    throw new LabParamError(`params.chip.addressPins 必须是正整数（地址引脚数），收到「${String(chip.addressPins)}」`);
+    throw new LabParamError(`params.chip.addressPins 必须是正整数（片内地址位数），收到「${String(chip.addressPins)}」`);
   }
 
   const chipBits = chip.capacityBytes * 8;
@@ -156,7 +157,7 @@ export function parseDramParams(raw: Record<string, unknown>): DramParams {
   const chipWords = chipBits / chip.wordBits;
   if (chipWords !== 2 ** chip.addressPins) {
     throw new LabParamError(
-      `芯片字数 ${chipWords}（${chip.capacityBytes} B × 8 ÷ ${chip.wordBits} 位）与地址引脚数 ${chip.addressPins} 不一致：` +
+      `芯片字数 ${chipWords}（${chip.capacityBytes} B × 8 ÷ ${chip.wordBits} 位）与片内地址位数 ${chip.addressPins} 不一致：` +
         `2^${chip.addressPins} = ${2 ** chip.addressPins}`,
     );
   }
@@ -196,6 +197,7 @@ export function analyzeDram(params: DramParams): DramDerivation {
   const chipWords = chipBits / chip.wordBits;
   const chipRowBits = Math.ceil(chip.addressPins / 2);
   const chipColBits = chip.addressPins - chipRowBits;
+  const physicalAddressPins = Math.max(chipRowBits, chipColBits);
   const chipRows = 2 ** chipRowBits;
   const chipCols = 2 ** chipColBits;
 
@@ -228,7 +230,7 @@ export function analyzeDram(params: DramParams): DramDerivation {
       lines: [
         `芯片容量：${chip.capacityBytes} 字节 = ${chipBits} 位。`,
         `芯片字长：${chip.wordBits} 位；芯片字数：${chipBits} ÷ ${chip.wordBits} = ${chipWords}。`,
-        `地址引脚 ${chip.addressPins} 根，地址采用行列复用：行地址 ${chipRowBits} 位（${chipRows} 行）、列地址 ${chipColBits} 位（${chipCols} 列）。`,
+        `片内地址 ${chip.addressPins} 位，行地址 ${chipRowBits} 位（${chipRows} 行），列地址 ${chipColBits} 位（${chipCols} 列）。行、列分时传送，复用后需要 ${physicalAddressPins} 根地址引脚。`,
       ],
     },
     {
@@ -299,6 +301,7 @@ export function analyzeDram(params: DramParams): DramDerivation {
     chipWords,
     chipRowBits,
     chipColBits,
+    physicalAddressPins,
     chipRows,
     chipCols,
     bitExpansion,

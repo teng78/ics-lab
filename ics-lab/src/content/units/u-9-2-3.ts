@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-9-2-3',
   contentVersion: 1,
-  opening: 'read(fd, buf, 100) 只返回了 60 —— 这是出错了吗？',
+  opening: '调用 read(fd, buf, 100) 只返回了 60。怎样区分短读、到达文件末尾和读取出错？',
   source: { tag: 'textbook', page: 1907, bookRef: '9.2.3 系统级I/O函数' },
   requires: ['u-9-2-2'],
   terms: [

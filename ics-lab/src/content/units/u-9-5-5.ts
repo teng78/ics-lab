@@ -50,7 +50,7 @@ const PLT_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-9-5-5',
   contentVersion: 1,
-  opening: '加载器已经把 hello 和 /lib/ld-linux.so.2 都「映射」好了，可 CPU 取第一条指令时为什么立刻缺页？',
+  opening: '加载器已经为 hello 和 /lib/ld-linux.so.2 建立了映射。为什么 CPU 取第一条指令时仍可能缺页？',
   source: { tag: 'textbook', page: 2095, bookRef: '9.5.5 hello进程的加载和执行' },
   requires: ['u-9-5-4', 'u-5-2-4', 'u-7-2-3', 'u-7-3-2', 'u-9-2-3', 'u-9-3-1', 'u-9-3-2', 'u-9-3-3'],
   terms: [

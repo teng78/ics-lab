@@ -77,7 +77,7 @@ const content: UnitContent = {
   unitId: 'u-9-4-3',
   contentVersion: 1,
   opening:
-    '外设的机械动作慢、主存和 CPU 寄存器却很快，中间这层「电子部分」到底替 CPU 挡掉了哪几件事？为什么编写底层 I/O 软件的人可以完全不懂磁盘的机械结构？',
+    '磁盘读写比 CPU 访问寄存器慢得多。设备控制器如何协调两边的速度，又替驱动程序处理了哪些硬件细节？',
   source: { tag: 'textbook', page: 2023, bookRef: '9.4.3 I/O 接口的功能和结构' },
   requires: ['u-9-4-1', 'u-9-4-2'],
   terms: [

@@ -38,7 +38,7 @@ const content: UnitContent = {
   unitId: 'u-9-2-2',
   contentVersion: 1,
   opening:
-    'read(fd, buf, 100) 读完以后，文件「现在读到哪了」由谁记？如果文件只剩 40 字节，这一次 read() 又会返回什么？',
+    '普通文件还剩 40 字节，调用 read(fd, buf, 100) 能读到多少？读完后，谁负责记录下一次读取的位置？',
   source: { tag: 'textbook', page: 1906, bookRef: '9.2.2 文件的基本概念' },
   requires: ['u-9-2-1'],
   terms: [

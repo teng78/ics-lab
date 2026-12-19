@@ -101,7 +101,7 @@ const FIG_9_2_SVG = [
 const content: UnitContent = {
   unitId: 'u-9-1',
   contentVersion: 1,
-  opening: 'printf() 只是一个库函数，可显示器上的字符要经过运行时系统、系统调用服务例程、虚拟文件系统、缓存、具体文件系统、通用块设备 I/O 层、设备驱动程序、中断服务程序这么多层才出得来——哪一层在哪一层下面，谁在用户态、谁在内核态？',
+  opening: '调用 printf 输出一行文字，从 C 标准库到设备驱动程序，各层软件分别做什么？程序在哪一步从用户态进入内核态？',
   source: { tag: 'textbook', page: 1899, bookRef: '9.1 I/O子系统概述' },
   requires: ['u-8-2-1'],
   terms: [

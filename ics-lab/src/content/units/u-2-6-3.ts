@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-6-3',
   contentVersion: 1,
-  opening: '`int i = 32768; short si = (short)i; int j = si;` 跑完，i 是 32768，j 却成了 -32768 —— 值在哪儿变的？',
+  opening: '将 32768 从 32 位 int 转成 16 位 short，再转回 int，为什么成了 −32768？哪一步改变了数值？',
   source: { tag: 'textbook', page: 224, bookRef: '2.6.3 位扩展和位截断运算' },
   requires: ['u-2-2-1', 'u-2-2-2', 'u-2-5-1'],
   terms: [

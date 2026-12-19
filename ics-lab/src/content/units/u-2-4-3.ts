@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-4-3',
   contentVersion: 1,
-  opening: '汉字“大”的区号是 20、位号是 83，为什么它在机器里存的是 B4F3H，而不是 1453H？',
+  opening: '汉字「大」的区号是 20，位号是 83。从区位码 1453H 到机内码 B4F3H，要做哪两次转换？',
   source: { tag: 'textbook', page: 195, bookRef: '2.4.3 汉字字符' },
   requires: ['u-2-4-2'],
   terms: [

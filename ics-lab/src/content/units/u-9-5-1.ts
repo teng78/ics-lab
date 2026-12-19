@@ -9,7 +9,7 @@ const content: UnitContent = {
   unitId: 'u-9-5-1',
   contentVersion: 1,
   opening:
-    '屏幕上已经打印出 `linux>`，shell 明明在等你敲键盘——这一刻 CPU 到底在执行谁？是谁把「没有字符」这件事变成一次进程切换的？',
+    '屏幕上出现 linux> 提示符，shell 正在等待键盘输入。如果一直没有按键，CPU 还在运行 shell 吗？',
   source: { tag: 'textbook', page: 2092, bookRef: '9.5.1 shell进程等待用户键盘输入' },
   requires: ['u-9-2-3', 'u-9-2-4', 'u-9-3-2', 'u-8-2-4'],
   terms: [

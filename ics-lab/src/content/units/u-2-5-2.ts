@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-5-2',
   contentVersion: 1,
-  opening: 'int 型变量 i 的地址是 0800H、机器数是 12345678H，那 0800H 这个地址上放的是 12H 还是 78H？',
+  opening: '32 位整数 12345678H 从地址 0800H 开始存放。只读 0800H 处的一个字节，会读到 12H 还是 78H？',
   source: { tag: 'textbook', page: 208, bookRef: '2.5.2 数据的存储和排列顺序' },
   requires: ['u-2-5-1', 'u-2-2-1', 'u-2-3-3'],
   terms: [

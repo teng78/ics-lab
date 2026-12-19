@@ -46,7 +46,7 @@ const FIG_8_4_SVG = `
 const content: UnitContent = {
   unitId: 'u-8-2-1',
   contentVersion: 1,
-  opening: '键盘上按下的 Ctrl+C，和 `idivl` 指令里除数为 0，都会让 CPU 跳进内核。凭什么判据把前者叫中断、后者叫异常？',
+  opening: '键盘输入和 idivl 除数为零都可能让 CPU 进入内核。根据事件来源，怎样区分外部中断和内部异常？',
   source: { tag: 'textbook', page: 1744, bookRef: '8.2.1 异常和中断的基本概念' },
   requires: ['u-8-1-2', 'u-8-1-3'],
   terms: [

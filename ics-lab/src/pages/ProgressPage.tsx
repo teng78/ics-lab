@@ -21,10 +21,10 @@ export function ProgressPage() {
       <div className="page__main progress">
         <h1>进度表</h1>
         <p className="progress__lead">
-          全部数字来自本机真实记录（IndexedDB），没有记录就是 0。教材分母固定为 {UNIT_TOTAL} 个学习单元；往年卷单独统计。
+          勾选读过的单元，首页进度会同步更新。往年卷单独统计。
         </p>
         <p className="progress__summary">
-          已读 {readCount} / {UNIT_TOTAL} · 已掌握复习卡 {mastered} / {cardRecords.length} 条记录 · 已载入单元 {units.length} / {UNIT_TOTAL}
+          已读 {readCount} / {UNIT_TOTAL} · 已复习 {cardRecords.length} 张卡，其中 {mastered} 张已掌握
         </p>
         {loading && <p>加载中…</p>}
 

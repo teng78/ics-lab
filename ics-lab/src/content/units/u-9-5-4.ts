@@ -40,7 +40,7 @@ const COW_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-9-5-4',
   contentVersion: 1,
-  opening: 'fork 之后父子进程的页表项指向同一个物理页框，权限都被改成只读——那父进程随后那条 Store 指令是怎么写进去的？',
+  opening: 'fork 后，父子进程共享一个只读的物理页框。父进程第一次写入时，系统怎样让它完成写操作，又不影响子进程看到的内容？',
   source: { tag: 'textbook', page: 2094, bookRef: '9.5.4 使用fork()函数创建子进程' },
   requires: ['u-9-5-3', 'u-7-2-3', 'u-7-2-4', 'u-7-3-2', 'u-6-4-4', 'u-8-1-3'],
   terms: [

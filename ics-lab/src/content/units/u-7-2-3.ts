@@ -63,7 +63,7 @@ const FIG_7_6_SVG = [
 const content: UnitContent = {
   unitId: 'u-7-2-3',
   contentVersion: 1,
-  opening: '虚拟地址 0x804C040 拆成哪两段？为什么转换前后低 12 位一个比特都不变？',
+  opening: '页大小为 4 KB 时，怎样将虚拟地址 0x804C040 拆成页号和页内偏移？转换成物理地址后，为什么低 12 位保持不变？',
   source: { tag: 'textbook', page: 1559, bookRef: '7.2.3 页式虚拟存储地址转换' },
   requires: ['u-7-2-1', 'u-7-2-2'],
   terms: [

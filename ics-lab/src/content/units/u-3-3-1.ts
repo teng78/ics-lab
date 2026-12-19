@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-3-1',
   contentVersion: 1,
-  opening: '一条 mov 指令到底搬了几个字节？把 `movl (%edx), %eax` 换成 `movb` / `movw` / `movsbl` / `movzbl` 之后，EAX 的高 24 位是被清 0、被符号填充，还是原样保留？',
+  opening: '从同一地址读一个字节，分别用 movb 写入 AL、用 movsbl 或 movzbl 写入 EAX。三种写法下，EAX 的高 24 位有什么不同？',
   source: { tag: 'textbook', page: 472, bookRef: '3.3.1 传送指令' },
   requires: ['u-3-2-3'],
   terms: [

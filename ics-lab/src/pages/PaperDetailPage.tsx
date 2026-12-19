@@ -67,7 +67,7 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
       <ol className="paper__analysis">
         {sub.analysis.map((step, i) => (
           <li key={`${sub.subId}-a${i}`}>
-            <strong>{step.title}</strong>：{step.method}
+            <strong><RichText text={step.title}/></strong>：<RichText text={step.method}/>
             {step.substitution && (
               <span className="paper__subst">
                 代入：<RichText text={step.substitution} />
@@ -78,7 +78,7 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
                 得：<RichText text={step.result} />
               </span>
             )}
-            {step.basis && <span className="block__basis">依据：{step.basis}</span>}
+            {step.basis && <span className="block__basis">依据：<RichText text={step.basis}/></span>}
           </li>
         ))}
       </ol>
@@ -214,6 +214,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
   const { paper, loading, error } = usePaper(paperId);
 
   useEffect(() => {
+    if (paper) document.title = paper.title + ' · ICS Lab';
     const target = query.q;
     if (!target || !paper) return;
     const el = document.getElementById(target);
@@ -261,7 +262,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
       <article className="page__main paper">
         <header className="paper__head">
           <p className="unit__crumb">
-            往年卷 · {paper.sourceFile} · {paper.pages > 0 ? `${paper.pages} 页` : '无卷面页数（回忆稿）'}
+            往年卷 · {paper.pages > 0 ? `${paper.pages} 页` : '无卷面页数（回忆稿）'}
           </p>
           <h1>{paper.title}</h1>
           {paper.subtitle && <p className="paper__subtitle">{paper.subtitle}</p>}
@@ -269,7 +270,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
             <button type="button" onClick={() => markPaperRead(paper.paperId, !progress.read)}>
               {progress.read ? '取消已读' : '标记已读'}
             </button>
-            <a href="#/papers">返回卷目表</a>
+            <a href="#/papers">返回往年卷</a>
           </div>
         </header>
 
@@ -301,7 +302,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
             {paper.overview.perQuestionOneLine.map((item) => (
               <li key={item.questionId}>
                 <a href={`#/papers/${paper.paperId}?q=${encodeURIComponent(item.questionId)}`}>
-                  {item.questionId}
+                  第 {paper.questions.find(q => q.questionId === item.questionId)?.originalNumber ?? item.questionId} 题
                 </a>
                 ：<RichText text={item.line} />
               </li>

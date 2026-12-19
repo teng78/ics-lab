@@ -5,6 +5,12 @@
 
 import { useEffect, useState } from 'react';
 import { store } from './store';
+import { manifest } from '../content';
+
+// Keep archived records in backups, outside the visible course and its statistics.
+function inCourse(r: {unitId:string}) {
+  return Boolean(manifest.unitById[r.unitId]?.hasContent);
+}
 
 export interface ProgressRecord {
   unitId: string;
@@ -162,7 +168,7 @@ export function recordAttempt(
 export function getWrongBook(): WrongRecord[] {
   return store
     .list<WrongRecord>('wrong:')
-    .map((r) => r.value)
+    .map((r) => r.value).filter(inCourse)
     .sort((a, b) => b.lastAt - a.lastAt);
 }
 
@@ -187,7 +193,7 @@ export function setCardState(cardId: string, unitId: string, state: CardState): 
 }
 
 export function allCardRecords(): CardRecord[] {
-  return store.list<CardRecord>('card:').map((r) => r.value);
+  return store.list<CardRecord>('card:').map((r) => r.value).filter(inCourse);
 }
 
 /* ------------------------------ 笔记与书签 ------------------------------ */
@@ -205,13 +211,13 @@ export function setNote(unitId: string, text: string): void {
 }
 
 export function allNotes(): NoteRecord[] {
-  return store.list<NoteRecord>('note:').map((r) => r.value);
+  return store.list<NoteRecord>('note:').map((r) => r.value).filter(inCourse);
 }
 
 export function getBookmarks(): BookmarkRecord[] {
   return store
     .list<BookmarkRecord>('bookmark:')
-    .map((r) => r.value)
+    .map((r) => r.value).filter(inCourse)
     .sort((a, b) => b.at - a.at);
 }
 

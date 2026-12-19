@@ -43,7 +43,7 @@ const HIERARCHY_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-6-1-3',
   contentVersion: 1,
-  opening: '一个数据在硬盘上，CPU 读它要依次惊动哪几层？cache 与主存之间、主存与硬盘之间搬的单位一样大吗？',
+  opening: '访问一个还在磁盘上的数据时，主存与磁盘之间一次调入多少数据？cache 与主存之间也按这个大小传送吗？',
   source: { tag: 'textbook', page: 1213, bookRef: '6.1.3 层次化存储结构' },
   requires: ['u-6-1-1', 'u-6-1-2'],
   terms: [

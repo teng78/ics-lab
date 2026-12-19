@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-2-2',
   contentVersion: 1,
-  opening: '可执行文件里的 .text 节机器码，CPU 执行时怎么知道它此刻在主存的哪个页框里？',
+  opening: '可执行文件的 .text 节里存放着机器指令。CPU 取指时，怎样找到这条指令所在的物理页框？',
   source: { tag: 'textbook', page: 1558, bookRef: '7.2.2 页式存储管理总体结构' },
   requires: ['u-7-2-1'],
   terms: [

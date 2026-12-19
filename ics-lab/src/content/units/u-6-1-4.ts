@@ -66,7 +66,7 @@ const content: UnitContent = {
   unitId: 'u-6-1-4',
   contentVersion: 1,
   opening:
-    '同一个数组 a[2048][2048]，按行求和只要 59 393 288 个时钟周期，按列求和要 1 277 877 876 个周期——差的 21.5 倍是从哪一步来的？',
+    '在例 6.1 的 2 GHz Pentium 4 上给数组 a[2048][2048] 求和，按列遍历耗费的时钟周期约为按行遍历的 21.5 倍。改变访问顺序，为什么影响这么大？',
   source: { tag: 'textbook', page: 1213, bookRef: '6.1.4 程序访问的局部性' },
   requires: ['u-6-1-3'],
   terms: [

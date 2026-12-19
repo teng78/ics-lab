@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-4-3-3',
   contentVersion: 1,
-  opening: 'union uarea 里声明了 char、short、int、long 四个成员，成员大小加起来是 11 字节，为什么 IA-32 上它只占 4 字节？',
+  opening: '在 IA-32 上，union uarea 的四个成员分别占 1、2、4、4 字节。为什么整个联合体只占 4 字节？',
   source: { tag: 'textbook', page: 862, bookRef: '4.3.3 联合体数据的分配和访问' },
   requires: ['u-4-3-2'],
   terms: [

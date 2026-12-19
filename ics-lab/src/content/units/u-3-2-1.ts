@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-2-1',
   contentVersion: 1,
-  opening: '同一条 movl 后面跟的 l，到底是 32 位整数，还是 64 位双精度浮点数？',
+  opening: '整数指令和浮点指令都可能带后缀 l。怎样判断它表示 32 位整数还是 64 位双精度浮点数？',
   source: { tag: 'textbook', page: 402, bookRef: '3.2.1 操作数类型' },
   requires: ['u-3-1-3', 'u-2-5-1'],
   terms: [

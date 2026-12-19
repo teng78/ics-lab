@@ -1,80 +1,69 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { searchPapers, searchUnits, type SearchHit } from '../content/search';
-import { Rail, RailShortcuts } from '../components/Rail';
+import { Rail } from '../components/Rail';
 import { useAllUnits } from '../components/useUnit';
 import { usePapers } from '../components/usePapers';
 
-const KIND_LABEL: Record<SearchHit['kind'], string> = {
-  unit: '单元',
-  block: '正文',
-  exercise: '练习',
-  card: '复习卡',
-  term: '术语',
-  paper: '试卷',
-  question: '真题',
+const KIND_LABEL: Record<SearchHit['kind'],string> = {
+  unit:'单元', block:'正文', exercise:'练习', card:'复习卡', term:'术语', paper:'试卷', question:'真题',
 };
+type Scope = 'all' | 'units' | 'papers';
 
-export function SearchPage() {
-  const { units, loading: unitsLoading } = useAllUnits();
-  const { papers, loading: papersLoading } = usePapers();
-  const [query, setQuery] = useState('');
-  const [scope, setScope] = useState<'all' | 'units' | 'papers'>('all');
+function Highlight({ text, query }: {text:string; query:string}) {
+  const start = text.toLowerCase().indexOf(query.toLowerCase());
+  return start < 0 ? <>{text}</> : <>{text.slice(0,start)}<mark>{text.slice(start,start+query.length)}</mark>{text.slice(start+query.length)}</>;
+}
 
+export function SearchPage({params}: {params:Record<string,string>}) {
+  const { units, loading: unitsLoading, error:unitError } = useAllUnits();
+  const { papers, loading: papersLoading, error:paperError } = usePapers();
+  const [query, setQuery] = useState(params.q || '');
+  const [scope, setScope] = useState<Scope>(params.scope === 'units' || params.scope === 'papers' ? params.scope : 'all');
+  const [limit, setLimit] = useState(30);
+  const needle = useDeferredValue(query.trim());
   const hits = useMemo(() => {
     const out: SearchHit[] = [];
-    if (scope !== 'papers') out.push(...searchUnits(units, query));
-    if (scope !== 'units') out.push(...searchPapers(papers, query));
-    return out.slice(0, 200);
-  }, [units, papers, query, scope]);
-
-  return (
-    <div className="page">
-      <div className="page__main search">
-        <h1>搜索</h1>
-        <p className="search__lead">全文检索已写单元的正文、练习、复习卡、术语，以及往年卷的题干与解析。</p>
-        <div className="search__bar">
-          <label htmlFor="search-input">关键词</label>
-          <input
-            id="search-input"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="例如：寻址方式、页表、cache 缺失"
-            autoFocus
-          />
-          <div className="search__scope" role="group" aria-label="检索范围">
-            {(['all', 'units', 'papers'] as const).map((s) => (
-              <button key={s} type="button" className={scope === s ? 'is-active' : ''} onClick={() => setScope(s)}>
-                {s === 'all' ? '全部' : s === 'units' ? '仅教材' : '仅往年卷'}
-              </button>
-            ))}
-          </div>
+    if (scope !== 'papers') out.push(...searchUnits(units, needle));
+    if (scope !== 'units') out.push(...searchPapers(papers, needle));
+    const rank = (h:SearchHit) => h.kind === 'unit' || h.kind === 'paper' ? 0 : h.kind === 'term' ? 1 : 2;
+    return out.sort((a,b) => rank(a) - rank(b));
+  }, [units, papers, needle, scope]);
+  function change(q: string, s: Scope) {
+    setQuery(q);
+    setScope(s);
+    setLimit(30);
+    const values = new URLSearchParams();
+    if (q) values.set('q', q);
+    if (s !== 'all') values.set('scope',s);
+    window.history.replaceState(null,'','#/search' + (values.size ? '?' + values : ''));
+  }
+  return <div className="page">
+    <div className="page__main search">
+      <h1>搜索</h1>
+      <p className="search__lead">按术语、章节号或题干查找讲义和试题。</p>
+      <div className="search__bar">
+        <input id="search-input" type="search" aria-label="关键词" autoFocus placeholder="试试寻址方式、页表或 Cache"
+          value={query} onChange={e => change(e.target.value,scope)}/>
+        <div className="search__scope" role="group" aria-label="检索范围">
+          {(['all','units','papers'] as const).map(s =>
+            <button key={s} type="button" className={scope === s ? 'is-active' : ''} aria-pressed={scope === s}
+              onClick={() => change(query,s)}>{s === 'all' ? '全部' : s === 'units' ? '仅教材' : '仅往年卷'}</button>)}
         </div>
-        {(unitsLoading || papersLoading) && <p>加载中…</p>}
-        <p className="search__count">
-          {query.trim() ? `命中 ${hits.length} 条${hits.length >= 200 ? '（已截断到 200 条）' : ''}` : '输入关键词开始检索。'}
-        </p>
-        <ul className="search__hits">
-          {hits.map((hit, i) => (
-            <li key={`${hit.href}-${i}`}>
-              <p className="search__hit-head">
-                <span className="search__kind">{KIND_LABEL[hit.kind]}</span>
-                <a href={hit.href}>{hit.title}</a>
-              </p>
-              <p className="search__snippet">{hit.snippet}</p>
-            </li>
-          ))}
-        </ul>
       </div>
-
-      <Rail title="搜索">
-        <section className="rail__box">
-          <h3>范围</h3>
-          <p>已写单元 {units.length} 个 · 试卷 {papers.length} 套</p>
-          <p>检索是纯本机全文匹配，不联网。</p>
-        </section>
-        <RailShortcuts />
-      </Rail>
+      {(unitError || paperError) && <p role="alert">{unitError ? '部分讲义' : '部分试卷'}加载失败，请刷新后重试。</p>}
+      <p role="status">{unitsLoading || papersLoading || needle !== query.trim() ? '正在查找…' :
+        needle ? (hits.length ? '找到 ' + hits.length + ' 条结果' : '没有找到相关内容。试试缩短关键词，或切换到“全部”。') : ''}</p>
+      <ul className="search__hits">
+        {hits.slice(0, limit).map((hit,i) => <li key={hit.href+i}>
+          <p className="search__hit-head"><span className="search__kind">{KIND_LABEL[hit.kind]}</span>
+            <a href={hit.href}><Highlight text={hit.title} query={needle}/></a></p>
+          <p className="search__snippet"><Highlight text={hit.snippet} query={needle}/></p>
+        </li>)}
+      </ul>
+      {hits.length > limit && <button type="button" onClick={() => setLimit(limit+30)}>显示更多结果</button>}
     </div>
-  );
+    <Rail title="常用检索">
+      {['寻址方式','补码','Cache','页表','进程'].map(s => <button type="button" key={s} onClick={() => change(s,scope)}>{s}</button>)}
+    </Rail>
+  </div>;
 }

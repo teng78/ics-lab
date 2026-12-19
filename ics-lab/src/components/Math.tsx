@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import katex from 'katex';
 import { splitMathSegments } from '../core/math/segments';
 
@@ -36,12 +37,17 @@ export function MathBlock({ tex, label }: { tex: string; label?: string }) {
 }
 
 /** 把含 $...$ / $$...$$ 的文本渲染成正文 + 公式 */
-export function RichText({ text }: { text: string }) {
+export const RichText = memo(function RichText({ text }: { text: string }) {
   const parts: React.ReactNode[] = [];
   let key = 0;
   for (const segment of splitMathSegments(text)) {
     if (segment.kind === 'text') {
-      parts.push(<span key={`t-${key++}`}>{segment.value}</span>);
+      for (const piece of segment.value.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/g)) {
+        if (!piece) continue;
+        if (/^`[^`]+`$/.test(piece)) parts.push(<code key={key++}>{piece.slice(1,-1)}</code>);
+        else if (/^\*\*[^*]+\*\*$/.test(piece)) parts.push(<strong key={key++}>{piece.slice(2,-2)}</strong>);
+        else parts.push(piece);
+      }
       continue;
     }
     const { html, error } = renderTex(segment.value, segment.display);
@@ -55,5 +61,5 @@ export function RichText({ text }: { text: string }) {
       parts.push(<span key={`m-${key++}`} dangerouslySetInnerHTML={{ __html: html }} />);
     }
   }
-  return <>{parts}</>;
-}
+  return <span>{parts}</span>;
+});

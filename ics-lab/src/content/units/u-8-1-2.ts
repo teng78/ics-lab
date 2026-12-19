@@ -89,7 +89,7 @@ const FIG_8_1_SVG = `
 const content: UnitContent = {
   unitId: 'u-8-1-2',
   contentVersion: 1,
-  opening: 'p1 在 t2 被换下处理器、t4 又被换上，它的 PC 序列为什么还是确定的？',
+  opening: '进程 p1 在 t2 被换下，在 t4 再次运行。如果只看 p1 的 PC 序列，能看出它中途让出过处理器吗？',
   source: { tag: 'textbook', page: 1724, bookRef: '8.1.2 进程的逻辑控制流' },
   requires: ['u-8-1-1'],
   terms: [

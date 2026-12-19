@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-2-4',
   contentVersion: 1,
-  opening: '机器码 C7 44 24 04 01 00 00 00 一共 8 个字节，哪几个字节是操作码、哪几个字节是地址、哪几个字节是立即数？',
+  opening: '将机器码 C7 44 24 04 01 00 00 00 拆成字段，哪些字节决定寻址方式？立即数从哪个字节开始？',
   source: { tag: 'textbook', page: 412, bookRef: '3.2.4 机器指令格式' },
   requires: ['u-3-2-1', 'u-3-2-2', 'u-3-2-3'],
   terms: [

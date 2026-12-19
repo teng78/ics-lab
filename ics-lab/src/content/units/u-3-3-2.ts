@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-3-2',
   contentVersion: 1,
-  opening: '同一条 `subw %bx, %ax`，为什么既可以说「结果溢出了」又可以说「结果没溢出」？CF 和 OF 到底各管哪一种解释？',
+  opening: '执行 subw %bx, %ax 后，判断无符号数是否借位、补码是否溢出，分别该看 CF 还是 OF？',
   source: { tag: 'textbook', page: 476, bookRef: '3.3.2 定点算术运算指令' },
   requires: ['u-3-3-1'],
   terms: [

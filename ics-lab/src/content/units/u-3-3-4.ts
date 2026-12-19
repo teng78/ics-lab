@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-3-4',
   contentVersion: 1,
-  opening: '一段 `cmpl` + `jle` 的机器码里，为什么 jle 的第二字节是 0xbb 而不是别的值？跳转目标到底是「跳转指令自己的地址」加偏移量，还是「下一条指令的地址」加偏移量？',
+  opening: '短跳转 jle 的位移字节是 0xbb。把它当作有符号数后，应该加到这条指令的地址，还是下一条指令的地址上？',
   source: { tag: 'textbook', page: 481, bookRef: '3.3.4 程序执行流控制指令' },
   requires: ['u-3-3-2'],
   terms: [

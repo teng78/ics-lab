@@ -48,7 +48,7 @@ const content: UnitContent = {
   unitId: 'u-8-2-4',
   contentVersion: 1,
   opening:
-    '同一道页故障，内核调页后要回到原指令重跑；同一个 `int 3`，处理完却要接着跑下一条。CPU 到底把「回来的地址」存成了哪一个？又为什么在这之前要先把中断关掉？',
+    '响应页故障和 int 3 时，CPU 分别保存哪条指令的地址？保存断点前为什么要暂时关闭可屏蔽中断？',
   source: { tag: 'textbook', page: 1749, bookRef: '8.2.4 异常和中断的响应' },
   requires: ['u-8-2-1', 'u-8-2-2', 'u-8-2-3'],
   terms: [

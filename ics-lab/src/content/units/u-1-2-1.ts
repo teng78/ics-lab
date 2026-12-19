@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-2-1',
   contentVersion: 1,
-  opening: '一条 z=x+y; 为什么在机器里要拆成 5 条指令、4 条 32 位二进制码，才轮到 CPU 动手？',
+  opening: '图 1.3 中，写成 C 只要一句 z = x + y，教学机却要执行 5 条指令。这 5 条指令各做了什么？',
   source: { tag: 'textbook', page: 42, bookRef: '1.2.1 程序设计语言和翻译程序' },
   requires: ['u-1-1-3'],
   terms: [

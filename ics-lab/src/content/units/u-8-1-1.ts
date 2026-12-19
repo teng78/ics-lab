@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-8-1-1',
   contentVersion: 1,
-  opening: '磁盘上只有一个 hello 可执行文件，连续启动两次，系统里为什么会出现两个互不干扰的 hello？',
+  opening: '磁盘上只有一份 hello 可执行文件。把它启动两次，为什么系统里可以同时有两个独立的 hello 进程？',
   source: { tag: 'textbook', page: 1724, bookRef: '8.1.1 程序和进程的概念' },
   requires: ['u-7-1-2'],
   terms: [

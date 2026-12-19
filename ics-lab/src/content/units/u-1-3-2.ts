@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-3-2',
   contentVersion: 1,
-  opening: '同样一份 C 源程序，换一个编译器或换一台机器，运行结果就可能不一样——到底是谁允许它不一样的？编译器后端生成目标代码时，又必须照着哪两份规范写？',
+  opening: '同一份 C 代码换个编译器，运行结果就可能不同。哪些行为由语言标准规定，哪些要查具体平台的手册？',
   source: { tag: 'textbook', page: 67, bookRef: '1.3.2 计算机系统核心层之间的关联' },
   requires: ['u-1-3-1'],
   terms: [

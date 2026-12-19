@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-1-2',
   contentVersion: 1,
-  opening: 'CPU 要从主存读出一个 8 位字：地址、数据、读命令各走哪条线？先后顺序是什么？',
+  opening: 'CPU 从主存读取一个 8 位字时，先发地址还是先收数据？读命令走哪条线？',
   source: { tag: 'textbook', page: 22, bookRef: '1.1.2 冯·诺依曼机的基本结构' },
   requires: ['u-1-1-1'],
   terms: [

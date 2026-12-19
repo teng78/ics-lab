@@ -1,3 +1,4 @@
+import { blockAnchor } from '../content/anchors';
 import type { Block, FigureInline } from '../content/types';
 import { LabHost } from '../labs/LabHost';
 import { CardsView } from './CardsView';
@@ -59,17 +60,18 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
     <>
       {blocks.map((block, index) => {
         const key = `${block.kind}-${index}`;
+        const anchor = blockAnchor(block, index);
         switch (block.kind) {
           case 'p':
             return (
-              <p key={key}>
+              <p key={key} id={anchor}>
                 <RichText text={block.text} /> <SourceBadge source={block.source} />
               </p>
             );
           case 'list': {
             const List = block.ordered ? 'ol' : 'ul';
             return (
-              <List key={key}>
+              <List key={key} id={anchor}>
                 {block.items.map((item) => (
                   <li key={item}>
                     <RichText text={item} />
@@ -86,21 +88,21 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
           case 'heading': {
             const Tag = block.level === 3 ? 'h3' : 'h4';
             return (
-              <Tag key={key} id={block.anchor}>
+              <Tag key={key} id={anchor}>
                 {block.text}
               </Tag>
             );
           }
           case 'formula':
             return (
-              <div key={key}>
+              <div key={key} id={anchor}>
                 <MathBlock tex={block.tex} label={block.label} />
                 <SourceBadge source={block.source} />
               </div>
             );
           case 'code':
             return (
-              <div key={key} className="code-block">
+              <div key={key} id={anchor} className="code-block">
                 {block.caption && <p className="code-block__caption">{block.caption}</p>}
                 <CodeLines lines={block.lines} lang={block.lang} />
                 {block.note && <p className="table__note">{block.note}</p>}
@@ -109,7 +111,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             );
           case 'table':
             return (
-              <div key={key} className="table-scroll">
+              <div key={key} id={anchor} className="table-scroll">
                 <table className="table">
                   {block.caption && <caption>{block.caption}</caption>}
                   <thead>
@@ -141,7 +143,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             return <Figure key={key} figure={block} />;
           case 'callout':
             return (
-              <aside key={key} className={`callout callout--${block.tone}`}>
+              <aside key={key} id={anchor} className={`callout callout--${block.tone}`}>
                 <p className="callout__title">{block.title}</p>
                 {block.text && (
                   <p>
@@ -298,7 +300,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             );
           case 'errata':
             return (
-              <div key={key} className="table-scroll">
+              <div key={key} id={anchor} className="table-scroll">
                 <table className="table table--errata">
                   <caption>勘误</caption>
                   <thead>
@@ -331,7 +333,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             );
           case 'examFocus':
             return (
-              <section key={key} className="block block--exam">
+              <section key={key} id={anchor} className="block block--exam">
                 <h4>
                   {block.title}
                   <SourceBadge source={block.source} />
@@ -389,23 +391,22 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             );
           case 'lab':
             return (
-              <LabHost
-                key={key}
+              <div key={key} id={anchor}><LabHost
                 spec={block.lab}
                 replay={
                   replay && replay.labId === block.lab.id
                     ? { init: replay.init, step: replay.step }
                     : undefined
                 }
-              />
+              /></div>
             );
           case 'exercise':
             return <ExerciseView key={key} exercise={block.exercise} unitId={unitId} />;
           case 'cards':
-            return <CardsView key={key} cards={block.cards} unitId={unitId} />;
+            return <div id={anchor} key={key}><CardsView cards={block.cards} unitId={unitId} /></div>;
           case 'cheatsheet':
             return (
-              <div key={key} className="table-scroll">
+              <div key={key} id={anchor} className="table-scroll">
                 <table className="table table--cheat">
                   <caption>章末速查表</caption>
                   <thead>

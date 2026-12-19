@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-1-1',
   contentVersion: 1,
-  opening: '机器指令 88 49 FAH 只有三个字节，凭什么知道它要把 CL 写到哪里？',
+  opening: '机器码 88 49 FAH 只有 3 个字节。CPU 怎样从中读出源寄存器 CL 和写入的目的地址？',
   source: { tag: 'textbook', page: 357, bookRef: '3.1.1 机器指令和汇编指令' },
   requires: ['u-1-1-3'],
   terms: [

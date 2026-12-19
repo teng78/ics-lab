@@ -41,4 +41,8 @@ test('答错后进错题本，回到出错现场能还原初态与步骤', async
   await expect(page.locator('.unit__replay')).toContainText('实验 lab-3-2-3-addressing，第 3 步');
   await expect(page.locator('button[title="修改 0x1008"]')).toHaveText('2A');
   await expect(page.locator('.lab__stats')).toContainText('已执行 2 步');
+  await expect(page.locator('.lab').first()).toBeInViewport();
+  await page.getByRole('link',{ name:'互动实验',exact:true }).click();
+  await expect(page.locator('button[title="修改 0x1008"]')).toHaveText('2A');
+  await expect(page.locator('.lab__stats')).toContainText('已执行 2 步');
 });

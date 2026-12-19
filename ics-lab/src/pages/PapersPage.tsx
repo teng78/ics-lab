@@ -55,7 +55,7 @@ export function PapersPage() {
       <div className="page__main papers">
         <h1>往年卷</h1>
         <p className="papers__lead">
-          {paperIds.length} 套卷子，每套一个独立小节；进度与教材分开统计。每题都有「原题与已知条件 / 考点和切入点 / 逐小问推导 / 答案与核验 / 本题小结」五段，并回链到讲义。
+          共 {paperIds.length} 套试卷。选一套按题练习，或在下方按考点查找真题和对应的讲义。
         </p>
         {paperIds.length !== expectedPaperCount && (
           <p className="papers__warn" role="alert">
@@ -66,7 +66,7 @@ export function PapersPage() {
         {loading && <p>加载中…</p>}
 
         <section className="papers__list">
-          <h2>卷目表</h2>
+          <h2>按年份选卷</h2>
           <div className="table-scroll">
             <table className="table">
               <thead>
@@ -106,7 +106,7 @@ export function PapersPage() {
         <section className="papers__stats">
           <h2>考点覆盖统计</h2>
           <p className="papers__note">
-            下面是<strong>历史覆盖统计</strong>：每行是「这套考点在已录入的卷子里出现过几次」，可展开看到卷名与题号。它不是对下次考试的预测，也不代表考频。
+            展开考点可以查看卷名和题号。次数只统计已收录的试卷，不能用来预测下一次考试。
           </p>
           <p className="papers__note">
             已录入 {papers.length} 套卷、{totalSubs} 个小问；覆盖 {stats.length} 个学习单元。

@@ -1,0 +1,99 @@
+.app--home { display:block }
+.home { width:100%; max-width:calc(var(--page-width) + var(--edge) * 2); margin:0 auto; padding:32px var(--edge) 60px }
+.course-intro {
+  background:linear-gradient(112deg,var(--tint),color-mix(in srgb,var(--accent) 12%,var(--bg)));
+  border:1px solid color-mix(in srgb,var(--accent) 16%,var(--bg));
+  position:relative; overflow:hidden; isolation:isolate; border-radius:18px;
+  padding:36px clamp(32px,3.3vw,54px) 37px;
+}
+.processor { position:absolute; z-index:-1; right:0; top:50%; transform:translateY(-50%); width:56%; height:auto; pointer-events:none }
+.course-intro h1 { font-size:clamp(34px,3.2vw,46px); margin:0; line-height:1.27; letter-spacing:-.035em }
+.course-intro p { margin:8px 0 17px; font-size:16px; color:var(--fg-soft) }
+.metadata, .metadata > *, .home-start, .primary, .section-head, .section-head > :last-child,
+.chapter-row, .chapter-row > *, .tool-list a, .progress-line { display:flex; align-items:center }
+.metadata { gap:22px; font-size:14px; line-height:1.5 }
+.metadata > * { gap:7px; color:var(--fg) }
+.metadata svg { color:var(--accent) }
+.home-start { margin-top:26px; gap:17px; font-size:14px; color:var(--fg-soft) }
+.home-start > span { max-width:32%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.primary { border-radius:9px; gap:15px; padding:10px 21px; font-size:15px; background:#285ae5; color:white; font-weight:600 }
+.primary:hover { background:#1847cf; text-decoration:none }
+.primary svg { transition:transform .25s var(--ease) }
+.primary:hover svg { transform:translateX(3px) }
+.home-body { display:grid; grid-template-columns:minmax(0,1fr) 29%; gap:clamp(28px,4vw,62px); margin-top:34px }
+.home h2 { padding:0; margin:0; border:none; font-size:21px; line-height:1.5 }
+.section-head { justify-content:space-between; gap:10px }
+.section-head button, .section-head a { gap:3px; font-size:13.5px; background:none; border:0; color:var(--fg-soft); padding:5px 0 }
+.section-head button svg { transform:rotate(90deg) }
+.section-head > a { color:var(--accent) }
+.chapter-index ol { padding:0; list-style:none; margin:12px 0 0 }
+.chapter-index ol > li { border-top:1px solid var(--rule) }
+.chapter-row { min-height:76px; gap:14px }
+.chapter-row a { flex:1; min-height:inherit; gap:18px; font-size:16px; text-decoration:none; color:var(--fg) }
+.chapter-row a:hover { color:var(--accent) }
+.chapter-row strong { font-weight:600 }
+.chapter-number { flex:none; color:var(--fg-soft); font-size:14px }
+.chapter-symbol { flex:none; width:41px; height:41px; display:grid; place-items:center; border-radius:11px; background:var(--tint); color:var(--accent) }
+.chapter-row button { padding:12px 8px; margin-right:-7px; gap:24px; background:none; border:none; color:var(--fg-soft); font-size:14px; white-space:nowrap }
+.chapter-row button svg, .sidebar summary svg { transition:transform .17s var(--ease) }
+.chapter-row button[aria-expanded=true] svg { transform:rotate(90deg) }
+.chapter-index .unit-list { margin:0 0 14px 46px; color:var(--fg-soft); font-size:14px }
+.study-tools section { border:1px solid var(--border); border-radius:15px; padding:21px 24px 23px }
+.study-tools h2 { font-size:18px }
+.progress-line { justify-content:space-between; gap:10px; margin:17px 0 8px; font-size:14px; color:var(--fg-soft) }
+.progress-line strong { font-size:29px; line-height:1.3; color:var(--accent); letter-spacing:-1px }
+.study-summary progress { display:block; appearance:none; width:100%; height:7px; border-radius:4px; border:0; background:var(--accent-soft) }
+.study-summary progress::-webkit-progress-bar { border-radius:4px; background:var(--accent-soft) }
+.study-summary progress::-webkit-progress-value { background:var(--accent); border-radius:4px }
+.study-tools .tool-list { margin-top:20px; padding-bottom:13px }
+.tool-list h2 { margin-bottom:9px }
+.tool-list a { gap:12px; padding:13px 0; color:var(--fg); text-decoration:none }
+.tool-list a:hover { color:var(--accent) }
+.tool-list svg:first-child { color:var(--accent) }
+.tool-list a + a { border-top:1px solid var(--rule) }
+.tool-list small { margin-left:auto; font-size:13px; color:var(--fg-soft) }
+.tool-list svg:last-child { color:var(--fg-soft) }
+@media (max-width:1050px) {
+  .home-body { grid-template-columns:minmax(0,1fr) 290px; gap:26px }
+  .processor { width:59%; right:-4% }
+  .chapter-row a { gap:12px }
+  .chapter-row button { gap:10px }
+}
+@media (max-width:820px) {
+  .home-body { grid-template-columns:1fr; gap:30px }
+  .course-intro { padding:28px 24px }
+  .processor { right:-9%; width:62% }
+  .home-start > span { max-width:37% }
+  .study-tools { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start }
+  .study-tools .tool-list { margin:0 }
+}
+@media (max-width:620px) {
+  .home { padding-block:16px 36px }
+  .course-intro { border-radius:14px; padding:23px 18px 19px }
+  .course-intro h1 { font-size:clamp(25px,6.8vw,32px) }
+  .course-intro p { max-width:48%; font-size:13px; line-height:1.65; margin:7px 0 18px }
+  .processor { width:73%; right:-9%; top:29% }
+  .metadata { font-size:12.5px; gap:16px; flex-wrap:wrap }
+  .metadata > * { gap:4px }
+  .metadata svg { width:15px }
+  .home-start { margin-top:18px; gap:11px; font-size:12px }
+  .home-start > span { max-width:none; flex:1 }
+  .primary { font-size:14px; padding:9px 13px; gap:9px }
+  .home-body { margin-top:23px }
+  .home h2 { font-size:18px }
+  .chapter-row { min-height:69px; gap:5px }
+  .chapter-row a { flex-wrap:wrap; align-content:center; gap:1px 10px; font-size:14.5px; position:relative; padding:10px 0 10px 47px }
+  .chapter-symbol { position:absolute; left:0; width:36px; height:36px }
+  .chapter-symbol svg { width:20px }
+  .chapter-number { width:100%; font-size:12px }
+  .chapter-row button { font-size:12px; gap:5px; min-height:48px }
+  .chapter-row button span span { display:none }
+  .chapter-index .unit-list { margin-left:0 }
+  .chapter-index ol { margin-top:10px }
+  .study-tools { display:flex; flex-direction:column; align-items:stretch }
+}
+@media print {
+  .course-intro { padding:0; border:none }
+  .processor, .home-start, .study-tools, .home button { display:none }
+  .home-body { display:block }
+}

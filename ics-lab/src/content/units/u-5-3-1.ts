@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-3-1',
   contentVersion: 1,
-  opening: 'swap.c 里的 temp 是自动变量，为什么 readelf -s swap.o 的输出里根本找不到它？而 main.o 符号表里 swap 那一行的 Ndx 为什么是 UNDEF 而不是 1？',
+  opening: '运行 readelf -s swap.o 时，为什么看不到自动变量 temp？在 main.o 的符号表里，函数 swap 的 Ndx 标为 UNDEF 又说明什么？',
   source: { tag: 'textbook', page: 1047, bookRef: '5.3.1 符号和符号表' },
   requires: ['u-5-2-2'],
   terms: [

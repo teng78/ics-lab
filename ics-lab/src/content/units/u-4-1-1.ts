@@ -107,7 +107,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-1',
   contentVersion: 1,
   opening:
-    'P 调用 Q，Q 在过程体里把 EAX 改成了别的值——回到 P 之后，EAX 还是原来那个值吗？参数 1 到底在 R[ebp]+8 还是 R[ebp]+4？',
+    'P 调用 Q 后还要用到 EAX 的原值。如果 Q 会改写 EAX，谁负责保存它？在 Q 的栈帧里怎样找到第一个参数？',
   source: { tag: 'textbook', page: 647, bookRef: '4.1.1 IA-32的过程调用约定' },
   requires: ['u-3-2-3', 'u-3-3-4'],
   terms: [

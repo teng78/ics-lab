@@ -50,7 +50,7 @@ const MMU_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-7-1-1',
   contentVersion: 1,
-  opening: '指令里写的是虚拟地址 5600，送到主存的却是物理地址 4：MMU 在这两者之间到底检查了哪几件事？',
+  opening: '教材示例中，CPU 给出虚拟地址 5600，主存收到的物理地址却是 4。MMU 在转换地址时还要检查什么？',
   source: { tag: 'textbook', page: 1537, bookRef: '7.1.1 虚拟存储器的基本概念' },
   requires: ['u-3-2-3', 'u-6-4-1'],
   terms: [

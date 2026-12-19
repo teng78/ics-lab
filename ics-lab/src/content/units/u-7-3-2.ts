@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-3-2',
   contentVersion: 1,
-  opening: 'TLB 缺失、cache 缺失、缺页三件事撞在一起时，这一次访存到底要访问几次主存、要不要碰磁盘？',
+  opening: 'TLB 缺失、cache 缺失和缺页，哪些情况可以同时出现？怎样逐步统计主存访问次数，判断是否需要读盘？',
   source: { tag: 'textbook', page: 1588, bookRef: '7.3.2 CPU 访存过程' },
   requires: ['u-7-3-1', 'u-7-2-3', 'u-7-2-4', 'u-6-4-1'],
   terms: [

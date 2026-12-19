@@ -55,7 +55,7 @@ const memoryImageSvg = `
 const content: UnitContent = {
   unitId: 'u-5-2-4',
   contentVersion: 1,
-  opening: '同一个可执行文件 main，为什么每次运行起来只读代码段都从 0x8048000 开始？堆和用户栈之间的那块空地是留给谁的？加载时到底有没有真的把代码从硬盘读进主存？',
+  opening: '教材示例中，只读代码段从 0x8048000 开始。加载时，系统会把整段代码一次读入主存吗？堆和用户栈之间的空间留给谁用？',
   source: { tag: 'textbook', page: 997, bookRef: '5.2.4 可执行文件的存储器映像' },
   requires: ['u-5-2-3'],
   terms: [

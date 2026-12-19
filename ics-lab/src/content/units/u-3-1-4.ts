@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-1-4',
   contentVersion: 1,
-  opening: 'gcc -S 出来的 test.s 和 objdump -d 出来的清单，为什么几乎一样又不一样？',
+  opening: '用 gcc -S 生成的 test.s 和用 objdump -d 得到的反汇编清单，哪些内容能对上？哪些信息只在其中一份里出现？',
   source: { tag: 'textbook', page: 360, bookRef: '3.1.4 机器代码的生成过程' },
   requires: ['u-1-2-2', 'u-3-1-1'],
   terms: [

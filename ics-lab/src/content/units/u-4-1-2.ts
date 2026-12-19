@@ -72,7 +72,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-2',
   contentVersion: 1,
   opening:
-    'caller() 返回之后，temp1、temp2、sum 这三个变量占的空间去哪了？P 里还能不能再访问它们？为什么 C 语言里两个函数可以有同名的变量？',
+    '两个函数都定义了名为 sum 的局部变量，为什么互不影响？函数返回后，还能访问它原来的局部变量吗？',
   source: { tag: 'textbook', page: 649, bookRef: '4.1.2 变量的作用域和生存期' },
   requires: ['u-4-1-1'],
   terms: [

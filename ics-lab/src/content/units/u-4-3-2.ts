@@ -100,7 +100,7 @@ const content: UnitContent = {
   unitId: 'u-4-3-2',
   contentVersion: 1,
   opening:
-    '结构体变量 x 分配在 0x8049200，成员 x.post 的地址为什么是 0x8049214 而不是 0x804920C？编译器凭什么把 8+12 加到首地址上，又凭什么认为这个偏移量对所有 x 都成立？',
+    '结构体 x 的首地址是 0x8049200，成员 x.post 的地址是 0x8049214。这 20 字节的偏移量怎么计算？换一个同类型变量，偏移量会变吗？',
   source: { tag: 'textbook', page: 860, bookRef: '4.3.2 结构体数据的分配和访问' },
   requires: ['u-3-2-3', 'u-4-1-5', 'u-4-3-1'],
   terms: [

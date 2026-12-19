@@ -68,7 +68,7 @@ const content: UnitContent = {
   unitId: 'u-9-4-4',
   contentVersion: 1,
   opening:
-    '同一个地址 0xf000 0000，CPU 怎么知道它指的是主存单元，还是串口的状态寄存器？又为什么一个 `-O1` 就会让轮询串口的驱动程序陷入死循环？',
+    '地址 0xf000 0000 指向主存还是串口状态寄存器，取决于什么？为什么开启 -O1 优化后，轮询程序可能一直读不到状态变化？',
   source: { tag: 'textbook', page: 2025, bookRef: '9.4.4 I/O端口及其编址' },
   requires: ['u-9-4-3', 'u-6-4-1'],
   terms: [

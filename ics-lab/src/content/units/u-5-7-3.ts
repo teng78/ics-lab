@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-7-3',
   contentVersion: 1,
-  opening: '「取指令」这一步里，CPU 芯片上到底哪些部件被用到了？地址线、数据线、控制线上的信息分别是谁送出去的？',
+  opening: '取一条指令时，地址、控制信号和指令字分别从哪里发出？它们经过 CPU 的哪些部件？',
   source: { tag: 'textbook', page: 1179, bookRef: '5.7.3 CPU的基本功能和基本组成' },
   requires: ['u-5-7-2'],
   terms: [

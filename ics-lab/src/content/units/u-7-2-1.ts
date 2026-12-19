@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-2-1',
   contentVersion: 1,
-  opening: 'VP3 的装入位是 0，VP4 的装入位也是 0，为什么一个叫未缓存页、一个叫未分配页？',
+  opening: 'VP3 和 VP4 的装入位都是 0。怎样区分已经分配但还没调入主存的页和未分配的页？',
   source: { tag: 'textbook', page: 1557, bookRef: '7.2.1 页表和页表项的结构' },
   requires: ['u-7-1-2', 'u-7-1-3'],
   terms: [

@@ -10,7 +10,7 @@ const STATE_LABEL: Record<CardState, string> = {
   mastered: '掌握',
 };
 
-function CardItem({ card, unitId }: { card: Card; unitId: string }) {
+export function CardItem({ card, unitId, unitTitle }: { card: Card; unitId: string; unitTitle?: string }) {
   const [flipped, setFlipped] = useState(false);
   const record = getCardRecord(card.id);
   const state: CardState | null = record?.state ?? null;
@@ -18,8 +18,9 @@ function CardItem({ card, unitId }: { card: Card; unitId: string }) {
   return (
     <article className={`card card--${state ?? 'new'}`} id={card.id}>
       <header className="card__head">
+        {unitTitle && <a href={"#/unit/" + unitId + "?a=" + encodeURIComponent(card.id)}>{unitTitle}</a>}
         <span className="card__state">{state ? STATE_LABEL[state] : '未复习'}</span>
-        <SourceBadge source={card.source} />
+        {!unitTitle && <SourceBadge source={card.source} />}
       </header>
       <button type="button" className="card__front" onClick={() => setFlipped((f) => !f)} aria-expanded={flipped}>
         <RichText text={card.front} />
@@ -36,7 +37,7 @@ function CardItem({ card, unitId }: { card: Card; unitId: string }) {
       )}
       <div className="card__actions">
         {(['forgot', 'fuzzy', 'mastered'] as CardState[]).map((s) => (
-          <button key={s} type="button" className={state === s ? 'is-active' : ''} onClick={() => setCardState(card.id, unitId, s)}>
+          <button key={s} type="button" aria-pressed={state === s} className={state === s ? 'is-active' : ''} onClick={() => setCardState(card.id, unitId, s)}>
             {STATE_LABEL[s]}
           </button>
         ))}

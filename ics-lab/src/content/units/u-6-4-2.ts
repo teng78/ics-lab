@@ -104,7 +104,7 @@ const ACCESS_FLOW_SVG = [
 const content: UnitContent = {
   unitId: 'u-6-4-2',
   contentVersion: 1,
-  opening: 'cache 只有几十 KB，主存有几十 GB，凭什么 CPU 能「直接到 cache 对应行查找」而不必把整个 cache 翻一遍？',
+  opening: '主存有几十 GB，cache 只有几十 KB。给定一个地址，怎样根据映射方式缩小要查找的范围？',
   source: { tag: 'textbook', page: 1376, bookRef: '6.4.2 cache的映射方式' },
   requires: ['u-6-4-1'],
   terms: [

@@ -53,7 +53,7 @@ const FIG_1_10 = `
 const content: UnitContent = {
   unitId: 'u-1-3-1',
   contentVersion: 1,
-  opening: '一个用自然语言写下的「把 4 个整数加起来」，要经过几次转换才能变成 CPU 真正能执行的东西？把软件和硬件分开的那条界线，画的到底是哪一层？',
+  opening: '从「把 4 个整数加起来」到 CPU 执行加法，中间要经过哪些步骤？哪一层规定了软件可以使用的指令？',
   source: { tag: 'textbook', page: 66, bookRef: '1.3.1 计算机系统抽象层的转换' },
   requires: ['u-1-2-1', 'u-1-2-2'],
   terms: [

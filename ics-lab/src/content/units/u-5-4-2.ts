@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-4-2',
   contentVersion: 1,
-  opening: '链接后 main 里的 call 机器码从 e8 fc ff ff ff 变成 e8 09 00 00 00——这个 9 是怎么算出来的？',
+  opening: '链接后，main 中的 call 从 e8 fc ff ff ff 变成 e8 09 00 00 00。位移量 9 是用哪两个地址算出的？',
   source: { tag: 'textbook', page: 1083, bookRef: '5.4.2 重定位过程' },
   requires: ['u-5-4-1', 'u-5-3-2'],
   terms: [

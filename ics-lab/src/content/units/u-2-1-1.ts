@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-1-1',
   contentVersion: 1,
-  opening: '同样 8 个 0/1 —— 1111 0110，它到底是 246、是 -10，还是 -118？',
+  opening: '把 1111 0110 读成 246、−10 或 −118，分别用的是什么编码？',
   source: { tag: 'textbook', page: 90, bookRef: '2.1.1 信息的二进制编码' },
   terms: [
     { zh: '感觉媒体', en: 'sensation media' },

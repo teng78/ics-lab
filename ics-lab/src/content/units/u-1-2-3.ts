@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-2-3',
   contentVersion: 1,
-  opening: '在提示符后面敲下 ./hello 再按 Enter，屏幕上那行 hello, world 是谁搬进主存、谁送进 PC、谁写到显示器上的？',
+  opening: '输入 ./hello 并回车后，谁把程序装入内存？PC 指向哪里？屏幕上的 hello, world 又是怎样显示出来的？',
   source: { tag: 'textbook', page: 45, bookRef: '1.2.3 可执行文件的启动和执行' },
   requires: ['u-1-2-2'],
   terms: [

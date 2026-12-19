@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-3-3',
   contentVersion: 1,
-  opening: '把 ./mylib.a 写在 main.o 前面，链接器报的却是「myfunc1 未定义」——库文件明明就在命令行上，为什么会被整库丢掉？',
+  opening: '链接命令里明明有 ./mylib.a，把它放在 main.o 前面却报「myfunc1 未定义」。链接器扫描到库文件时，手里有哪些待解析的符号？',
   source: { tag: 'textbook', page: 1053, bookRef: '5.3.3 与静态库的链接' },
   requires: ['u-5-3-1', 'u-5-3-2'],
   terms: [

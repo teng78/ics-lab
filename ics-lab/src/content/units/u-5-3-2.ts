@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-3-2',
   contentVersion: 1,
-  opening: 'main.c 里写了 int x=10，p1.c 里也写了 int x=20，链接器为什么不挑一个而直接报错？而 main.c 写 int y、p1.c 也写 int y 时却一声不吭地链接过去了？',
+  opening: '两个源文件都定义并初始化了全局变量 x，链接时会报错。若两边都只写 int y，为什么使用 -fcommon 后可以链接？',
   source: { tag: 'textbook', page: 1050, bookRef: '5.3.2 符号解析' },
   requires: ['u-5-3-1'],
   terms: [

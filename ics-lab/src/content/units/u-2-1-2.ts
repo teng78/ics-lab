@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-1-2',
   contentVersion: 1,
-  opening: '0x08048680 这个地址，映射到 64 组的 Cache 的第几组？第一步该写什么？',
+  opening: '一个 cache 有 64 组，每块 64 B。要判断地址 0x08048680 映射到哪一组，该取地址的哪几位？',
   source: { tag: 'textbook', page: 92, bookRef: '2.1.2 进位计数制' },
   requires: ['u-2-1-1'],
   terms: [

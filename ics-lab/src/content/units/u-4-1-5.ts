@@ -61,7 +61,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-5',
   contentVersion: 1,
   opening:
-    '例 4.2 的 main 栈帧里，a、b、c、d 四个变量谁在高端、谁在低端？为什么 printf 的两个入口参数偏偏落在 R[esp] 和 R[esp]+4，而 d 却落在 R[esp]+0x14？',
+    '例 4.2 调用 printf 前，两个参数分别在 R[esp] 和 R[esp]+4。沿着栈帧往高地址看，怎样确定变量 d 在 R[esp]+0x14？',
   source: { tag: 'textbook', page: 659, bookRef: '4.1.5 非静态局部变量的存储分配' },
   requires: ['u-4-1-1', 'u-4-1-2'],
   terms: [

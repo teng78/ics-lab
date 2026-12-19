@@ -103,7 +103,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-6',
   contentVersion: 1,
   opening:
-    '同样一句 `long b = test(&a, 2000);`，在 IA-32 上要往栈里压两个 4 字节，在 x86-64 上却一条压栈指令都没有——那两个实参到底去哪了？',
+    '调用 test(&a, 2000) 时，IA-32 代码把两个实参放在栈上。换成 x86-64 Linux，应该从哪两个寄存器里找它们？',
   source: { tag: 'textbook', page: 662, bookRef: '4.1.6 x86-64 的过程调用' },
   requires: ['u-4-1-1', 'u-4-1-5'],
   terms: [

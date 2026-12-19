@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-4-2',
   contentVersion: 1,
-  opening: '键盘上敲进去的字母 a，机器里存的到底是几？它和 A 只差哪一位？',
+  opening: '在 ASCII 码表里，a 和 A 分别对应哪个数？把其中哪一位取反就能切换大小写？',
   source: { tag: 'textbook', page: 194, bookRef: '2.4.2 西文字符' },
   requires: ['u-2-1-1', 'u-2-4-1'],
   terms: [

@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-4',
   contentVersion: 1,
-  opening: '一个用户进程写一个只读页，硬件凭什么当场拦下它？拦下之后处理器是从哪一级特权跳到哪一级、靠哪条指令跳回去？',
+  opening: '用户进程试图写入只读页时，硬件怎样发现越权？进入内核处理异常和返回用户态时，特权级分别怎样变化？',
   source: { tag: 'textbook', page: 1603, bookRef: '7.4 存储保护机制' },
   requires: ['u-7-2-3', 'u-7-3-2', 'u-7-1-2'],
   terms: [

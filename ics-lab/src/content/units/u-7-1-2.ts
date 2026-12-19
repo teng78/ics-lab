@@ -138,7 +138,7 @@ const AREA_FIGURE_SVG = [
 const content: UnitContent = {
   unitId: 'u-7-1-2',
   contentVersion: 1,
-  opening: '同一份可执行文件，链接时给的代码起始地址是 0x08048000，进程跑起来栈却在 0xbfffffff 附近：这两处的地址是谁定的？',
+  opening: '一个进程的代码从 0x08048000 开始，栈却在 0xbfffffff 附近。哪些地址在链接时就已确定，哪些要到运行时才知道？',
   source: { tag: 'textbook', page: 1537, bookRef: '7.1.2 进程的虚拟地址空间' },
   requires: ['u-5-2-4', 'u-7-1-1'],
   terms: [

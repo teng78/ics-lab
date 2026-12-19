@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-6-1-1',
   contentVersion: 1,
-  opening: '同样断电，DRAM 芯片里的数据没了、磁盘里的还在；同样是半导体芯片，SRAM 拿去做 cache、DRAM 拿去做主存。这两句判断各自用的是哪一条分类标准？',
+  opening: '为什么断电后磁盘还能保留数据，DRAM 却不能？同为半导体存储器，为什么 SRAM 常用于 cache，DRAM 常用于主存？',
   source: { tag: 'textbook', page: 1211, bookRef: '6.1.1 存储器的分类' },
   terms: [
     { zh: '存储元件', en: 'storage element' },

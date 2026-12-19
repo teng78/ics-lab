@@ -8,7 +8,7 @@ const content: UnitContent = {
   unitId: 'u-9-4-1',
   contentVersion: 1,
   opening:
-    '键盘和磁盘都能被 open、read、write，为什么操作系统非要把它们分成两类？分成两类之后，文件系统那一层到底少做了什么？',
+    '键盘和磁盘都能通过文件接口访问。为什么系统还要区分字符设备与块设备？哪些差异可以由驱动程序处理？',
   source: { tag: 'textbook', page: 2020, bookRef: '9.4.1 I/O 设备' },
   requires: ['u-9-1', 'u-9-3-1'],
   terms: [

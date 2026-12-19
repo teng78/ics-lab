@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Sidebar } from './components/Sidebar';
-import { unitNeighbours } from './content';
-import { getProgress, getSettings, markRead, toggleBookmark, updateSettings, useStoreVersion } from './data/learning';
+import { Header, Sidebar, useCompactLayout } from './components/Sidebar';
+import { manifest, unitNeighbours } from './content';
+import { getProgress, getSettings, markRead, toggleBookmark, useStoreVersion } from './data/learning';
 import { store } from './data/store';
 import { BackupPage } from './pages/BackupPage';
 import { CardsPage } from './pages/CardsPage';
@@ -17,10 +17,10 @@ import { UnitPage } from './pages/UnitPage';
 import { WrongBookPage } from './pages/WrongBookPage';
 import { navigate, useRoute } from './routes';
 
-const THEME_LABEL = { system: '跟随系统', light: '浅色', dark: '深色' } as const;
 
 export function App() {
   const route = useRoute();
+  const compact = useCompactLayout(930);
   const [ready, setReady] = useState(false);
   useStoreVersion();
   const settings = getSettings();
@@ -37,7 +37,7 @@ export function App() {
   }, [settings.theme, settings.reduceMotion]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({top:0,behavior:'instant'});
   }, [route.path]);
 
   const unitId = route.segments[0] === 'unit' ? route.segments[1] : undefined;
@@ -48,11 +48,13 @@ export function App() {
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
         return;
       }
+      if (!ready || event.isComposing || document.querySelector('dialog[open]')) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const key = event.key;
       if (key === '/') {
         event.preventDefault();
-        navigate('/search');
+        if (route.path === '/search') document.getElementById('search-input')?.focus();
+        else navigate('/search');
         return;
       }
       if (key === '?') {
@@ -60,7 +62,7 @@ export function App() {
         window.dispatchEvent(new CustomEvent('ics-lab:toggle-keys'));
         return;
       }
-      if (!unitId) return;
+      if (!unitId || !manifest.unitById[unitId]) return;
       if (key === 'n') {
         const { next } = unitNeighbours(unitId);
         if (next) navigate(`/unit/${next}`);
@@ -75,28 +77,28 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [unitId]);
-
-  const cycleTheme = () => {
-    const order = ['system', 'light', 'dark'] as const;
-    const next = order[(order.indexOf(settings.theme) + 1) % order.length];
-    updateSettings({ theme: next });
-  };
+  }, [unitId, route.path, ready]);
 
   const [first, second] = route.segments;
+  useEffect(() => {
+    if (!ready) return;
+    const title = document.querySelector('main h1')?.textContent;
+    const unit = unitId && manifest.unitById[unitId];
+    document.title = (unit ? unit.bookNumber + ' ' + unit.title : title || '计算机系统') + ' · ICS Lab';
+  }, [ready, route.path, unitId]);
   let page: JSX.Element;
   if (route.segments.length === 0) page = <HomePage />;
-  else if (first === 'chapter' && second) page = <ChapterPage chapterNumber={Number.parseInt(second, 10)} />;
-  else if (first === 'unit' && second) page = <UnitPage unitId={second} query={route.query} />;
+  else if (first === 'chapter' && second) page = <ChapterPage key={second} chapterNumber={Number.parseInt(second, 10)} />;
+  else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;
   else if (first === 'papers' && !second) page = <PapersPage />;
-  else if (first === 'papers' && second) page = <PaperDetailPage paperId={second} query={route.query} />;
+  else if (first === 'papers' && second) page = <PaperDetailPage key={second} paperId={second} query={route.query} />;
   else if (first === 'progress') page = <ProgressPage />;
   else if (first === 'cards') page = <CardsPage />;
   else if (first === 'wrong') page = <WrongBookPage />;
   else if (first === 'notes') page = <NotesPage />;
   else if (first === 'bookmarks') page = <BookmarksPage />;
   else if (first === 'graph') page = <GraphPage />;
-  else if (first === 'search') page = <SearchPage />;
+  else if (first === 'search') page = <SearchPage params={route.query} />;
   else if (first === 'backup') page = <BackupPage />;
   else if (first === 'mock') page = <MockExamPage />;
   else
@@ -112,34 +114,21 @@ export function App() {
     );
 
   return (
-    <div className="app">
-      <Sidebar path={route.path} />
-      <div className="app__body">
-        <header className="app__bar">
-          <a className="app__home" href="#/">
-            ICS Lab
-          </a>
-          <nav className="app__quick" aria-label="快捷入口">
-            <a href="#/progress">进度</a>
-            <a href="#/wrong">错题</a>
-            <a href="#/papers">往年卷</a>
-            <a href="#/search">搜索</a>
-          </nav>
-          <div className="app__settings">
-            <button type="button" onClick={cycleTheme}>
-              主题：{THEME_LABEL[settings.theme]}
-            </button>
-            <button type="button" onClick={() => updateSettings({ reduceMotion: !settings.reduceMotion })}>
-              减少动效：{settings.reduceMotion ? '开' : '关'}
-            </button>
-          </div>
-        </header>
-        {!ready && <p className="app__loading">正在读取本机学习记录…</p>}
-        {ready && page}
-        <footer className="app__foot">
-          学习记录只存本机浏览器 · 无账号 · 无遥测 · <a href="#/backup">备份与恢复</a>
-        </footer>
+    <>
+      <Header path={route.path} />
+      <div className={first ? 'app' : 'app app--home'}>
+        {first && !compact && <Sidebar key={route.path} path={route.path} />}
+        <main className="app__body">
+          {!ready && <p className="app__loading">正在读取本机学习记录…</p>}
+          {ready && !store.isPersistent && <p role="alert" className="save-warning">
+            当前无法保存学习记录。关闭页面前请先<a href="#/backup">导出备份</a>。
+          </p>}
+          {ready && page}
+          <footer className="app__foot">
+            {store.isPersistent ? '学习记录保存在此浏览器中。换设备前请先' : '离开前请先'} <a href="#/backup">备份记录</a>。
+          </footer>
+        </main>
       </div>
-    </div>
+    </>
   );
 }

@@ -64,7 +64,7 @@ const FIG_8_7_SVG = `
 const content: UnitContent = {
   unitId: 'u-8-2-2',
   contentVersion: 1,
-  opening: '缺页处理完要重新执行那条 `movl`，而 `int 3` 断点处理完却要接着执行下一条指令——同样是内部异常，凭什么返回位置不一样？',
+  opening: '缺页处理后要重新执行原来的 movl，处理完 int 3 断点却从下一条指令继续。为什么返回位置不同？',
   source: { tag: 'textbook', page: 1745, bookRef: '8.2.2 异常的分类' },
   requires: ['u-8-2-1'],
   terms: [

@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-7-2',
   contentVersion: 1,
-  opening: 'push %ebp 只占 1 字节，第 5 行的 call 却占 5 字节——CPU 到底怎么知道下一条指令从哪里取？',
+  opening: 'push %ebp 占 1 字节，第 5 行的 call 占 5 字节。指令长度不固定，CPU 怎样确定下一条指令的地址？',
   source: { tag: 'textbook', page: 1177, bookRef: '5.7.2 程序和指令的执行过程' },
   requires: ['u-5-7-1', 'u-3-2-4'],
   terms: [

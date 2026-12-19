@@ -66,4 +66,9 @@ test('停用单元的记录在备份恢复后仍在', async ({ page }) => {
     expect.arrayContaining([`progress:${EXCLUDED}`, `note:${EXCLUDED}`, `bookmark:${EXCLUDED}`]),
   );
   expect((restored.records[`note:${EXCLUDED}`] as { text: string }).text).toBe('停用前写的笔记');
+  for (const path of ['notes','bookmarks']) {
+    await page.goto('/#/' + path);
+    await expect(page.locator('.page h1')).toHaveText(path === 'notes' ? '笔记' : '书签');
+    await expect(page.locator('a[href*="' + EXCLUDED + '"]')).toHaveCount(0);
+  }
 });

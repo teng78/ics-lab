@@ -48,7 +48,7 @@ const CACHE_FLOW_SVG = [
 const content: UnitContent = {
   unitId: 'u-6-4-1',
   contentVersion: 1,
-  opening: 'cache 里只存了主存的一小部分副本，凭什么大多数访存都能在 cache 里完成？',
+  opening: 'cache 只能存放主存中很小一部分数据，为什么程序的大多数访存仍有机会命中？',
   source: { tag: 'textbook', page: 1375, bookRef: '6.4.1 cache的基本工作原理' },
   requires: ['u-6-1-3', 'u-6-1-4'],
   terms: [

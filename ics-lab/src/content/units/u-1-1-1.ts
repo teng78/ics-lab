@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-1-1',
   contentVersion: 1,
-  opening: 'ENIAC 换一道题要重新插一遍电缆；今天的机器只是换了一个文件。差别到底落在哪一句话上？',
+  opening: 'ENIAC 换一道题，操作员就得重新接线。今天的计算机换个程序就能做别的事，关键变在哪儿？',
   source: { tag: 'textbook', page: 22, bookRef: '1.1.1 冯·诺依曼结构的基本思想' },
   terms: [
     { zh: '存储程序', en: 'stored-program', aliases: ['存储程序工作方式', '程序存储'] },

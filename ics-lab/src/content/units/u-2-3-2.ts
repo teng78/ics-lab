@@ -8,7 +8,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-3-2',
   contentVersion: 1,
-  opening: '两个规格化浮点数相加，尾数算出来是 1.0——小数点左边多出了一个 1，这时尾数和阶码该怎么动？',
+  opening: '按例 2.21 的格式，两个数相加后尾数变成了 1.0。要保持数值不变，尾数应往哪边移，阶码怎样调整？',
   source: { tag: 'textbook', page: 160, bookRef: '2.3.2 浮点数的规格化' },
   requires: ['u-2-3-1'],
   terms: [

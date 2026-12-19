@@ -123,7 +123,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-3',
   contentVersion: 1,
   opening:
-    '程序一和程序二只差两处写法（调用处是 `swap(&a, &b)` 还是 `swap(a, b)`，形参是 `int *x, int *y` 还是 `int x, int y`），为什么只有程序一真的把 a 和 b 交换了？',
+    '为什么把 a 和 b 的值传给 swap，交换的只是副本？改用 swap(&a, &b) 后，函数怎样修改原来的两个变量？',
   source: { tag: 'textbook', page: 652, bookRef: '4.1.3 按值传递参数和按地址传递参数' },
   requires: ['u-4-1-1', 'u-4-1-2'],
   terms: [

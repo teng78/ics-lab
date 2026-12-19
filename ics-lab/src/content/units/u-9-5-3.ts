@@ -9,7 +9,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-9-5-3',
   contentVersion: 1,
-  opening: 'shell 早就被 tty_read() 阻塞了，回车一敲它被唤醒——可 CPU 上跑的为什么还是用户进程 P？',
+  opening: '按下回车后，阻塞在 tty_read() 的 shell 已被唤醒。为什么 CPU 仍可能继续执行进程 P？',
   source: { tag: 'textbook', page: 2093, bookRef: '9.5.3 唤醒并切换至shell进程' },
   requires: ['u-9-5-1', 'u-9-5-2', 'u-8-1-3', 'u-8-2-4'],
   terms: [

@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-2-2',
   contentVersion: 1,
-  opening: '同一条指令里 EAX、AX、AH、AL 是四个不同的寄存器，还是同一个寄存器的四种叫法？',
+  opening: 'EAX、AX、AH、AL 分别对应哪些位？如果只改 AL，另外三个寄存器的读数会怎样变？',
   source: { tag: 'textbook', page: 404, bookRef: '3.2.2 寄存器组织' },
   requires: ['u-3-2-1'],
   terms: [

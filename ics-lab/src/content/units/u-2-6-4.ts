@@ -54,7 +54,7 @@ const content: UnitContent = {
   unitId: 'u-2-6-4',
   contentVersion: 1,
   opening:
-    '8 位加法 0x7F + 1 得到 0x80：按无符号看没有进位（CF=0），按补码看却溢出了（OF=1）。同一组 0/1 序列、同一个加法器，凭什么同时给出两个互相矛盾的结论？',
+    '用 8 位加法器算 0x7F + 1，结果是 0x80。为什么没有进位（CF = 0），却发生了有符号溢出（OF = 1）？',
   source: { tag: 'textbook', page: 225, bookRef: '2.6.4 整数加减运算' },
   requires: ['u-2-2-1', 'u-2-2-2', 'u-2-6-1'],
   terms: [

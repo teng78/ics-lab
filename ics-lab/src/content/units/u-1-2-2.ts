@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-1-2-2',
   contentVersion: 1,
-  opening: '一条 gcc -o hello hello.c 命令，中间到底生成了哪几个文件？哪一个是文本、哪一个打开是乱码？',
+  opening: '运行 gcc -o hello hello.c 时，从源文件到可执行文件要经过哪几步？哪些中间结果能用文本编辑器直接读懂？',
   source: { tag: 'textbook', page: 43, bookRef: '1.2.2 从源程序到可执行文件' },
   requires: ['u-1-2-1'],
   terms: [

@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-4-1',
   contentVersion: 1,
-  opening: '同一个字节 0xA5，为什么既能被算术指令当成数值 −91，也能被按位与指令当成 8 个开关？',
+  opening: '0xA5 按 8 位补码读是 −91。如果把它当作 8 个开关，哪些位是开的？',
   source: { tag: 'textbook', page: 194, bookRef: '2.4.1 逻辑值' },
   requires: ['u-2-1-1', 'u-2-2-1'],
   terms: [

@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-1-2',
   contentVersion: 1,
-  opening: '同样一段 add 的机器代码，为什么在 test.o 里从地址 0 开始，在 test 里却从 0x80483d4 开始？中间那次改写是谁做的？',
+  opening: '函数 add 在 test.o 中的起始位置是 0，在可执行文件 test 中却是 0x80483d4。这个地址是在哪一步确定的？',
   source: { tag: 'textbook', page: 976, bookRef: '5.1.2 可执行文件的生成' },
   requires: ['u-5-1-1'],
   terms: [

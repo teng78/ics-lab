@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-5-4-1',
   contentVersion: 1,
-  opening: 'main.o 里 call 指令的机器码是 e8 fc ff ff ff。这 4 个字节既不是 0 也不是地址，链接器凭什么知道要改它、改成谁？',
+  opening: 'main.o 中 call 的机器码为 e8 fc ff ff ff。链接器怎样找到需要改写的后 4 个字节，又怎样确定被调用的函数？',
   source: { tag: 'textbook', page: 1083, bookRef: '5.4.1 重定位信息' },
   requires: ['u-5-2-2', 'u-5-3-1', 'u-5-3-2'],
   terms: [

@@ -89,7 +89,7 @@ const content: UnitContent = {
   unitId: 'u-9-4-5',
   contentVersion: 1,
   opening:
-    '两个外设同时发出中断请求，CPU 先响应哪一个？响应之后还能不能再被新的中断打断？这两件事分别由中断系统里的哪两个部件决定？',
+    '两个外设同时请求中断，CPU 先响应谁？处理其中一个中断时，另一个能否打断它？这两个问题分别由什么决定？',
   source: { tag: 'textbook', page: 2029, bookRef: '9.4.5 中断系统' },
   requires: ['u-9-4-3', 'u-8-2-4'],
   terms: [

@@ -32,7 +32,7 @@ const LATENCY_SVG = [
 const content: UnitContent = {
   unitId: 'u-6-3-2',
   contentVersion: 1,
-  opening: '「平均存取时间」里为什么没有「排队延迟」？既然公式里写了两条，它们到底差在哪一段？',
+  opening: '一次磁盘读请求要先排队，再由控制器安排读盘。计算响应时间和存取时间时，分别要计入哪些延迟？',
   source: { tag: 'textbook', page: 1337, bookRef: '6.3.2 磁盘存储器的性能指标' },
   requires: ['u-6-3-1'],
   terms: [

@@ -18,7 +18,7 @@ export function NotesPage() {
             return (
               <li key={note.unitId}>
                 <p className="notes-page__head">
-                  <a href={`#/unit/${note.unitId}`}>
+                  <a href={`#/unit/${note.unitId}?a=notes`}>
                     {unit ? `${unit.bookNumber} ${unit.title}` : note.unitId}
                   </a>
                   <span className="notes-page__time">{new Date(note.updatedAt).toLocaleString('zh-CN')}</span>

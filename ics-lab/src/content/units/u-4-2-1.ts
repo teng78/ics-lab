@@ -41,7 +41,7 @@ const content: UnitContent = {
   unitId: 'u-4-2-1',
   contentVersion: 1,
   opening:
-    '`if (p1 > p2) return *p2; else return *p1;` 编译出来只有两条跳转指令。p1、p2 都是地址，为什么教材用的是无符号比较的 jbe，而不是 jle？',
+    '教材里的 p1 和 p2 都是指针。判断 p1 > p2 时，为什么反汇编里出现的是无符号条件跳转 jbe，而非 jle？',
   source: { tag: 'textbook', page: 831, bookRef: '4.2.1 选择语句的机器级表示' },
   requires: ['u-3-3-4', 'u-4-1-1'],
   terms: [

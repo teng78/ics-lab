@@ -23,11 +23,12 @@ const review: ChapterReview = {
       tone: 'tip',
       title: '本章复习路线',
       items: [
-        '先串什么：把一条链串通——预处理（cpp）→ 编译（cc1）→ 汇编（as）→ 链接（ld）→ 加载（loader）→ 启动（_start → main → exit）→ 执行（CPU 周而复始地取 PC 所指的指令）。链上挂两个视图：链接视图按「节」排（节头表，对应可重定位文件），执行视图按「段」排（程序头表，对应可执行文件与共享库文件）；再挂链接器的两件事（符号解析、重定位）与加载器的三件事（按程序头表建映射、只创建初始页表项、跳到 e_entry）。',
-        '再练什么：手算四件事——（1）main.o 的 call 字段按 R_386_PC32 算重定位值并写出机器码；（2）swap.o 的 .rel.data 那一条与 .rel.text 第 2 条按 R_386_32 算写回的 4 个字节；（3）图 5.7 第二个可装入段的 filesz / memsz 与零填充区，以及段内「文件偏移 ↔ 虚拟地址」互查；（4）静态库在命令行上的位置怎么决定抽取结果。练到不看讲义也能写出「公式 → 代入 → 小端写回」。',
-        '最后查什么：查三样——记号（S / A / P / PC / V 与 r_offset / r_sym / r_type、p_offset / p_vaddr / p_filesz / p_memsz、st_value / st_info / Ndx）、判据（问的是节还是段、有没有初值、是不是 const、是不是 auto、强 / COMMON / 弱）、工具（readelf -h 看 ELF 头、-S 看节头表、-s 看符号表、-r 看重定位表）。',
-        '复习纪律：动笔前先问一句「题目给的是链接视图还是执行视图」。问「在哪个节」答 .text / .rodata / .data / .bss；问「在哪个段」答只读代码段 / 可读写数据段 / 用户栈 / 堆。两套名字混着写是这一章最集中的失分。',
-        '范围说明：5.5 动态链接与 5.6 库打桩机制是教材的选学内容，发布配置已把这两节排除，本复习不覆盖其原文；本章只在 5.7.1 的启动路径里用到一条结论——动态链接时先调用 libc.so 中的 __libc_start_main()，该符号定义在 .plt 节。',
+        '从源文件到运行中的程序，依次标出预处理、编译、汇编、链接、加载和启动。想一想，main 的地址在哪一步确定，代码又何时读入主存？',
+        '链接器按节解析符号、执行重定位，加载器按段建立映射。用 readelf -S 查节头表，用 readelf -l 查程序头表。',
+        '手算 main.o 中 call 的 R_386_PC32 重定位，再算 swap.o 中的 R_386_32 重定位。每题都写出公式、代入过程和按小端顺序写回的 4 个字节。',
+        '对照图 5.7，用第二个可装入段的 filesz 和 memsz 算出零填充区大小，再做一次文件偏移与虚拟地址的换算。',
+        '把静态库放在 main.o 前后各链接一次。按命令行顺序记下尚未解析的符号，判断哪些库成员会被选中。',
+        '5.5 和 5.6 为选学内容。这里仅在 5.7.1 讨论启动过程涉及的动态链接。',
       ],
       source: { tag: 'supplement', page: 1177, note: '路线为本站整理；串链顺序依据教材 5.1.1、5.1.2、5.2.1、5.7.1 与 5.7.2' },
     },
@@ -35,7 +36,7 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '一、先把一条链串通',
+      text: '一、从源程序到进程启动',
       anchor: 'rev5-chain',
     },
     {
@@ -111,13 +112,13 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '二、题干关键词 → 第一步写什么',
+      text: '二、从题干区分节、段和符号',
       anchor: 'rev5-judge',
     },
     {
       kind: 'table',
-      caption: '表 R5-2 题干里出现什么 → 第一步写什么 → 收尾必须落到什么',
-      head: ['题干里出现', '第一步先写什么', '收尾必须落到', '常见失分'],
+      caption: '表 R5-2 按题型选择解题步骤',
+      head: ['题目线索', '第一步', '答案要点', '常见错误'],
       rows: [
         [
           '从 C 语言源程序到可执行文件要经过哪些步骤',
@@ -247,12 +248,12 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '三、必须能默写的公式与规则',
+      text: '三、重定位公式与符号解析规则',
       anchor: 'rev5-formula',
     },
     {
       kind: 'p',
-      text: '重定位这一节只有五个记号，先把它们对死：S = ADDR(r_sym) 是所引用符号在运行时的存储地址；A 是加数，教材里叫 init，即需要重定位的那 4 个字节的初始值（call 指令里是 −4）；P 是需要重定位处的地址，等于所在节在运行时的起始地址加上 r_offset；PC 是下一条指令的地址，等于 P − A；V 是写回那 4 个字节的重定位值，一律按小端写回。',
+      text: '计算重定位值时，先区分符号地址 S、写入位置 P 和下一条指令的地址 PC。S = ADDR(r_sym)，P 等于所在节运行时的起始地址加上 r_offset。A 是加数，教材里叫 init。在本例的 IA-32 call rel32 指令中，4 字节位移字段的初值 A = −4，下一条指令地址 PC = P + 4 = P − A。算出重定位值 V 后，按小端顺序写回这 4 个字节。',
       source: { tag: 'supplement', page: 1085, note: '记号约定为本站整理；公式与 init = −4 的来历见教材 p1084–p1085' },
     },
     {
@@ -270,7 +271,7 @@ const review: ChapterReview = {
     {
       kind: 'formula',
       tex: 'V = S + A - P = S - PC,\\qquad PC = P - A',
-      label: 'PC 相对方式：R_386_PC32 / R_X86_64_PC32，必须减去 P',
+      label: 'PC 相对方式（R_386_PC32 / R_X86_64_PC32）。对本例的 call rel32，A = −4，可将 V 写成 S − PC。',
       source: { tag: 'textbook', page: 1085, bookRef: '5.4.2 R_386_PC32 方式的重定位' },
     },
     {
@@ -327,7 +328,7 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '四、手算四件事',
+      text: '四、四道手算题',
       anchor: 'rev5-drill',
     },
     {
@@ -416,7 +417,7 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '五、最后查什么',
+      text: '五、答题自查',
       anchor: 'rev5-check',
     },
     {
@@ -786,7 +787,7 @@ const review: ChapterReview = {
     {
       kind: 'heading',
       level: 3,
-      text: '七、只能按考点准备、不能按原文引用的地方',
+      text: '七、选学内容与待核实的细节',
       anchor: 'rev5-unverified',
     },
     {
@@ -802,8 +803,8 @@ const review: ChapterReview = {
         '教材 p1048 印出的三条 ELF32_ST_* 宏右括号不完整，括号配对情况未核实。',
         '教材 p1052 正文说 main.c「第 8 行」引用 d，而图 5.14a 中引用 d 的是第 7 行的 printf；行号不一致，未核实。',
         '教材 p977 的 objdump -d test 页图在 80483e0 这一行之后被截断，其后的指令地址与内容未核实。',
-        '5.5 动态链接与 5.6 库打桩机制是教材的选学内容，发布配置已排除，本复习没有引用这两节的原文；本章只在 5.7.1 的启动路径里用到「动态链接时先调用 libc.so 中的 __libc_start_main()，该符号定义在 .plt 节」这一条结论。',
-        'x86-64 的 R_X86_64_32 与 R_X86_64_PC32 教材 5.4 没有讲；本复习按本站重定位引擎（src/core/algorithms/link/relocation.ts）给出的公式与取值范围列出，属于本站补充，不是教材原文。',
+        '5.5 动态链接和 5.6 库打桩机制属于选学内容。复习 5.7.1 时，注意启动代码如何通过 .plt 调用 libc.so 中的 __libc_start_main()。',
+        'x86-64 的 R_X86_64_32 与 R_X86_64_PC32 教材 5.4 没有讲；这里补充的公式与取值范围来自本站重定位实验。',
         '遇到这些地方时按「页图上印了什么就说什么」作答，不要替教材补写解释。',
       ],
       source: { tag: 'supplement', page: 1087, note: '未核实项沿用本章单元 u-5-1-2、u-5-2-2、u-5-3-1、u-5-3-2、u-5-4-2 已标注的说明' },
@@ -856,7 +857,7 @@ const review: ChapterReview = {
 
     {
       kind: 'examFocus',
-      title: '真题回链：第 5 章在往年卷里对应的问法',
+      title: '真题练习：第 5 章在往年卷里对应的问法',
       items: [
         '见到「从 C 语言源程序到可执行文件的转换需要经过哪些步骤」→ 按 GCC 编译驱动程序的四步作答，第一步先写「预处理（cpp）处理源程序中以 # 开头的命令，生成 .i」；卷面若给出 main.o / test.o 两个目标文件，说明是分别编译再链接，不要说成先合并成一个源文件。',
         '见到「为什么源程序里没有定义 printf 也没有原型声明，引用它却不报错」→ 串同一条链：预处理把 stdio.h 的内容嵌入源程序，编译器据此检查调用；printf 的实现不在源程序里，由链接器从标准库中解析。',

@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-3-1',
   contentVersion: 1,
-  opening: '32 位里只有 1 位符号、8 位阶码、23 个尾数数位，为什么能表示的最大数不是 2^32，而大约是 2^127？',
+  opening: '例 2.21 只用了 32 位，能表示的最大正数却接近 2¹²⁷。8 位阶码和 23 位尾数字段各起什么作用？',
   source: { tag: 'textbook', page: 159, bookRef: '2.3.1 浮点数的表示范围' },
   requires: ['u-2-1-3', 'u-2-1-4'],
   terms: [

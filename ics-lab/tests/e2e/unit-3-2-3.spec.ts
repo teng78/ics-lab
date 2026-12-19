@@ -23,6 +23,8 @@ async function step(page: Page, times = 1): Promise<void> {
 
 test('首屏是具体问题，首块是考点速览 callout', async ({ page }) => {
   await openUnit(page);
+  await expect(page.locator('body')).toContainText('EAX 保存的 0x1008 是数组元素的地址');
+  await expect(page.locator('body')).toContainText('按小端序读出的是 0x14，也就是十进制的 20');
   await expect(page.locator('.unit__opening')).toContainText('EAX 里到底是地址，还是整数 20？');
 
   const firstBlockClass = await page.evaluate(() => {

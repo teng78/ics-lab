@@ -122,7 +122,7 @@ const FIG_98_SVG = `
 const content: UnitContent = {
   unitId: 'u-9-2-4',
   contentVersion: 1,
-  opening: '同一个 filecopy，getc/putc 版本只做 2 次系统调用，read/write 版本却要做 2n 次 —— 差别到底在哪一行？',
+  opening: '逐字节复制同一个文件，为什么用 getc 和 putc 往往比直接循环调用 read 和 write 触发的系统调用少？',
   source: { tag: 'textbook', page: 1910, bookRef: '9.2.4 C标准I/O库函数' },
   requires: ['u-9-2-1', 'u-9-2-3'],
   terms: [

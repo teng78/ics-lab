@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-1-2',
   contentVersion: 1,
-  opening: '「下一条指令的地址」在指令里找得到吗？',
+  opening: '顺序执行和跳转时，CPU 分别怎样确定下一条指令的地址？',
   source: { tag: 'textbook', page: 358, bookRef: '3.1.2 指令集体系结构概述' },
   requires: ['u-3-1-1', 'u-1-3-1'],
   terms: [

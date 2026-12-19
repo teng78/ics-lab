@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Rail, RailShortcuts } from '../components/Rail';
-import { APP_ID, parseBackup, SCHEMA_VERSION, store, type ImportMode } from '../data/store';
+import { parseBackup, store, type ImportMode } from '../data/store';
 import { useStoreVersion } from '../data/learning';
 
 export function BackupPage() {
@@ -45,11 +45,10 @@ export function BackupPage() {
       <div className="page__main backup">
         <h1>备份与恢复</h1>
         <p className="backup__lead">
-          学习记录只存在本机浏览器。导出是一份带 <code>schemaVersion</code> 的 JSON（应用标识 <code>{APP_ID}</code>，当前版本{' '}
-          {SCHEMA_VERSION}），导入时可以选择合并或整体替换。
+          换设备或清理浏览器前，请先导出 JSON 备份。导入时可以合并两份学习记录，也可以用备份替换本机记录。
         </p>
         <p className="backup__status">
-          当前 {recordCount} 条记录 · 持久化：{store.isPersistent ? 'IndexedDB' : '仅内存（IndexedDB 不可用）'}
+          当前 {recordCount} 条记录 · {store.isPersistent ? '已保存在本机' : '浏览器无法保存，关闭前请先导出'}
         </p>
 
         <section className="backup__section">
@@ -65,11 +64,11 @@ export function BackupPage() {
             <legend>导入方式</legend>
             <label>
               <input type="radio" name="mode" checked={mode === 'merge'} onChange={() => setMode('merge')} />
-              合并（同键取更新时间较新的一条）
+              合并（重复记录保留较新的一条）
             </label>
             <label>
               <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} />
-              整体替换（先清空本机记录）
+              整体替换（用备份覆盖本机记录）
             </label>
           </fieldset>
           <input

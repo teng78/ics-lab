@@ -138,7 +138,7 @@ const content: UnitContent = {
   unitId: 'u-4-1-4',
   contentVersion: 1,
   opening:
-    'nn_sum(n) 一路递归下去，栈里到底会压出多少个栈帧？每个栈帧占多少字节？如果栈只有 2MB，递归到多深就会溢出？',
+    'nn_sum(n) 每递归一次要多占多少字节？如果可用栈空间为 2 MiB（2²¹ 字节），如何估算最大递归深度？',
   source: { tag: 'textbook', page: 656, bookRef: '4.1.4 递归过程调用' },
   requires: ['u-4-1-1', 'u-4-1-2'],
   terms: [

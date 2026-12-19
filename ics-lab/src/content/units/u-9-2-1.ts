@@ -95,7 +95,7 @@ const content: UnitContent = {
   unitId: 'u-9-2-1',
   contentVersion: 1,
   opening:
-    'C 程序里的 printf() 是库函数，write() 才是系统调用封装函数——那 printf("hello") 这一行到底是怎么一步步变成一条陷阱指令、再变成 sys_write() 的？',
+    'printf 产生的输出需要写入文件时，write 封装函数、陷阱指令和内核中的 sys_write 分别在哪一步执行？',
   source: { tag: 'textbook', page: 1903, bookRef: '9.2.1 用户程序中的I/O函数' },
   requires: ['u-9-1'],
   terms: [

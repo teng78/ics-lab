@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-2-1',
   contentVersion: 1,
-  opening: '同一个 8 位位串 1111 1111，为什么一会儿是 255，一会儿是 −1？',
+  opening: '8 位全是 1，读成无符号数是 255，读成补码却是 −1。最高位的权值变了多少？',
   source: { tag: 'textbook', page: 150, bookRef: '2.2.1 无符号整数和带符号整数' },
   requires: ['u-2-1-4'],
   terms: [

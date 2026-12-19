@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-8-1-3',
   contentVersion: 1,
-  opening: '时间片结束时操作系统要把处理器交给另一个进程，而 CPU 上只有一套寄存器，被换下的进程凭什么还能从断点继续？',
+  opening: '时间片用完后，另一个进程要使用同一套寄存器。操作系统得保存哪些信息，才能让原进程稍后接着执行？',
   source: { tag: 'textbook', page: 1725, bookRef: '8.1.3 进程的上下文切换' },
   requires: ['u-8-1-1', 'u-8-1-2'],
   terms: [

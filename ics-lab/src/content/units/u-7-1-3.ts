@@ -8,7 +8,7 @@ const content: UnitContent = {
   unitId: 'u-7-1-3',
   contentVersion: 1,
   opening:
-    '主存和外存之间到底以多大单位交换？cache 缺失一次和缺页一次，代价差多少倍——为什么页要取得比主存块大得多？',
+    '一次缺页和一次 cache 缺失，哪种代价更高？这与页通常比 cache 块大有什么关系？',
   source: { tag: 'textbook', page: 1541, bookRef: '7.1.3 虚拟存储器的基本类型' },
   requires: ['u-7-1-1', 'u-6-4-1', 'u-6-4-4'],
   terms: [

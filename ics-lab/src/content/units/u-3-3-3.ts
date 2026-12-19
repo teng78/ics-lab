@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-3-3-3',
   contentVersion: 1,
-  opening: '同样是「乘 2」，为什么 `salw $2, %ax` 对 short 成立、对 unsigned short 就溢出？SAL 与 SHL 的操作一模一样，差别到底落在哪个标志位上？',
+  opening: '执行 salw $2, %ax 会把 AX 左移几位？如果原值是 3，结果是 6 还是 12？',
   source: { tag: 'textbook', page: 479, bookRef: '3.3.3 按位运算指令' },
   requires: ['u-3-3-2'],
   terms: [

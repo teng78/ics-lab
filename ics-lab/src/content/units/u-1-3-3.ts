@@ -47,7 +47,7 @@ const FIG_1_11 = `
 const content: UnitContent = {
   unitId: 'u-1-3-3',
   contentVersion: 1,
-  opening: '同一个学生，上午用炒股软件下单、中午整理磁盘碎片、下午写应用作业、晚上改操作系统内核——他到底算哪一类用户？四次看到的「计算机」是同一台吗？',
+  opening: '同一个人使用应用软件、整理磁盘、编写程序和修改内核时，分别需要了解计算机的哪些细节？',
   source: { tag: 'textbook', page: 68, bookRef: '1.3.3 计算机系统的不同用户' },
   requires: ['u-1-3-1', 'u-1-3-2'],
   terms: [

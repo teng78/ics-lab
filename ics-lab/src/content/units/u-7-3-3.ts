@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-7-3-3',
   contentVersion: 1,
-  opening: '同样一个 cache 行，为什么有的机器拿虚拟地址去索引、却拿物理地址去比标记？索引和标记各自取哪种地址，一共只有几种组合？',
+  opening: '为什么有些 cache 用虚拟地址选组，却用物理地址比较标记？这样做能让哪两个步骤同时进行？',
   source: { tag: 'textbook', page: 1590, bookRef: '7.3.3 cache 的 4 种查找方式' },
   requires: ['u-7-3-1', 'u-7-3-2', 'u-6-4-2'],
   terms: [

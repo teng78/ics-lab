@@ -7,7 +7,7 @@ import type { UnitContent } from '../types';
 const content: UnitContent = {
   unitId: 'u-2-3-4',
   contentVersion: 1,
-  opening: 'int i = 16777217；执行 (int)(float)i 之后，i 还是 16777217 吗？',
+  opening: '设 int i = 16777217。表达式 (int)(float)i 的值还等于 i 吗？精度在哪一步丢失？',
   source: { tag: 'textbook', page: 164, bookRef: '2.3.4 C 语言中的浮点数类型' },
   requires: ['u-2-3-3'],
   terms: [

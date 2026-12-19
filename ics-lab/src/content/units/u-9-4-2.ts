@@ -166,7 +166,7 @@ const content: UnitContent = {
   unitId: 'u-9-4-2',
   contentVersion: 1,
   opening:
-    '一条读磁盘的指令从 CPU 出发，要穿过哪几段总线才到磁盘控制器？数据块回来时又是沿着哪条路进内存条？带宽是按「MHz」算还是按「MT/s」算？',
+    'CPU 发出的读盘请求要经过哪些总线？数据怎样从磁盘控制器传到主存？算带宽时，MHz 和 MT/s 有什么区别？',
   source: { tag: 'textbook', page: 2020, bookRef: '9.4.2 基于总线的互连结构' },
   requires: ['u-9-4-1'],
   terms: [

@@ -1,3 +1,6 @@
+import { useCompactLayout } from '../components/Sidebar';
+import { Outline } from '../components/Outline';
+import { RichText } from '../components/Math';
 import { useEffect, useState } from 'react';
 import { manifest, unitNeighbours } from '../content';
 import { BlockRenderer } from '../components/BlockRenderer';
@@ -17,10 +20,11 @@ import {
 
 export function UnitPage({ unitId, query }: { unitId: string; query: Record<string, string> }) {
   useStoreVersion();
+  const compact = useCompactLayout(1100);
   const { unit, loading, error } = useUnit(unitId);
   const meta = manifest.unitById[unitId];
   const [note, setNoteText] = useState(() => getNote(unitId));
-  const [showKeys, setShowKeys] = useState(true);
+  const [showKeys, setShowKeys] = useState(false);
 
   useEffect(() => {
     setNoteText(getNote(unitId));
@@ -36,12 +40,23 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
     return () => window.removeEventListener('ics-lab:toggle-keys', onToggle);
   }, []);
 
+  const replayId = query.replay;
+  const wrong = replayId ? getWrongBook().find((w) => w.exerciseId === replayId && w.unitId === unitId) : undefined;
+  const rawReplay = wrong?.replay;
+  const replay =
+    rawReplay?.labId === undefined
+      ? undefined
+      : {
+          labId: rawReplay.labId,
+          step: rawReplay.step ?? 0,
+          init: rawReplay.init as Record<string, unknown> | undefined,
+        };
   useEffect(() => {
-    const anchor = query.a;
+    const anchor = query.a || replay?.labId;
     if (!anchor || !unit) return;
     const el = document.getElementById(anchor);
     if (el) el.scrollIntoView({ block: 'start' });
-  }, [query.a, unit]);
+  }, [query.a, unit, replay?.labId]);
 
   if (!meta) {
     return (
@@ -49,7 +64,7 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
         <div className="page__main">
           <h1>没有这个单元</h1>
           <p>
-            单元 <code>{unitId}</code> 不在发布清单里。被排除的节点没有路由与索引。
+            单元 <code>{unitId}</code> 不在本课程范围内。请从<a href="#/">课程目录</a>重新选择。
           </p>
         </div>
       </div>
@@ -84,7 +99,7 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
           <h1>
             {meta.bookNumber} {meta.title}
           </h1>
-          <p>这一节的内容还没有写。单元已在发布清单里（进度分母计入），但正文待补。</p>
+          <p>这一节暂时没有讲义。请从<a href="#/">课程目录</a>选择其他单元。</p>
         </div>
       </div>
     );
@@ -93,17 +108,6 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
   const progress = getProgress(unitId);
   const bookmarked = isBookmarked(unitId);
   const { prev, next } = unitNeighbours(unitId);
-  const replayId = query.replay;
-  const wrong = replayId ? getWrongBook().find((w) => w.exerciseId === replayId) : undefined;
-  const rawReplay = wrong?.replay;
-  const replay =
-    rawReplay?.labId === undefined
-      ? undefined
-      : {
-          labId: rawReplay.labId,
-          step: rawReplay.step ?? 0,
-          init: rawReplay.init as Record<string, unknown> | undefined,
-        };
   const pages = meta.pages.length > 1 ? `p${meta.pages[0]}–p${meta.pages[meta.pages.length - 1]}` : `p${meta.page}`;
 
   return (
@@ -111,12 +115,12 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
       <article className="page__main unit">
         <header className="unit__head">
           <p className="unit__crumb">
-            第 {meta.chapter} 章 · {meta.sectionNumber} · 教材 {pages}
+            <a href={"#/chapter/" + meta.chapter}>第 {meta.chapter} 章 {manifest.chapters[meta.chapter-1]?.title}</a> · 教材 {pages}
           </p>
           <h1>
             {meta.bookNumber} {meta.title}
           </h1>
-          <p className="unit__opening">{unit.content.opening}</p>
+          <p className="unit__opening"><RichText text={unit.content.opening} /></p>
           <div className="unit__actions">
             <button type="button" onClick={() => markRead(unitId, !progress.read)}>
               {progress.read ? '取消已读' : '标记已读'}
@@ -127,6 +131,7 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
             {prev && <a href={`#/unit/${prev}`}>上一单元</a>}
             {next && <a href={`#/unit/${next}`}>下一单元</a>}
           </div>
+          {compact && <div className="mobile-outline"><Outline unit={unit} replay={replayId}/></div>}
         </header>
 
         {replay && (
@@ -137,9 +142,9 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
 
         <BlockRenderer blocks={unit.content.blocks} unitId={unitId} replay={replay} />
 
-        <section className="unit__notes">
-          <h3>我的笔记（只存本机）</h3>
-          <textarea
+        <section className="unit__notes" id="notes">
+          <h3><label htmlFor="unit-note">我的笔记</label></h3>
+          <textarea id="unit-note"
             value={note}
             rows={6}
             onChange={(e) => {
@@ -156,7 +161,8 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
         </footer>
       </article>
 
-      <Rail title="本节">
+      <Rail title="本节导航">
+        {!compact && <Outline unit={unit} replay={replayId}/>}
         <section className="rail__box">
           <h3>进度</h3>
           <p>{progress.read ? '已读' : '未读'}</p>
