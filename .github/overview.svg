@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+<title id="title">ICS Lab · 计算机系统交互实验室</title>
+<desc id="desc">将 0xC0A00000 按符号位、8 位阶码和 23 位尾数拆开，得到负五。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#111e3c"/><stop offset="1" stop-color="#243f6e"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".65" stop-color="white"/></linearGradient>
+  <mask id="area"><rect x="390" width="810" height="300" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+<path d="M0 25V0H25" stroke="#ccddff" stroke-width="1.5" fill="none" />
+</pattern>
+</defs>
+<rect width="1200" height="300" fill="url(#bg)"/>
+<rect width="1200" height="300" fill="url(#grid)" opacity="0.12" mask="url(#area)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(56 44)">
+<path d="M0 3H32V27H0ZM6 10L11 15L6 20M16 20H25" stroke="#82dafa" stroke-width="2.8" fill="none" />
+</g>
+<text x="107" y="66" fill="#82dafa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="2.4" text-anchor="start" >x86  /  LINUX</text>
+<text x="51" y="175" fill="#fbfcff" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" text-anchor="start" >ICS Lab</text>
+<text x="57" y="240" fill="#ccddff" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="30" font-weight="600" letter-spacing="1.1" text-anchor="start" >计算机系统交互实验室</text>
+<text x="575" y="68" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="700" letter-spacing="0.3" text-anchor="start" >0xC0A00000</text>
+<text x="1142" y="68" fill="#82dafa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" letter-spacing="1.5" text-anchor="end" >IEEE 754</text>
+<rect x="577" y="95" width="15" height="44" rx="3" fill="#ffba7b" opacity="1"/>
+<text x="584.5" y="124" fill="#102448" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >1</text>
+<rect x="604" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity="1"/>
+<text x="611.5" y="124" fill="#102448" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >1</text>
+<rect x="621" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="628.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="638" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="645.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="655" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="662.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="672" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="679.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="689" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="696.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="706" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity=".17"/>
+<text x="713.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="723" y="95" width="15" height="44" rx="3" fill="#71e2df" opacity="1"/>
+<text x="730.5" y="124" fill="#102448" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >1</text>
+<rect x="750" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="757.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="767" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity="1"/>
+<text x="774.5" y="124" fill="#102448" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >1</text>
+<rect x="784" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="791.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="801" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="808.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="818" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="825.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="835" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="842.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="852" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="859.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="869" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="876.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="886" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="893.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="903" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="910.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="920" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="927.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="937" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="944.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="954" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="961.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="971" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="978.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="988" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="995.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1005" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1012.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1022" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1029.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1039" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1046.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1056" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1063.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1073" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1080.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1090" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1097.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1107" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1114.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<rect x="1124" y="95" width="15" height="44" rx="3" fill="#b5bbff" opacity=".17"/>
+<text x="1131.5" y="124" fill="#fbfcff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle" >0</text>
+<path d="M577 146v7H592v-7" stroke="#ffba7b" stroke-width="1.5" fill="none" />
+<text x="590" y="183" fill="#ffba7b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle" >s</text>
+<path d="M604 146v7H738v-7" stroke="#71e2df" stroke-width="1.5" fill="none" />
+<text x="671" y="183" fill="#71e2df" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle" >e = 129</text>
+<path d="M750 146v7H1139v-7" stroke="#bec4ff" stroke-width="1.5" fill="none" />
+<text x="945" y="183" fill="#bec4ff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle" >f = 0.25</text>
+<text x="576" y="250" fill="#def4fe" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="33" font-weight="500" letter-spacing="0" text-anchor="start" >−1 × 1.25 × 2²</text>
+<text x="1144" y="253" fill="#82dafa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="47" font-weight="700" letter-spacing="0" text-anchor="end" >= −5.0</text>
+</g>
+</svg>

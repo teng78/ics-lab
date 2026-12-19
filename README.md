@@ -1,32 +1,26 @@
-# ICS Lab · 计算机系统实验室
+[![ICS Lab · 计算机系统实验室。按 IEEE 754 单精度格式拆解 0xC0A00000 得到 −5.0。](.github/overview.svg)](https://teng78.github.io/ics-lab/#/unit/u-2-3-3?a=lab-2-3-3-ieee754)
 
-《计算机系统：基于 x86+Linux 平台》（袁春风 / 朱光辉 / 余子濠，机械工业出版社）第 1–9 章非星标内容
-+ 8 套往年卷，做成的**纯静态中文复习站点**。
+**为什么 `0xC0A00000` 会读成 `−5.0`？** 在 ICS Lab 的单精度浮点数实验里，把符号位从 1 翻到 0，结果就变成了 `+5.0`。再改一位阶码，看看数值会怎样变化。
 
-- 形态：Vite + React + TypeScript + KaTeX，hash 路由、`base: './'`，无需登录、云服务或付费 API。
-- 定位：复习导向，不是从零入门——每一节第一个 block 是「考点速览」。
-- 范围：9 章 / 36 节 / **125 个学习单元**；往年卷作为独立一章（8 套 · 72 题 · 209 小问）。
-- 学习记录（阅读、练习、错题、卡片、笔记、书签、模拟卷）**只存本机浏览器**，可导出/导入带 `schemaVersion` 的 JSON。
+**[在线复习](https://teng78.github.io/ics-lab/)** · [往年卷](https://teng78.github.io/ics-lab/#/papers) · [知识关系图](https://teng78.github.io/ics-lab/#/graph) · [本地启动](#本地启动)
 
-## 线上地址
+| 试一试 | 在实验里观察 |
+| --- | --- |
+| [拆解 IEEE 754 浮点数](https://teng78.github.io/ics-lab/#/unit/u-2-3-3?a=lab-2-3-3-ieee754) | 逐位翻转阶码，再输入 `0.1` 看单精度舍入误差。 |
+| [切换缓存映射方式](https://teng78.github.io/ics-lab/#/unit/u-6-4-2?a=lab-6-4-2-mapping) | 用同一串地址对比直接映射和两路组相联的命中情况。 |
+| [查页表](https://teng78.github.io/ics-lab/#/unit/u-7-2-1?a=lab-7-2-1-pte) | 分别访问 `0x3ABC` 和 `0x4ABC`，区分缺页与非法地址。 |
 
-- 站点：<https://teng78.github.io/ics-lab/>（任何人可直接访问，无需登录）
-- 仓库：<https://github.com/teng78/ics-lab>（公开）
-- Pages 源：`gh-pages` 分支根目录（只放构建产物 + `.nojekyll`，源码在 `main`）
+配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）复习。第 1–9 章非星标内容共 36 节，分为 [125 个学习单元](ics-lab/docs/coverage.md)，配有 **128 个互动实验**。另收录 [8 套往年卷](ics-lab/docs/papers-checklist.md)，共 72 题、209 个小问。
+
+每节从考点速览开始。无需登录，笔记、错题与进度仅存本机浏览器，可在[备份页](https://teng78.github.io/ics-lab/#/backup)导入或导出 JSON。
+
+站点使用 Vite、React、TypeScript 和 KaTeX，采用哈希路由与相对路径（`base: './'`）。源码在 `main`，GitHub Pages 从 `gh-pages` 分支根目录发布静态产物。
 
 ## 本地启动
 
 固定端口 **4173**（`--strictPort`，被占用会直接报错而不是自动换端口）。
 
-Windows PowerShell：
-
-```powershell
-cd ics-lab
-npm install
-npm run dev        # http://localhost:4173/
-```
-
-WSL / Linux / macOS：
+Windows PowerShell、WSL、Linux 和 macOS 使用同一组命令。
 
 ```bash
 cd ics-lab
