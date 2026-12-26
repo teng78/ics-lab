@@ -89,6 +89,7 @@ a.bar-search { display:flex; align-items:center; gap:10px; background:var(--bg-s
 }
 /* 行内块另起排版上下文，不能把段落缩进再算一遍。 */
 .src, code, .katex, .katex-display, .paper__origin { text-indent: 0 }
+.paper__stem, .paper__prompt { white-space: pre-wrap; overflow-wrap: anywhere }
 
 .page__main :is(section,article,aside,div,p,ol,ul,h3,h4,figure)[id] { scroll-margin-top:calc(var(--bar) + 18px) }
 .page__main :is(input,button,textarea,select,a) { scroll-margin-top:calc(var(--bar) + 18px) }

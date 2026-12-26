@@ -8,6 +8,13 @@ import { usePaper } from '../components/usePapers';
 import { getPaperProgress, markPaperRead, useStoreVersion } from '../data/learning';
 import type { Question, SubQuestion, TableBlock } from '../content/types';
 
+/** 题面用空行分段。段内换行属于代码、程序输出或选项，按原卷排列。 */
+function PaperText({ text, className }: { text: string; className: string }) {
+  return <>{text.split(/\r?\n\s*\r?\n/).map((part, i) => (
+    <p key={i} className={className}><RichText text={part} /></p>
+  ))}</>;
+}
+
 function PaperTable({ table }: { table: TableBlock }) {
   return (
     <div className="table-scroll">
@@ -50,6 +57,7 @@ function UnitLink({ unitId }: { unitId: string }) {
 }
 
 function SubQuestionView({ sub }: { sub: SubQuestion }) {
+  const answers = sub.answer.value.split(/(?:\r?\n)+/);
   return (
     <section className="paper__sub" id={sub.subId}>
       <h4>
@@ -57,9 +65,7 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
         {sub.score !== undefined && <span className="paper__score">（{sub.score} 分）</span>}
         {sub.outOfScope && <span className="paper__flag">超出当前教材范围</span>}
       </h4>
-      <p className="paper__prompt">
-        <RichText text={sub.prompt} />
-      </p>
+      <PaperText className="paper__prompt" text={sub.prompt} />
       {sub.dependsOn && <p className="paper__depends">共用中间结果来自：{sub.dependsOn}</p>}
       {sub.missing && <p className="paper__missing">题面缺失 / 未核实：{sub.missing}</p>}
 
@@ -83,11 +89,15 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
         ))}
       </ol>
 
-      <p className="paper__answer">
-        答案：<RichText text={sub.answer.value} />
-        <span className="paper__status">（{sub.answer.status}）</span>
-        {sub.answer.origin && <span className="paper__origin">出处：{sub.answer.origin}</span>}
-      </p>
+      {answers.map((part, i) => (
+        <p key={i} className="paper__answer">
+          {i === 0 && '答案：'}<RichText text={part} />
+          {i === answers.length - 1 && <>
+            <span className="paper__status">（{sub.answer.status}）</span>
+            {sub.answer.origin && <span className="paper__origin">出处：{sub.answer.origin}</span>}
+          </>}
+        </p>
+      ))}
       {sub.verification && (
         <p className="paper__verify">
           独立核查：<RichText text={sub.verification} />
@@ -142,9 +152,7 @@ function QuestionView({ question }: { question: Question }) {
             共用材料：<RichText text={question.shared} />
           </p>
         )}
-        <p className="paper__stem">
-          <RichText text={question.stem} />
-        </p>
+        <PaperText className="paper__stem" text={question.stem} />
         {question.options && (
           <ol className="paper__options">
             {question.options.map((opt) => (
