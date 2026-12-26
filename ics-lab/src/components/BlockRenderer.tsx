@@ -64,7 +64,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
         switch (block.kind) {
           case 'p':
             return (
-              <p key={key} id={anchor}>
+              <p key={key} id={anchor} className="reading-paragraph">
                 <RichText text={block.text} /> <SourceBadge source={block.source} />
               </p>
             );

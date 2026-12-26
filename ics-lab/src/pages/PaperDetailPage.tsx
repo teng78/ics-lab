@@ -191,7 +191,7 @@ function QuestionView({ question }: { question: Question }) {
 
       <div className="paper__part">
         <p className="paper__part-title">五、本题小结</p>
-        <p>
+        <p className="paper__summary">
           <RichText text={question.summary} />
         </p>
         <p className="block__pre">易失分点：</p>

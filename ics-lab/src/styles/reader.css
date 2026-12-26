@@ -72,6 +72,24 @@ a.bar-search { display:flex; align-items:center; gap:10px; background:var(--bg-s
 .page__main h2 { font-size:1.32rem; padding-bottom:8px; margin-top:2em }
 .page__main h3 { font-size:1.16rem }
 .page__main > p { margin: .9em 0 }
+
+/* 只缩进正文的首行。标题、出处、表格、编号步骤和控件各自对齐。 */
+.unit__opening,
+.reading-paragraph, .table__note,
+.block > p:not(.block__pre, .block__requires, .block__refs, .block__lab),
+.callout > p:not(.callout__title),
+.lab__question,
+.exercise__prompt, .exercise__keystep,
+.mock__prompt,
+.wrong__prompt,
+.paper__overview > p,
+.paper__shared, .paper__stem, .paper__prompt, .paper__summary,
+.paper__answer, .paper__verify, .paper__scoring {
+  text-indent: 2em;
+}
+/* 行内块另起排版上下文，不能把段落缩进再算一遍。 */
+.src, code, .katex, .katex-display, .paper__origin { text-indent: 0 }
+
 .page__main :is(section,article,aside,div,p,ol,ul,h3,h4,figure)[id] { scroll-margin-top:calc(var(--bar) + 18px) }
 .page__main :is(input,button,textarea,select,a) { scroll-margin-top:calc(var(--bar) + 18px) }
 .sidebar { height:calc(100dvh - var(--bar)); position:sticky; top:var(--bar); font-size:14px; line-height:1.55;
