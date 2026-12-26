@@ -7,6 +7,7 @@ import { paperIds } from '../content/papers';
 import { getProgress, getSettings, getWrongBook, getBookmarks, allNotes, allCardRecords, readUnitIds, useStoreVersion } from '../data/learning';
 import { Icon, type IconName } from '../components/Icon';
 import { studyTools, UnitLinks } from '../components/Sidebar';
+import { featuredExamples } from '../content/examples';
 
 const chapterIcons: IconName[] = ['cpu', 'binary', 'terminal', 'code', 'link', 'layers', 'disk', 'flow', 'io'];
 
@@ -82,6 +83,9 @@ export function HomePage() {
         </section>
         <section className="tool-list">
           <h2>复习工具</h2>
+          <a href="#/examples">
+            <Icon name="layers" size={19}/>例题精选<small>{featuredExamples.length} 道互动例题</small><Icon name="right" size={15}/>
+          </a>
           {studyTools.map(([id, label, icon]) => <a key={id} href={'#/' + id}>
             <Icon name={icon} size={19}/>{label}<small>{counts[id]}</small><Icon name="right" size={15}/>
           </a>)}
@@ -131,6 +135,7 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
     unitsByParent.set(key, list);
   }
   const readCount = chapter.unitIds.filter((id) => getProgress(id).read).length;
+  const examples = featuredExamples.filter(example => example.chapter === chapter.number);
 
   return (
     <div className="page">
@@ -146,6 +151,12 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
           {chapter.exercisePages.length > 0 ? ` · 习题 p${chapter.exercisePages.join('、')}` : ''}
         </p>
 
+        {examples.length > 0 && <section className="chapter-examples">
+          <a href="#/examples"><Icon name="layers" size={17}/>例题精选</a>
+          {examples.map(example => <a href={example.href} key={example.href}>
+            第 {example.exercise} 题 · {example.title}<Icon name="arrow" size={16}/>
+          </a>)}
+        </section>}
         <section className="chapter__sections">
           <h2>本章内容</h2>
           {chapter.sections.map((section) => {

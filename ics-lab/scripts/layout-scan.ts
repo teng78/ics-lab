@@ -20,7 +20,7 @@ const VIEWPORTS = [
 async function routes(): Promise<string[]> {
   const units = await loadAllUnits();
   const papers = await loadAllPapers();
-  const out = ['#/', '#/progress', '#/cards', '#/wrong', '#/notes', '#/bookmarks', '#/graph', '#/search', '#/backup', '#/mock', '#/papers'];
+  const out = ['#/', '#/examples', '#/progress', '#/cards', '#/wrong', '#/notes', '#/bookmarks', '#/graph', '#/search', '#/backup', '#/mock', '#/papers'];
   for (const chapter of manifest.chapters) out.push(`#/chapter/${chapter.number}`);
   for (const unit of units) out.push(`#/unit/${unit.unitId}`);
   for (const paper of papers) out.push(`#/papers/${paper.paperId}`);

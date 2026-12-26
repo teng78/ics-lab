@@ -1,0 +1,85 @@
+.bar-search span { white-space: nowrap }
+.side-examples { margin: 12px 0 0; border-top: 1px solid var(--rule); padding-top: 12px }
+.app > .sidebar .side-examples + .sidebar__title { margin-top: 14px }
+.app__quick a { white-space: nowrap }
+@media (min-width: 931px) and (max-width: 1100px) {
+  .app__quick { gap: 19px; margin-left: 17px }
+  .app__quick a { font-size: 14px }
+  .app__bar .bar-inner { gap: 6px }
+  .app__bar .bar-search { width: 196px }
+}
+
+.examples-page {
+  padding: 34px clamp(26px,3.25vw,64px) 58px;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.examples-page h1 { font-size: clamp(1.65rem,2.35vw,2.15rem); margin-bottom: 24px }
+.example-list { list-style: none; margin: 0; padding: 0 }
+.example-list > li + li { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--rule) }
+.example__intro, .example__source, .example__actions, .example__actions > a,
+.example__sections strong, .example__related, .chapter-examples, .chapter-examples a {
+  display: flex;
+  align-items: center;
+}
+.example__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px,1fr);
+  gap: clamp(25px,3.3vw,54px);
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb,var(--accent) 16%,var(--bg));
+  border-radius: 18px;
+  overflow: hidden;
+}
+.example__cover {
+  align-self: stretch; display: grid; place-items: center; background: #eaf4fe;
+  padding: 14px 4px; min-width: 0;
+}
+.example__cover img { width: 100%; height: auto; display: block }
+.example__cover:focus-visible { outline-offset: -5px }
+.example__description { padding: 30px clamp(18px,2.2vw,38px) 31px 0 }
+.example__source { font-size: 13px; font-weight: 600; gap: 12px; color: var(--accent) }
+.example__source a { color: var(--fg-soft); font-weight: 500; border-left: 1px solid var(--border); padding-left: 12px }
+.example h2 { border: 0; padding: 0; font-size: clamp(25px,2vw,31px); margin: 12px 0 8px }
+.example h2 a { color: var(--fg) }
+.example__description p { margin: 5px 0; font-size: 15px; line-height: 1.7; color: var(--fg-soft) }
+.example__description .example__question { font-size: 17px; color: var(--fg); font-weight: 550 }
+.example__actions { margin-top: 22px; gap: 20px; flex-wrap: wrap }
+.example__actions a:not(.primary) { font-size: 14px; gap: 6px; min-height: 38px }
+.example__sections { display: grid; grid-template-columns: repeat(4, 1fr); padding: 27px 0 29px }
+.example__sections a { display: block; text-decoration: none; padding: 0 20px; border-left: 1px solid var(--rule) }
+.example__sections a:first-child { border: none; padding-left: 0 }
+.example__sections a:last-child { padding-right: 0 }
+.example__sections strong { color: var(--fg); gap: 6px; font-size: 16px }
+.example__sections a:hover strong, .example__sections svg { color: var(--accent) }
+.example__sections span { display: block; font-size: 14px; color: var(--fg-soft); margin-top: 6px }
+.example__related { flex-wrap: wrap; gap: 9px 22px; padding-top: 21px; border-top: 1px solid var(--rule); font-size: 14px }
+.example__related strong { color: var(--fg-soft) }
+.chapter-examples { background: var(--tint); padding: 12px 16px; gap: 8px 20px; flex-wrap: wrap; border-radius: 9px; font-size: 14px }
+.chapter-examples a { gap: 6px }
+.chapter-examples a:first-child { font-weight: 600 }
+@media (max-width: 1100px) {
+  .example__intro { grid-template-columns: minmax(0,1fr) minmax(308px,1fr); gap: 22px }
+  .example__description { padding-block: 21px }
+  .example__sections { grid-template-columns: repeat(2,1fr); gap: 24px 18px }
+  .example__sections a { border: 0; padding: 0 }
+}
+@media (max-width: 930px) {
+  .examples-page { padding: 24px var(--edge) 40px }
+}
+@media (max-width: 700px) {
+  .examples-page h1 { margin-bottom: 17px }
+  .example__intro { grid-template-columns: minmax(0,1fr); gap: 0; border-radius: 14px }
+  .example__cover { padding: 4px; max-height: 285px }
+  .example__cover img { max-height: 275px; object-fit: contain }
+  .example__description { padding: 16px 18px 20px }
+  .example__description p { font-size: 14px }
+  .example__description .example__question { font-size: 16px }
+  .example__actions { margin-top: 17px; gap: 8px 17px }
+  .example__actions a:not(.primary) { font-size: 13px }
+  .example__sections { gap: 18px 16px; padding-block: 21px }
+  .example__sections strong { font-size: 15px }
+  .example__sections span { margin-top: 3px; font-size: 13px }
+  .example__related { align-items: flex-start; flex-direction: column; gap: 8px }
+}

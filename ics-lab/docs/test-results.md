@@ -1,5 +1,11 @@
 # ICS Lab 测试记录
 
+## 2026-12-27 例题精选发布前测试
+
+- `npm run validate` 通过，30 个测试文件共 618 项。`npm run lint:content` 通过。
+- `npm run e2e -- --workers=3` 通过 26 项，覆盖例题入口、搜索、互动演示和独立 HTML 下载。
+- 在本地 `/ics-lab/` 子路径下用 Chrome 检查了 10 种窗口宽度。修复最窄窗口的按钮溢出后复测通过。桌面端检查了五个页签、表格放大、返回列表和明暗主题，下载的 HTML 与构建文件逐字节相同。
+
 ## 2026-12-19 正式站验证
 
 [ICS Lab](https://teng78.github.io/ics-lab/) 由 `8c82d40` 构建，GitHub Pages 发布提交为 `bd7d626`。

@@ -1,0 +1,54 @@
+import { Icon } from '../components/Icon';
+import { manifest } from '../content';
+import { featuredExamples } from '../content/examples';
+
+export function ExamplesPage() {
+  return (
+    <div className="examples-page">
+      <h1>例题精选</h1>
+      <ol className="example-list">
+        {featuredExamples.map((example, index) => (
+          <li key={example.href}>
+            <article className="example">
+              <div className="example__intro">
+                <a className="example__cover" href={example.href} aria-label={'打开' + example.title}>
+                  <img src={example.cover} width="960" height="458" alt="机器人带着借书单，经过便签、登记册和书架，找到桌上的书。"/>
+                </a>
+                <div className="example__description">
+                  <div className="example__source">
+                    <span>例题 {String(index + 1).padStart(2, '0')}</span>
+                    <a href={'#/chapter/' + example.chapter}>第 {example.chapter} 章 · 习题 {example.exercise}</a>
+                  </div>
+                  <h2><a href={example.href}>{example.title}</a></h2>
+                  <p className="example__question">{example.question}</p>
+                  <p>{example.description}</p>
+                  <div className="example__actions">
+                    <a className="primary" href={example.href}>开始推演<Icon name="arrow"/></a>
+                    <a href={example.href} download={example.filename}><Icon name="backup" size={17}/>下载 HTML</a>
+                  </div>
+                </div>
+              </div>
+              <div className="example__sections">
+                {example.sections.map(section => (
+                  <a key={section.id} href={example.href + '#' + section.id}>
+                    <strong>{section.title}<Icon name="right" size={15}/></strong>
+                    <span>{section.hint}</span>
+                  </a>
+                ))}
+              </div>
+              <div className="example__related">
+                <strong>相关讲义</strong>
+                {example.related.map(id => {
+                  const unit = manifest.unitById[id];
+                  return unit?.hasContent && (
+                    <a key={id} href={'#/unit/' + id}>{unit.bookNumber} {unit.title}</a>
+                  );
+                })}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

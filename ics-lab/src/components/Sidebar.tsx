@@ -7,7 +7,7 @@ export const studyTools = [
   ['cards', '复习卡', 'cards'], ['wrong', '错题本', 'wrong'], ['notes', '我的笔记', 'notes'],
   ['bookmarks', '我的书签', 'bookmark'], ['backup', '备份与恢复', 'backup'],
 ] as const;
-const primary = [['', '课程首页'], ['papers', '往年卷'], ['mock', '模拟卷'], ['graph', '知识关系图']] as const;
+const primary = [['', '课程首页'], ['examples', '例题精选'], ['papers', '往年卷'], ['mock', '模拟卷'], ['graph', '知识关系图']] as const;
 const themes = {system: '跟随系统', light:'浅色', dark:'深色'} as const;
 const themeIcons = {system: 'monitor', light: 'sun', dark: 'moon'} as const;
 
@@ -27,7 +27,7 @@ export function UnitLinks({ ids, path }: { ids: string[]; path?: string }) {
   </ul>;
 }
 
-export function Sidebar({ path }: { path: string }) {
+export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: boolean }) {
   const chapter = path.startsWith('/unit/') ? manifest.unitById[path.split('/')[2]]?.chapter
     : path.startsWith('/chapter/') ? Number(path.split('/')[2]) : null;
   const nav = useRef<HTMLElement>(null);
@@ -45,7 +45,7 @@ export function Sidebar({ path }: { path: string }) {
       {icon && <Icon name={icon} size={16}/>}{title}
     </a>;
   return <nav className="sidebar" aria-label="站点目录" ref={nav}>
-    <div className="side-primary">{primary.map(([id,title]) => link(id,title))}</div>
+    {inDrawer && <div className="side-primary">{primary.map(([id,title]) => link(id,title))}</div>}
     <p className="sidebar__title">课程目录</p>
     {manifest.chapters.map(ch =>
       <details key={ch.id} open={chapter === ch.number}>
@@ -54,6 +54,7 @@ export function Sidebar({ path }: { path: string }) {
         <UnitLinks ids={ch.unitIds} path={path}/>
       </details>
     )}
+    {!inDrawer && <div className="side-examples">{link('examples', '例题精选', 'layers')}</div>}
     <p className="sidebar__title">学习工具</p>
     {link('progress','学习进度','progress')}
     {studyTools.map(([id,title,icon]) => link(id,title,icon))}
@@ -126,7 +127,7 @@ export function Header({ path }: { path: string }) {
       <div className="drawer-head"><strong>ICS Lab</strong>
         <button type="button" className="icon-btn" aria-label="关闭目录" onClick={() => drawer.current?.close()}><Icon name="close"/></button>
       </div>
-      {open && <Sidebar path={path}/>}
+      {open && <Sidebar path={path} inDrawer/>}
     </dialog>
   </header>;
 }

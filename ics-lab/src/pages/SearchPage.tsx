@@ -1,11 +1,11 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { searchPapers, searchUnits, type SearchHit } from '../content/search';
+import { searchExamples, searchPapers, searchUnits, type SearchHit } from '../content/search';
 import { Rail } from '../components/Rail';
 import { useAllUnits } from '../components/useUnit';
 import { usePapers } from '../components/usePapers';
 
 const KIND_LABEL: Record<SearchHit['kind'],string> = {
-  unit:'单元', block:'正文', exercise:'练习', card:'复习卡', term:'术语', paper:'试卷', question:'真题',
+  unit:'单元', block:'正文', exercise:'练习', card:'复习卡', term:'术语', paper:'试卷', question:'真题', example:'例题精选',
 };
 type Scope = 'all' | 'units' | 'papers';
 
@@ -22,10 +22,10 @@ export function SearchPage({params}: {params:Record<string,string>}) {
   const [limit, setLimit] = useState(30);
   const needle = useDeferredValue(query.trim());
   const hits = useMemo(() => {
-    const out: SearchHit[] = [];
+    const out: SearchHit[] = scope === 'all' ? searchExamples(needle) : [];
     if (scope !== 'papers') out.push(...searchUnits(units, needle));
     if (scope !== 'units') out.push(...searchPapers(papers, needle));
-    const rank = (h:SearchHit) => h.kind === 'unit' || h.kind === 'paper' ? 0 : h.kind === 'term' ? 1 : 2;
+    const rank = (h:SearchHit) => h.kind === 'unit' || h.kind === 'paper' || h.kind === 'example' ? 0 : h.kind === 'term' ? 1 : 2;
     return out.sort((a,b) => rank(a) - rank(b));
   }, [units, papers, needle, scope]);
   function change(q: string, s: Scope) {

@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import './styles/app.css';
 import './styles/reader.css';
 import './styles/home.css';
+import './styles/examples.css';
 import { App } from './App';
 
 const root = document.getElementById('root');

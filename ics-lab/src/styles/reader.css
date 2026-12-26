@@ -47,7 +47,7 @@ a.bar-search { display:flex; align-items:center; gap:10px; background:var(--bg-s
 .icon-btn, .bar-inner .icon-btn { display:grid; place-items:center; padding:0; border:none; color:var(--fg-soft);
   height:38px; width:38px; border-radius:8px; background:transparent }
 .icon-btn:hover, .icon-btn[aria-expanded=true] { background:var(--tint); color:var(--accent) }
-.bar-inner .menu-btn, .app > .sidebar .side-primary { display:none }
+.bar-inner .menu-btn { display:none }
 .settings { position:relative }
 .options-panel {
   background:var(--bg); padding:10px; position:absolute; top:calc(100% + 8px); right:0;
@@ -77,7 +77,7 @@ a.bar-search { display:flex; align-items:center; gap:10px; background:var(--bg-s
 .sidebar { height:calc(100dvh - var(--bar)); position:sticky; top:var(--bar); font-size:14px; line-height:1.55;
   padding:25px 15px 48px 22px; border-right:1px solid var(--rule); overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain }
 .sidebar__title { margin:23px 9px 9px; color:var(--fg-soft); font-size:13px; font-weight:600 }
-.sidebar .side-primary + .sidebar__title { margin-top:7px }
+.sidebar .side-primary + .sidebar__title, .sidebar__title:first-child { margin-top:7px }
 .sidebar summary, .side-link { display:flex; gap:9px; padding:10px 7px; border-radius:7px; align-items:center; cursor:pointer; list-style:none }
 .sidebar summary::-webkit-details-marker { display:none }
 .sidebar details[open] summary { font-weight:650; color:var(--accent) }

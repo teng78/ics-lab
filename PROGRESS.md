@@ -1,5 +1,13 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 例题精选
+
+新增独立的[例题精选](https://teng78.github.io/ics-lab/#/examples)。第一题为第 7 章习题 4 [内存图书馆](https://teng78.github.io/ics-lab/examples/memory-library.html)。桌面导航、章节侧栏、手机目录、首页复习工具、第 7 章概览和全站搜索均有入口。
+
+- 五个视图包括图 7.27 六步推演、图书馆类比、地址计算、二级页表示例和原题自测。公开版的表格与放大镜使用同一份数据绘制，所有图片内嵌，下载单个 HTML 即可离线使用。
+- 独立例题延续用户要求的整套演示，不开放星标教材单元。125 个单元的学习进度、课内练习、真题和卡片的统计保持原样。
+- 新例题登记在 `ics-lab/src/content/examples.ts`。见[维护方法](./ics-lab/ADD-CONTENT.md)和[测试记录](./ics-lab/docs/test-results.md)。
+
 ## 2026-12-19 阅读体验与交互改版
 
 [ICS Lab](https://teng78.github.io/ics-lab/) 已上线。应用代码 `8c82d40`，Pages 提交 `bd7d626`。线上 153 条路由检查通过。206 个线上文件与本地构建逐一比对一致。

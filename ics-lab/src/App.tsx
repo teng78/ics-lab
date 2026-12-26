@@ -5,6 +5,7 @@ import { getProgress, getSettings, markRead, toggleBookmark, useStoreVersion } f
 import { store } from './data/store';
 import { BackupPage } from './pages/BackupPage';
 import { CardsPage } from './pages/CardsPage';
+import { ExamplesPage } from './pages/ExamplesPage';
 import { GraphPage } from './pages/GraphPage';
 import { ChapterPage, HomePage } from './pages/HomePage';
 import { MockExamPage } from './pages/MockExamPage';
@@ -90,6 +91,7 @@ export function App() {
   if (route.segments.length === 0) page = <HomePage />;
   else if (first === 'chapter' && second) page = <ChapterPage key={second} chapterNumber={Number.parseInt(second, 10)} />;
   else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;
+  else if (first === 'examples' && !second) page = <ExamplesPage />;
   else if (first === 'papers' && !second) page = <PapersPage />;
   else if (first === 'papers' && second) page = <PaperDetailPage key={second} paperId={second} query={route.query} />;
   else if (first === 'progress') page = <ProgressPage />;

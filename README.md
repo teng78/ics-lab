@@ -2,13 +2,14 @@
 
 **为什么 `0xC0A00000` 会读成 `−5.0`？** 在 ICS Lab 的单精度浮点数实验里，把符号位从 1 翻到 0，结果就变成了 `+5.0`。再改一位阶码，看看数值会怎样变化。
 
-**[在线复习](https://teng78.github.io/ics-lab/)** · [往年卷](https://teng78.github.io/ics-lab/#/papers) · [知识关系图](https://teng78.github.io/ics-lab/#/graph) · [本地启动](#本地启动)
+**[在线复习](https://teng78.github.io/ics-lab/)** · [例题精选](https://teng78.github.io/ics-lab/#/examples) · [往年卷](https://teng78.github.io/ics-lab/#/papers) · [知识关系图](https://teng78.github.io/ics-lab/#/graph) · [本地启动](#本地启动)
 
 | 试一试 | 在实验里观察 |
 | --- | --- |
 | [拆解 IEEE 754 浮点数](https://teng78.github.io/ics-lab/#/unit/u-2-3-3?a=lab-2-3-3-ieee754) | 逐位翻转阶码，再输入 `0.1` 看单精度舍入误差。 |
 | [切换缓存映射方式](https://teng78.github.io/ics-lab/#/unit/u-6-4-2?a=lab-6-4-2-mapping) | 用同一串地址对比直接映射和两路组相联的命中情况。 |
 | [查页表](https://teng78.github.io/ics-lab/#/unit/u-7-2-1?a=lab-7-2-1-pte) | 分别访问 `0x3ABC` 和 `0x4ABC`，区分缺页与非法地址。 |
+| [内存图书馆](https://teng78.github.io/ics-lab/examples/memory-library.html) | 跟着第 7 章习题 4 的六步标注查 TLB、页表和 Cache。可在「例题精选」下载独立 HTML 离线练习。 |
 
 配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）复习。第 1–9 章非星标内容共 36 节，分为 [125 个学习单元](ics-lab/docs/coverage.md)，配有 **128 个互动实验**。另收录 [8 套往年卷](ics-lab/docs/papers-checklist.md)，共 72 题、209 个小问。
 

@@ -1,4 +1,5 @@
 import { blockAnchor, blockNames } from './anchors';
+import { featuredExamples } from './examples';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
  * 纯函数，页面只负责展示命中结果。
@@ -7,7 +8,7 @@ import { blockAnchor, blockNames } from './anchors';
 import type { Block, Card, Exercise, Paper, Unit } from './types';
 
 export interface SearchHit {
-  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question';
+  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question' | 'example';
   title: string;
   href: string;
   snippet: string;
@@ -102,6 +103,20 @@ function snippet(text: string, needle: string): string {
 
 function hit(kind: SearchHit['kind'], title: string, href: string, text: string, needle: string): SearchHit {
   return { kind, title, href, snippet: snippet(text, needle) };
+}
+
+export function searchExamples(needle: string): SearchHit[] {
+  const q = needle.trim().toLowerCase().replace(/\s+/g, '');
+  if (!q) return [];
+  return featuredExamples.flatMap(example => {
+    const title = `第 ${example.chapter} 章第 ${example.exercise} 题 · ${example.title}`;
+    const summary = `${example.question}。${example.description}`;
+    const entries = example.sections.map(s => s.title + ' ' + s.hint);
+    const text = ['例题精选', title, summary, ...example.keywords, ...entries].join(' ');
+    if (!text.toLowerCase().replace(/\s+/g, '').includes(q)) return [];
+    const section = example.sections.find(s => s.title.toLowerCase().includes(q));
+    return [hit('example', title, example.href + (section ? '#' + section.id : ''), summary, q)];
+  });
 }
 
 export function searchUnits(units: Unit[], needle: string): SearchHit[] {
