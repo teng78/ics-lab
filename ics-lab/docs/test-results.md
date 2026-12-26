@@ -1,5 +1,14 @@
 # ICS Lab 测试记录
 
+## 2026-12-27 例题精选正式站验证
+
+[ICS Lab](https://teng78.github.io/ics-lab/) 由 `3d2855f` 构建，GitHub Pages 发布提交为 `bf5a4e2`。
+
+- `npm run gate:live` 首次检查中 1.1.1 出现一次 HTTP 503。单独重开该单元成功，第二次完整检查的 154 条路由和 144 个 JavaScript、CSS 文件均通过。
+- 线上 208 个文件逐一与生产构建按字节比对，全部一致。
+- Chrome 桌面端使用全新浏览器配置直接打开[第 7 章习题 4](https://teng78.github.io/ics-lab/examples/memory-library.html)，无需登录。从主导航进入[例题精选](https://teng78.github.io/ics-lab/#/examples)后，检查了六步推演、放大镜、图书馆类比、地址计算、二级页表、原题自测和返回列表。
+- 使用例题页的下载按钮保存为 `内存图书馆-地址转换互动演示.html`，断网重开，五个页签和思路图正常，原题结果为 `2D4AH`，二级页表示例可模拟读取。
+
 ## 2026-12-27 例题精选发布前测试
 
 - `npm run validate` 通过，30 个测试文件共 618 项。`npm run lint:content` 通过。
