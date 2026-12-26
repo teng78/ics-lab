@@ -1,5 +1,13 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 速查表
+
+在课程侧栏的「例题精选」下方和首页的复习工具中新增[速查表](https://teng78.github.io/ics-lab/#/sheets)，收录用户指定的 [IA-32 寄存器位数](https://teng78.github.io/ics-lab/#/sheets/ia32-registers)、[汇编指令开卷手抄版](https://teng78.github.io/ics-lab/#/sheets/assembly)和 [C 语言数据类型](https://teng78.github.io/ics-lab/#/sheets/c-types)三份单页复习资料。
+
+- 支持全站搜索、表内查找、逐项高亮、预览缩放、查看和下载原始 PDF。资料不计入单元学习进度。
+- 仅发布指定的三份复习表与生成的矢量预览、表内文字坐标。课程教材、试卷原件和本机其他笔记不在本次发布范围内。
+- 应用提交 `c42cd91`，Pages 提交 `8e04208`。见[维护方法](./ics-lab/ADD-CONTENT.md)和[测试记录](./ics-lab/docs/test-results.md)。
+
 ## 2026-12-27 讲义段落排版
 
 [ICS 6.1.2](https://teng78.github.io/ics-lab/#/unit/u-6-1-2?a=def-cell-bank) 等讲义的正文、反例、题干和解析首行缩进两字，续行与原边界对齐。往年卷按原始空行分段，保留选项和程序输出的换行。教材数据和学习记录没有变化。
