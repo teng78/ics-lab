@@ -1,0 +1,69 @@
+.sheets {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 34px clamp(26px,3.25vw,64px) 52px;
+}
+.sheets__head, .sheets__actions, .sheets__actions a, .sheets__tabs, .sheets__tabs a,
+.sheets__tools, .sheets__find, .sheets__zoom, .sheets__tools button {
+  display: flex;
+  align-items: center;
+}
+.sheets__head { justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px }
+.sheets__head h1 { margin: 0; font-size: clamp(1.65rem,2.35vw,2.15rem) }
+.sheets__actions { gap: 22px }
+.sheets__actions a { font-size: 14px; font-weight: 550; gap: 7px; min-height: 38px }
+.sheets__actions .sheets__download { color: white; background: #285ae5; padding-inline: 16px; border-radius: 8px }
+.sheets__actions .sheets__download:hover { background: #1847cf; text-decoration: none }
+.sheets__sticky { position: sticky; top: var(--bar); background: var(--bg); z-index: 2 }
+.sheets__tabs { gap: clamp(14px,2.6vw,44px); border-bottom: 1px solid var(--border); flex-wrap: wrap; row-gap: 0 }
+.sheets__tabs a {
+  gap: 9px; font-size: 16px; color: var(--fg-soft); padding: 12px 1px 13px;
+  margin-bottom: -1px; border-bottom: 3px solid transparent;
+}
+.sheets__tabs a[aria-current] { color: var(--accent); font-weight: 650; border-bottom-color: currentColor }
+.sheets__tabs a:hover { color: var(--accent); text-decoration: none }
+.sheets__tools {
+  background: var(--bg-soft); gap: 10px 20px; padding: 11px 16px;
+  border: 1px solid var(--border); border-top: 0; font-size: 13px; flex-wrap: wrap;
+}
+.sheets__find {
+  flex: 0 1 324px; min-width: 0; gap: 4px; min-height: 36px; padding: 2px 6px 2px 11px;
+  color: var(--fg-soft); border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+}
+.sheets__find:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--tint) }
+.sheets__find input {
+  min-width: 0; flex: 1; color: var(--fg); padding: 1px 4px; border: none;
+  outline: none; background: transparent; font-size: 14px; line-height: 1.6;
+}
+.sheets__find input::placeholder { color: var(--fg-soft); opacity: 1 }
+.sheets__find [role=status] { white-space: nowrap; padding: 0 5px; margin-right: 1px; border-right: 1px solid var(--rule) }
+.sheets__tools button { flex: none; justify-content: center; background: transparent; padding: 0; border: none; height: 30px; width: 30px; border-radius: 5px }
+.sheets__tools button:enabled:hover { color: var(--accent); background: var(--tint) }
+.sheets__tools button:disabled { color: var(--fg-soft); opacity: .4 }
+.sheets__find button { width: 22px; height: 25px }
+.sheets__find button:first-of-type svg { transform: rotate(-90deg) }
+.sheets__find button:last-of-type svg { transform: rotate(90deg) }
+.sheets__meta { color: var(--fg-soft); margin-left: auto }
+.sheets__zoom { border-radius: 8px; border: 1px solid var(--border); padding: 2px; background: var(--bg) }
+.sheets__zoom button:nth-child(2) { width: 58px; font-size: 13px }
+.sheets__viewport {
+  padding: 21px; overflow: auto; max-width: 100%;
+  background: var(--bg-soft); border: 1px solid var(--border); border-top: none; border-radius: 0 0 12px 12px;
+}
+.sheets__paper {
+  position: relative; margin: 0 auto; background: white; overflow: hidden;
+  box-shadow: 0 1px 3px #17213916, 0 5px 20px #17213909; border-radius: 3px;
+}
+.sheets__loading { position: absolute; inset: 64px 0 auto; text-align: center; color: #56647b }
+.sheets__paper img { display: block; width: 100%; height: auto; user-select: none }
+.sheets__text { position: absolute; inset: 0; width: 100%; height: 100%; user-select: text; cursor: text; fill: transparent }
+.sheets__text text { white-space: pre }
+.sheets__text text::selection { fill: transparent; background: #2c7cff40 }
+.sheets__text rect { fill: #ffd12c50; pointer-events: none }
+.sheets__text rect.active { stroke: #e57a00; stroke-width: 1; fill: #ffab2642 }
+@media print {
+  .sheets__head, .sheets__sticky, .sheets__text { display: none }
+  .sheets, .sheets__viewport { padding: 0; overflow: visible; background: white; border: 0 }
+  .sheets__paper { width: 100% !important; max-width: 100% !important; box-shadow: none }
+}

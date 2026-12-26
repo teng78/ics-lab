@@ -41,7 +41,8 @@ export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: b
       pane.scrollTop += box.top - frame.top - frame.height * .36;
   }, [path]);
   const link = (id: string, title: string, icon?: IconName) =>
-    <a className="side-link" key={id} href={'#/' + id} aria-current={path === '/' + id ? 'page' : undefined}>
+    <a className="side-link" key={id} href={'#/' + id}
+       aria-current={path === '/' + id || path.startsWith('/' + id + '/') ? 'page' : undefined}>
       {icon && <Icon name={icon} size={16}/>}{title}
     </a>;
   return <nav className="sidebar" aria-label="站点目录" ref={nav}>
@@ -54,7 +55,10 @@ export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: b
         <UnitLinks ids={ch.unitIds} path={path}/>
       </details>
     )}
-    {!inDrawer && <div className="side-examples">{link('examples', '例题精选', 'layers')}</div>}
+    <div className="side-resources">
+      {!inDrawer && link('examples', '例题精选', 'layers')}
+      {link('sheets', '速查表', 'sheet')}
+    </div>
     <p className="sidebar__title">学习工具</p>
     {link('progress','学习进度','progress')}
     {studyTools.map(([id,title,icon]) => link(id,title,icon))}

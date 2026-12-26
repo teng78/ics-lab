@@ -5,6 +5,7 @@ import './styles/app.css';
 import './styles/reader.css';
 import './styles/home.css';
 import './styles/examples.css';
+import './styles/sheets.css';
 import { App } from './App';
 
 const root = document.getElementById('root');

@@ -8,6 +8,7 @@ import { getProgress, getSettings, getWrongBook, getBookmarks, allNotes, allCard
 import { Icon, type IconName } from '../components/Icon';
 import { studyTools, UnitLinks } from '../components/Sidebar';
 import { featuredExamples } from '../content/examples';
+import { sheets } from '../content/sheets';
 
 const chapterIcons: IconName[] = ['cpu', 'binary', 'terminal', 'code', 'link', 'layers', 'disk', 'flow', 'io'];
 
@@ -85,6 +86,9 @@ export function HomePage() {
           <h2>复习工具</h2>
           <a href="#/examples">
             <Icon name="layers" size={19}/>例题精选<small>{featuredExamples.length} 道互动例题</small><Icon name="right" size={15}/>
+          </a>
+          <a href="#/sheets">
+            <Icon name="sheet" size={19}/>速查表<small>{sheets.length} 份 PDF</small><Icon name="right" size={15}/>
           </a>
           {studyTools.map(([id, label, icon]) => <a key={id} href={'#/' + id}>
             <Icon name={icon} size={19}/>{label}<small>{counts[id]}</small><Icon name="right" size={15}/>

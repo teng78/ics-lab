@@ -1,5 +1,6 @@
 import { blockAnchor, blockNames } from './anchors';
 import { featuredExamples } from './examples';
+import { sheets, findSheetLines, normalizeSheetText } from './sheets';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
  * 纯函数，页面只负责展示命中结果。
@@ -8,7 +9,7 @@ import { featuredExamples } from './examples';
 import type { Block, Card, Exercise, Paper, Unit } from './types';
 
 export interface SearchHit {
-  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question' | 'example';
+  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question' | 'example' | 'sheet';
   title: string;
   href: string;
   snippet: string;
@@ -103,6 +104,19 @@ function snippet(text: string, needle: string): string {
 
 function hit(kind: SearchHit['kind'], title: string, href: string, text: string, needle: string): SearchHit {
   return { kind, title, href, snippet: snippet(text, needle) };
+}
+
+export function searchSheets(needle: string): SearchHit[] {
+  const q = normalizeSheetText(needle);
+  if (!q) return [];
+  return sheets.flatMap(sheet => {
+    const info = [sheet.filename, sheet.title + '速查表', sheet.description, sheet.format].join(' ');
+    const [line] = findSheetLines(sheet, needle);
+    if (!line && !normalizeSheetText(info).includes(q)) return [];
+    const href = sheet.href + (line ? '?q=' + encodeURIComponent(needle.trim()) : '');
+    const text = line ? line.text + ' · ' + sheet.description : sheet.description;
+    return [hit('sheet', sheet.title + '速查表', href, text, needle)];
+  });
 }
 
 export function searchExamples(needle: string): SearchHit[] {

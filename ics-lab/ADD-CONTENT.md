@@ -69,6 +69,13 @@
 2. 在 `src/content/examples.ts` 的 `featuredExamples` 里按展示顺序登记。填写章节和题号、检索词、下载文件名、分步入口和相关讲义。课程导航、章节概览和全站搜索共用这份列表。
 3. 沿用课程站的公开范围，按数据重绘教材图表，保持来源标注。独立例题不计入教材单元进度和往年卷。运行 `npm test` 和 `npm run e2e -- examples.spec.ts`，并从列表下载测试离线交互。
 
+### 速查表
+
+- 入口在侧栏的「例题精选」下方。`public/sheets/` 仅收录指定公开的单页复习表，教材和试卷原件仍保留在本机。
+- `src/content/sheets.ts` 登记标题、下载文件名、纸张规格和索引词。更新 PDF 后，在本目录使用安装了 PyMuPDF 的 Python 运行 `python scripts/prepare-sheets.py`。如果新增一份文件，先将对应文件名去掉扩展名后加入脚本的 `PAGES`。
+- 脚本只生成 SVG 预览和 `src/content/sheet-pages.json` 文字坐标。C 类型表按上半页预览，下载保留整张 A4。日常前端构建无需 Python。
+- 使用 `tests/sheets.test.ts` 和 `tests/e2e/sheets.spec.ts` 检查资源、搜索和下载。发布后用 `#/sheets` 和 `#/sheets/assembly?q=movl` 检查两种入口。
+
 ## 5. 校验命令
 
 | 命令 | 抓什么 |

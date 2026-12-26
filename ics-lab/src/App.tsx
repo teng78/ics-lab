@@ -14,6 +14,7 @@ import { PaperDetailPage } from './pages/PaperDetailPage';
 import { PapersPage } from './pages/PapersPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { SearchPage } from './pages/SearchPage';
+import { SheetsPage } from './pages/SheetsPage';
 import { UnitPage } from './pages/UnitPage';
 import { WrongBookPage } from './pages/WrongBookPage';
 import { navigate, useRoute } from './routes';
@@ -92,6 +93,7 @@ export function App() {
   else if (first === 'chapter' && second) page = <ChapterPage key={second} chapterNumber={Number.parseInt(second, 10)} />;
   else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;
   else if (first === 'examples' && !second) page = <ExamplesPage />;
+  else if (first === 'sheets') page = <SheetsPage key={second + ':' + (route.query.q ?? '')} id={second} query={route.query.q} />;
   else if (first === 'papers' && !second) page = <PapersPage />;
   else if (first === 'papers' && second) page = <PaperDetailPage key={second} paperId={second} query={route.query} />;
   else if (first === 'progress') page = <ProgressPage />;

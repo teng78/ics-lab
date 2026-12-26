@@ -10,6 +10,7 @@
 | [切换缓存映射方式](https://teng78.github.io/ics-lab/#/unit/u-6-4-2?a=lab-6-4-2-mapping) | 用同一串地址对比直接映射和两路组相联的命中情况。 |
 | [查页表](https://teng78.github.io/ics-lab/#/unit/u-7-2-1?a=lab-7-2-1-pte) | 分别访问 `0x3ABC` 和 `0x4ABC`，区分缺页与非法地址。 |
 | [内存图书馆](https://teng78.github.io/ics-lab/examples/memory-library.html) | 跟着第 7 章习题 4 的六步标注查 TLB、页表和 Cache。可在「例题精选」下载独立 HTML 离线练习。 |
+| [速查表](https://teng78.github.io/ics-lab/#/sheets) | 查 IA-32 寄存器、汇编指令和 C 语言类型大小。可在表内定位关键词或下载原始 PDF。 |
 
 配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）复习。第 1–9 章非星标内容共 36 节，分为 [125 个学习单元](ics-lab/docs/coverage.md)，配有 **128 个互动实验**。另收录 [8 套往年卷](ics-lab/docs/papers-checklist.md)，共 72 题、209 个小问。
 
