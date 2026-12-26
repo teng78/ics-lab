@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 讲义段落排版
+
+[ICS 6.1.2](https://teng78.github.io/ics-lab/#/unit/u-6-1-2?a=def-cell-bank) 等讲义的正文、反例、题干和解析首行缩进两字，续行与原边界对齐。往年卷按原始空行分段，保留选项和程序输出的换行。教材数据和学习记录没有变化。
+
+源码 `55c28a3`，Pages `e0f28f8`。两档电脑窗口分别核查 143 页中的 3,612 个段落。见[测试记录](./ics-lab/docs/test-results.md)。
+
 ## 2026-12-27 例题精选
 
 新增独立的[例题精选](https://teng78.github.io/ics-lab/#/examples)。第一题为第 7 章习题 4 [内存图书馆](https://teng78.github.io/ics-lab/examples/memory-library.html)。桌面导航、章节侧栏、手机目录、首页复习工具、第 7 章概览和全站搜索均有入口。
