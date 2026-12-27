@@ -1,0 +1,80 @@
+.mini-view {
+  --mini-green:color-mix(in srgb,var(--ok) 9%,var(--bg));
+  --mini-orange:color-mix(in srgb,#dc8500 12%,var(--bg));
+  --mini-stroke:color-mix(in srgb,var(--ok) 44%,var(--bg));
+  border:1px solid var(--border); border-radius:12px; margin:12px 0 0; padding:17px 20px;
+  font-size:15px; line-height:1.7; container-type:inline-size; overflow-wrap:anywhere;
+}
+.mini-view h3 { font-size:1.1rem; margin:0 0 7px; line-height:1.55; padding:0 }
+.mini-view p { text-indent:2em; margin:6px 0 13px }
+.mini-view p:last-child { margin-bottom:0 }
+.mini-view button { padding:5px 11px; border-radius:7px; font-size:14px; line-height:1.55; min-width:0 }
+.mini-view button[aria-pressed=true], .mini-view button.mini-action { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+.mini-view button:hover { border-color:var(--accent) }
+.mini-options, .mini-slider, .mini-sliders { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:9px 0 }
+.mini-options b,.mini-slider b { font-size:14px; color:var(--fg-soft); margin-right:2px }
+.mini-options strong, .mini-slider output { color:var(--accent); font:650 15px/1.5 var(--mono); padding:2px 5px }
+.mini-slider { gap:5px 7px; flex:1 1 232px; min-height:32px }
+.mini-slider input[type=range] { flex:1; min-width:80px; width:auto; height:22px; accent-color:var(--accent); padding:0; cursor:pointer }
+.mini-sliders { gap:0 22px; margin:4px 0 }
+.mini-sliders .mini-slider { margin:4px 0 }
+.mini-flow { display:flex; padding:0; margin:14px 0; list-style:none; gap:27px }
+.mini-flow li {
+  flex:1; position:relative; padding:10px 12px 11px; min-width:0; background:var(--bg-soft);
+  border-radius:9px; border:1px solid var(--rule); line-height:1.55;
+}
+.mini-flow li:first-child { background:var(--tint) }
+.mini-flow li:last-child { background:var(--mini-green); border-color:var(--mini-stroke) }
+.mini-flow li+li::before { content:'→'; position:absolute; left:-24px; line-height:1; font-size:19px; top:calc(50% - 10px); color:var(--fg-soft) }
+.mini-flow li span { font-weight:600; font-size:14px }
+.mini-flow li b { display:block; font:650 18px/1.6 var(--mono); margin:3px 0 }
+.mini-flow li:first-child b { color:var(--accent) }
+.mini-flow li:last-child b { color:var(--ok) }
+.mini-flow li.mini-blocked { background:var(--bad-bg); border-color:color-mix(in srgb,var(--bad) 45%,var(--bg)) }
+.mini-flow li.mini-blocked b { color:var(--bad) }
+.mini-flow li.mini-skipped { background:var(--bg-soft); border:1px dashed var(--border) }
+.mini-flow li.mini-skipped b { color:var(--fg-soft) }
+.mini-flow li small, .mini-tiles small { display:block; color:var(--fg-soft); font:500 13px/1.6 var(--sans,sans-serif) }
+.mini-view .mini-feedback {
+  margin:12px 0; padding:9px 14px; line-height:1.8; background:var(--mini-green);
+  border-left:3px solid var(--ok); border-radius:0 8px 8px 0;
+}
+.mini-tiles { display:flex; gap:4px; margin:9px 0 13px }
+.mini-view p.mini-caution { background:var(--warn-bg); border-color:var(--warn) }
+.mini-tiles>div { flex:1; min-width:0; text-align:center; border-radius:6px; border:1px solid var(--border); background:var(--bg-soft); padding:6px 2px; font:600 16px/1.55 var(--mono) }
+.mini-tiles>div.mini-off { background:repeating-linear-gradient(135deg,transparent,transparent 4px,var(--rule) 4px,var(--rule) 5px); color:var(--fg-soft) }
+.mini-tiles>div.mini-on { border-color:var(--accent); background:var(--tint); color:var(--accent) }
+.mini-bit-line { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 }
+.mini-bit-group { flex:auto; max-width:100% }
+.mini-bit-group>span { display:block; margin:4px 0; color:var(--fg-soft); font-size:13px; font-weight:600 }
+.mini-bits { display:flex; gap:2px; flex-wrap:wrap }
+.mini-view .mini-bits button { min-width:18px; flex:1; padding:5px 0; border-radius:5px; font:600 16px/1.5 var(--mono) }
+.mini-view .mini-bit-group button[aria-pressed=false] { color:var(--fg-soft); background:var(--bg-soft) }
+.mini-bit-line>.mini-bit-group:last-child button[aria-pressed=true] { background:var(--ok); border-color:var(--ok) }
+.mini-table { border-spacing:0; width:100%; font-size:14px; text-align:center; margin:10px 0; table-layout:fixed; border:1px solid var(--rule); border-radius:8px; overflow:hidden }
+.mini-table th,.mini-table td { padding:6px; border-right:1px solid var(--rule); font-variant-numeric:tabular-nums }
+.mini-table th { background:var(--bg-soft) }
+.mini-table tr+tr td { border-top:1px solid var(--rule) }
+.mini-table tr.mini-on td { background:var(--tint); color:var(--accent); font-weight:600 }
+.mini-table tr>:last-child { border-right:none }
+.mini-hint { font-size:13px; color:var(--fg-soft) }
+.mini-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:22px }
+.mini-table td.is-here { background:var(--accent); color:var(--bg); font-weight:600 }
+.mini-table td.is-done { background:var(--mini-green); color:var(--ok) }
+.mini-flow li b, .mini-tiles>div, .mini-slider output { font-family:var(--mono),var(--sans) }
+.mini-clock { position:relative; width:min(100%,298px); aspect-ratio:1; margin:auto; font:600 13px/1 var(--mono) }
+.mini-clock>div>*, .mini-clock>b { display:grid; place-content:center; position:absolute; transform:translate(-50%,-50%); text-align:center }
+.mini-clock>b { left:50%; top:50%; font-size:26px; color:var(--accent) }
+.mini-clock>b small { font:600 14px/2 var(--sans) }
+.mini-clock>div span { border:1px solid var(--border); border-radius:50%; width:11.7%; aspect-ratio:1; background:var(--bg-soft) }
+.mini-clock>div small { font-size:13px; color:var(--fg-soft) }
+.mini-clock .clock-start { background:var(--mini-green); border:2px solid var(--ok); color:var(--ok) }
+.mini-clock .clock-end { background:var(--accent); color:var(--bg); border-color:var(--accent) }
+.mini-char { grid-template-columns:162px 1fr; gap:16px; margin:12px 0 }
+.mini-glyph { display:grid; place-items:center; color:var(--accent); background:var(--tint); margin:auto; width:138px; height:138px; font-size:110px; line-height:1; border:1px dashed var(--accent) }
+@container (max-width:600px) {
+  .mini-grid { grid-template-columns:1fr; gap:8px }
+  .mini-flow { flex-direction:column; gap:19px }
+  .mini-flow li+li::before { content:'↓'; top:-20px; left:50%; font-size:16px }
+  .mini-tiles>div { font-size:13px }
+}

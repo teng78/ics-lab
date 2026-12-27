@@ -6,7 +6,8 @@
   "description": "ICS Lab · 计算机系统实验室（前九章非星标教材 + 八套往年卷）",
   "scripts": {
     "dev": "vite --port 4173 --strictPort",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run build:guide",
+    "build:guide": "vite-node scripts/build-guide.ts",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Unit } from '../content';
 import { blockAnchor, blockNames } from '../content/anchors';
+import { guideId } from '../content/guides';
 
 function outline(unit: Unit) {
   const seen = new Set<string>();
@@ -11,6 +12,7 @@ function outline(unit: Unit) {
     if (index > 0 && !['definition','theorem','algorithm','lab','example','exercise','cards','examFocus'].includes(kind)) return;
     seen.add(kind);
     entries.push({ anchor: blockAnchor(block, index), title: index === 0 ? '考点速览' : blockNames[kind] });
+    if (index === 0 && unit.guide) entries.push({ anchor: guideId, title: '类比与速记' });
   });
   entries.push({anchor: 'notes', title: '我的笔记'});
   return entries;

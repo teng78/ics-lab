@@ -1,14 +1,20 @@
 import { blockAnchor } from '../content/anchors';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { Block, FigureInline } from '../content/types';
 import { LabHost } from '../labs/LabHost';
 import { CardsView } from './CardsView';
 import { ExerciseView } from './ExerciseView';
 import { MathBlock, RichText } from './Math';
 import { SourceBadge } from './SourceBadge';
+import { DemoButton } from './ConceptDemo';
+import type { Unit } from '../content';
 
 export interface BlockRendererProps {
   blocks: Block[];
   unitId: string;
+  afterFocus?: ReactNode;
+  demoUnit?: Unit;
+  expandFocus?: boolean;
   /** 从错题本重放实验时传入 */
   replay?: { labId: string; step: number; init?: Record<string, unknown> };
 }
@@ -55,7 +61,20 @@ function paperHref(ref: string): string {
   return `#/papers/${paperId}?q=${encodeURIComponent(ref)}`;
 }
 
-export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
+function FocusItems({ items, expanded }: { items: string[]; expanded: boolean }) {
+  const [open, setOpen] = useState(expanded);
+  return <>
+    <ul className={open ? '' : 'focus-preview'} id="focus-items">
+      {items.map((item, i) => <li key={i}><RichText text={item}/></li>)}
+    </ul>
+    <button type="button" className="focus-toggle" aria-controls="focus-items" aria-expanded={open}
+      onClick={() => setOpen(!open)}>
+      {open ? '收起详细考点' : `展开其余 ${items.length - 2} 条考点`}
+    </button>
+  </>;
+}
+
+export function BlockRenderer({ blocks, unitId, replay, afterFocus, demoUnit, expandFocus = false }: BlockRendererProps) {
   return (
     <>
       {blocks.map((block, index) => {
@@ -98,6 +117,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
               <div key={key} id={anchor}>
                 <MathBlock tex={block.tex} label={block.label} />
                 <SourceBadge source={block.source} />
+                {demoUnit && <DemoButton unit={demoUnit} text="本节实验"/>}
               </div>
             );
           case 'code':
@@ -143,24 +163,20 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
             return <Figure key={key} figure={block} />;
           case 'callout':
             return (
-              <aside key={key} id={anchor} className={`callout callout--${block.tone}`}>
-                <p className="callout__title">{block.title}</p>
-                {block.text && (
-                  <p>
-                    <RichText text={block.text} />
-                  </p>
-                )}
-                {block.items && (
-                  <ul>
-                    {block.items.map((item) => (
-                      <li key={item}>
-                        <RichText text={item} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <SourceBadge source={block.source} />
-              </aside>
+              <Fragment key={key}>
+                <aside id={anchor} className={`callout callout--${block.tone}`}>
+                  <p className="callout__title">{block.title}</p>
+                  {block.text && <p><RichText text={block.text} /></p>}
+                  {block.items && (index === 0 && afterFocus && block.items.length > 4
+                    ? <FocusItems key={String(expandFocus)} items={block.items} expanded={expandFocus}/>
+                    : <ul>{block.items.map((item) => (
+                        <li key={item}><RichText text={item} /></li>
+                      ))}</ul>
+                  )}
+                  <SourceBadge source={block.source} />
+                </aside>
+                {index === 0 && afterFocus}
+              </Fragment>
             );
           case 'definition':
             return (
@@ -168,6 +184,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
                 <h4>
                   {block.label}
                   <SourceBadge source={block.source} />
+                  {demoUnit && <DemoButton unit={demoUnit} definition={block.id}/>}
                 </h4>
                 <p>
                   <RichText text={block.text} />
@@ -189,6 +206,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
                 <h4>
                   {block.label}
                   <SourceBadge source={block.source} />
+                  {demoUnit && <DemoButton unit={demoUnit} text="本节实验"/>}
                 </h4>
                 <p className="block__problem">
                   要解决的问题：<RichText text={block.problem} />
@@ -227,6 +245,7 @@ export function BlockRenderer({ blocks, unitId, replay }: BlockRendererProps) {
                 <h4>
                   {block.label}
                   <SourceBadge source={block.source} />
+                  {demoUnit && <DemoButton unit={demoUnit} text="本节实验"/>}
                 </h4>
                 <dl className="block__io">
                   <dt>输入</dt>

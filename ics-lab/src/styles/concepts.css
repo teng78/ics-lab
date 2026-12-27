@@ -1,0 +1,112 @@
+.chapter-nav, .stop-switch, .stop-tools, .gloss-top, .lookup-bar, .lookup-bar label, .recall-status,
+.demo-line, .demo-header, .see-example, .demo-line [role="group"] { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.chapter-nav { font-size:14px; gap:6px 24px; padding-bottom:12px; border-bottom:1px solid var(--rule); margin:18px 0 24px }
+.chapter-nav a { text-decoration:none; color:var(--fg-soft); font-weight:550 }
+.chapter-nav a:is(:hover,[aria-current]) { color:var(--accent); text-decoration:underline; text-underline-offset:6px }
+.workshop, .chapter-recall { overflow-wrap:anywhere }
+.chapter .workshop h2, .chapter-recall .gloss-top h2 { padding:0; border:0; margin:6px 0; font-size:1.24rem; line-height:1.6 }
+.memory-line { display:flex; align-items:baseline; gap:14px; color:var(--fg); padding:12px 15px; border-left:3px solid var(--accent);
+  background:var(--tint); font-size:.95rem; margin:15px 0; border-radius:0 9px 9px 0 }
+.memory-line b { color:var(--accent); flex:none; font-size:.9rem }
+.stop-switch { align-items:stretch; gap:5px; margin-top:20px }
+.stop-switch button { flex:1 1 91px; padding:7px 8px; display:grid; line-height:1.55; justify-items:center; font-weight:600;
+  background:var(--bg); color:var(--fg-soft); border-radius:9px; border-color:var(--border); font-size:14px }
+.stop-switch button span { font:600 13px/1.5 var(--mono) }
+.stop-switch button[aria-pressed=true], .demo-line [aria-pressed=true], .blind-toggle[aria-pressed=true] {
+  border-color:var(--accent); color:var(--accent); background:var(--tint) }
+.stop-detail { padding:16px 19px; border-radius:10px; margin-top:10px; background:var(--bg-soft); font-size:.95rem }
+.stop-detail p { margin:.35em 0 .7em }
+.stop-tools { font-size:14px; gap:7px 15px }
+.stop-tools a, .explain-lab a, .demo-page a, .demo-header a { text-decoration:none }
+.stop-tools a svg, .concept-table a svg, .term-index svg, .explain-lab a svg, .demo-header a svg { vertical-align:middle }
+.chapter-recall { margin:28px 0 34px }
+.gloss-top,.recall-status { justify-content:space-between }
+.gloss-top h2 small { font-size:14px; font-weight:500; color:var(--fg-soft); margin-left:6px }
+.gloss-top button { font-size:14px }
+.lookup-bar { gap:8px; margin:8px 0 }
+.lookup-bar label { flex:1 1 160px; flex-wrap:nowrap; gap:5px; padding:0 10px; border:1px solid var(--border);
+  min-width:100px; border-radius:8px; color:var(--fg-soft); background:var(--bg) }
+.lookup-bar label:focus-within { outline:2px solid var(--accent); outline-offset:1px }
+.lookup-bar input[type=search] { padding:5px; height:38px; border:0; outline:0; font-size:15px; width:100%; min-width:0; color:var(--fg); background:transparent }
+.lookup-bar select { min-width:0; max-width:100%; height:40px; padding:0 8px; font-size:14px; width:clamp(155px,33%,270px); border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--fg) }
+.recall-status { color:var(--fg-soft); font-size:13px; margin-top:8px }
+.quick-demos { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:14px 0; font-size:14px }
+.quick-demos strong { margin-right:4px; color:var(--fg-soft) }
+.quick-demos button:not(.demo-trigger) { display:flex; align-items:center; gap:4px; border:0; background:none; color:var(--accent); font-size:13.5px; padding:4px }
+.concept-table { margin:10px 0 }
+.concept-table tr>:last-child { width:97px; text-align:center }
+.concept-table tr>:first-child { width:26% }
+.concept-table th a { display:block; text-decoration:none; font-size:13px; margin-top:5px; font-weight:500 }
+.concept-table th a:hover, .term-index a:hover { text-decoration:underline }
+.concept-table td { font-size:.93rem }
+.concept-table :is(th,td) { padding:12px }
+.concept-table td:last-child { padding-inline:5px }
+.concept-table tbody tr:hover { background:color-mix(in srgb,var(--accent) 2.5%, transparent) }
+.concept-question { margin-top:5px; text-align:left; font-size:.9rem; line-height:1.75 }
+.concept-question summary { color:var(--accent); cursor:pointer; font-weight:500 }
+.concept-question summary:hover { text-decoration:underline }
+.concept-question summary::marker { font-size:.85em }
+.concept-question p, .chapter-recall .concept-question p { margin:7px 0 3px; padding:9px 13px; background:var(--tip-bg); text-indent:2em; color:var(--fg); border-radius:7px }
+.expand-concepts { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; color:var(--accent); padding:9px; background:var(--tint); border:0 }
+.no-concept { font-size:.92rem; padding:14px; background:var(--bg-soft); margin:12px 0 }
+.term-index { font-size:14px; margin-top:13px; padding-bottom:11px; border-bottom:1px solid var(--rule) }
+.term-index summary { cursor:pointer; font-weight:600; color:var(--fg-soft) }
+.term-index section { margin-top:12px; border-top:1px solid var(--rule); padding:9px 4px }
+.term-index a { font-weight:600; text-decoration:none }
+.term-index ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); padding:0; gap:7px 18px; margin:7px 0 }
+.term-index li { line-height:1.65 }
+.term-index li span { color:var(--fg-soft); font-size:13px }
+button.demo-trigger { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; line-height:1.6;
+  gap:3px; font-size:13.5px; font-weight:550; background:var(--tint); color:var(--accent); padding:4px 8px; border:1px solid transparent; border-radius:7px }
+button.demo-trigger:hover { border-color:var(--accent) }
+.block h4 .demo-trigger, .src+.demo-trigger { margin-left:8px }
+.stop-tools .demo-trigger,.explain-lab .demo-trigger { border-color:var(--border); background:var(--bg); font-size:14px; padding:5px 10px }
+.explain-lab { gap:16px }
+.see-example { gap:6px 16px; font-size:14px; margin:10px 0 16px }
+.see-example a { display:inline-flex; align-items:center; gap:6px; text-decoration:none }
+.see-example a:hover { text-decoration:underline }
+.concept-demo { width:min(94vw,1040px); max-height:90dvh; padding:0; margin:auto; background:var(--bg); color:var(--fg);
+  border:1px solid var(--border); border-radius:16px; box-shadow:0 24px 90px #081a3940; overflow:hidden; overscroll-behavior:contain }
+.concept-demo[open] { display:flex; flex-direction:column }
+.concept-demo::backdrop { background:#08173699 }
+body:has(.concept-demo[open]) { overflow:hidden }
+.demo-header { flex:none; flex-wrap:nowrap; padding:12px 18px 12px 24px; border-bottom:1px solid var(--rule) }
+.demo-header h2 { margin:0; padding:0; line-height:1.6; font-size:1.12rem; flex:1; border:0; overflow-wrap:anywhere }
+.demo-header a { font-size:14px; white-space:nowrap }
+.demo-header button { width:36px; height:36px; display:grid; place-items:center; padding:0; color:var(--fg-soft); background:none; border:none }
+.demo-body { min-height:0; padding:18px 24px 24px; line-height:1.8; font-size:16px; overflow-y:auto; overflow-wrap:anywhere; overscroll-behavior:contain }
+.demo-body :is(input,button,select,summary) { scroll-margin-top:12px }
+.demo-note { background:var(--bg-soft); padding:12px 16px; border-radius:10px; margin:0 0 15px }
+.demo-note>p { margin:0; text-indent:2em }
+.demo-line { font-size:14px; gap:8px }
+.demo-line strong { font-size:16px }
+.demo-line>:last-child { margin-left:auto }
+.demo-line button { padding:5px 12px; font-size:14px }
+.demo-body .lab { margin:10px 0 0 }
+.demo-page { width:min(94%,1020px); margin:0 auto; padding:24px 0 }
+.demo-page h1 { margin:18px 0; font-size:1.65rem; line-height:1.5 }
+.demo-page .demo-body { overflow:visible; padding:0 }
+@media(max-width:680px) {
+  .concept-table tr>:last-child { width:67px }
+  .concept-table :is(th,td) { padding:9px 7px; font-size:14px }
+  .concept-table td:last-child { padding-inline:1px }
+  .concept-table .demo-trigger { padding-inline:5px; font-size:13px }
+  .concept-table .demo-trigger svg { display:none }
+  .demo-body { padding:12px }
+  .demo-header { padding:10px 10px 10px 14px }
+  .demo-header h2 { font-size:1rem }
+  .memory-line { display:block }
+  .memory-line b { display:block }
+  .chapter-nav { gap:8px 13px }
+  .lookup-bar select { flex:1 1 135px }
+  .stop-switch button { flex-basis:80px; font-size:13px }
+}
+@media print {
+  .quick-demos { display:none!important }
+  .chapter-nav, .lookup-bar, .stop-switch, .expand-concepts, .stop-tools, .blind-toggle, .recall-status, .term-index, .demo-trigger, .see-example, .concept-table tr>:last-child { display:none!important }
+  .recall.concept-table { table-layout:auto; overflow:visible; font-size:9.5pt }
+  .recall.concept-table :is(th,td) { font-size:9.5pt; padding:5px }
+  .concept-question::details-content { display:block; content-visibility:visible }
+  .chapter-recall, .workshop, .recall.concept-table { break-inside:auto }
+  .stop-detail, .concept-table tr { break-inside:avoid }
+}

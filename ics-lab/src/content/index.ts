@@ -8,6 +8,7 @@
  */
 
 import tocJson from './manifest/textbook-toc.json';
+import { loadConcepts, loadGuide } from './guides';
 import configJson from './manifest/publish-config.json';
 import {
   resolveManifest,
@@ -67,7 +68,9 @@ export async function loadUnit(unitId: string): Promise<Unit | null> {
   if (cached) return cached;
   const loader = unitLoaders[`./units/${unitId}.ts`];
   if (!loader) return null;
-  const mod = await loader();
+  const [mod, guide, concepts] = await Promise.all([
+    loader(), loadGuide(meta.chapter, meta.bookNumber), loadConcepts(meta.chapter, meta.bookNumber),
+  ]);
   const content = mod.default;
   if (content.unitId !== unitId) {
     throw new Error(`单元文件与 unitId 不一致：文件 ${unitId}.ts 声明的是 ${content.unitId}`);
@@ -78,6 +81,8 @@ export async function loadUnit(unitId: string): Promise<Unit | null> {
     status: 'published',
     hasContent: true,
     content,
+    guide,
+    concepts,
     labs,
     exercises,
     cards,

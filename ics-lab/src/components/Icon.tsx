@@ -1,5 +1,6 @@
 // Shared 24px stroke grid. Decorative SVGs inherit the control's text color.
 const paths = {
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   sheet: 'M3 4h18v16H3ZM3 9h18M3 14.5h18M9 9v11',
   external: 'M13 4h7v7m0-7L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   minus: 'M5 12h14',

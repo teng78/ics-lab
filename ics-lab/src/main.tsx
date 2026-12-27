@@ -6,6 +6,9 @@ import './styles/reader.css';
 import './styles/home.css';
 import './styles/examples.css';
 import './styles/sheets.css';
+import './styles/guides.css';
+import './styles/concepts.css';
+import './styles/visuals.css';
 import { App } from './App';
 
 const root = document.getElementById('root');

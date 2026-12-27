@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { manifest } from '../content';
 import { Rail, RailShortcuts } from '../components/Rail';
 import { useAllUnits } from '../components/useUnit';
+import { CrossChapterTrail } from '../components/CrossChapterTrail';
 
 interface ChapterEdge {
   from: number;
@@ -9,7 +10,7 @@ interface ChapterEdge {
   count: number;
 }
 
-export function GraphPage() {
+export function GraphPage({query}: {query: Record<string,string>}) {
   const { units, loading, error } = useAllUnits();
 
   const edges = useMemo(() => {
@@ -36,6 +37,8 @@ export function GraphPage() {
     <div className="page">
       <div className="page__main graph">
         <h1>知识关系图</h1>
+        <CrossChapterTrail query={query}/>
+        <h2>章节先修关系</h2>
         <p className="graph__lead">选一章，看看需要先复习哪些内容，以及哪些章节会继续用到它。</p>
         {loading && <p>正在整理各章的先修关系…</p>}
         {error && <p role="alert">关系图加载失败，请刷新后重试。</p>}

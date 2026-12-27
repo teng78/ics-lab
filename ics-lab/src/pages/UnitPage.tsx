@@ -4,6 +4,7 @@ import { RichText } from '../components/Math';
 import { useEffect, useState } from 'react';
 import { manifest, unitNeighbours } from '../content';
 import { BlockRenderer } from '../components/BlockRenderer';
+import { UnitExplanation } from '../components/UnitExplanation';
 import { Rail, RailShortcuts } from '../components/Rail';
 import { useUnit } from '../components/useUnit';
 import {
@@ -128,6 +129,7 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
             <button type="button" onClick={() => toggleBookmark(unitId)}>
               {bookmarked ? '取消书签' : '加书签'}
             </button>
+            {unit.guide && <a href={'#/chapter/' + meta.chapter + '?a=summary'}>本章速记表</a>}
             {prev && <a href={`#/unit/${prev}`}>上一单元</a>}
             {next && <a href={`#/unit/${next}`}>下一单元</a>}
           </div>
@@ -140,7 +142,9 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
           </p>
         )}
 
-        <BlockRenderer blocks={unit.content.blocks} unitId={unitId} replay={replay} />
+        <BlockRenderer blocks={unit.content.blocks} unitId={unitId} replay={replay} demoUnit={unit}
+          expandFocus={query.a === 'section-1'}
+          afterFocus={unit.guide && <UnitExplanation guide={unit.guide} unit={unit}/>}/>
 
         <section className="unit__notes" id="notes">
           <h3><label htmlFor="unit-note">我的笔记</label></h3>

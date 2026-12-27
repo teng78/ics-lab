@@ -1,5 +1,6 @@
 import { blockAnchor, blockNames } from './anchors';
 import { featuredExamples } from './examples';
+import { guideId, guideText } from './guides';
 import { sheets, findSheetLines, normalizeSheetText } from './sheets';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
@@ -9,7 +10,7 @@ import { sheets, findSheetLines, normalizeSheetText } from './sheets';
 import type { Block, Card, Exercise, Paper, Unit } from './types';
 
 export interface SearchHit {
-  kind: 'unit' | 'block' | 'exercise' | 'card' | 'term' | 'paper' | 'question' | 'example' | 'sheet';
+  kind: 'unit' | 'block' | 'concept' | 'exercise' | 'card' | 'term' | 'paper' | 'question' | 'example' | 'sheet';
   title: string;
   href: string;
   snippet: string;
@@ -144,9 +145,22 @@ export function searchUnits(units: Unit[], needle: string): SearchHit[] {
   for (const unit of units) {
     const href = `#/unit/${unit.unitId}`;
     const head = `${unit.bookNumber} ${unit.title}`;
+    for (const [id, concept] of Object.entries(unit.concepts ?? {})) {
+      const text = [concept.label, concept.brief, concept.ask, concept.why].join(' ');
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(hit('concept', `${head} · ${concept.label}`,
+          `#/chapter/${unit.chapter}?a=summary&entry=${encodeURIComponent(unit.unitId + '/' + id)}`, text, q));
+      }
+    }
     if (head.toLowerCase().includes(lower)) hits.push(hit('unit', head, href, unit.content.opening, q));
     if (unit.content.opening.toLowerCase().includes(lower)) {
       hits.push(hit('unit', `${head} · 开场`, href, unit.content.opening, q));
+    }
+    if (unit.guide) {
+      const text = guideText(unit.guide);
+      if (text.toLowerCase().includes(lower)) {
+        hits.push(hit('block', `${head} · 类比与速记`, href + '?a=' + guideId, text, q));
+      }
     }
     for (const [index, block] of unit.content.blocks.entries()) {
       if (block.kind === 'exercise' || block.kind === 'cards') continue;

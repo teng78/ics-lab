@@ -1,0 +1,93 @@
+/* 讲义补充与自测。纸面展示所有推导，包括读者选择暂时遮住的部分。 */
+.focus-toggle, .recall-head button, .recall-reveal {
+  color:var(--accent); border:none; background:none; font-size:14px; min-height:32px; padding:3px 6px;
+}
+.focus-toggle { margin:5px 10px 0 12px; padding-inline:8px }
+.explain {
+  border:1px solid var(--border); border-radius:13px; padding:20px 24px 17px;
+  margin:22px 0 30px; overflow-wrap:anywhere; line-height:1.8; break-inside:auto;
+}
+.explain-kicker, .explain-kicker>span:first-child, .recall-head, .explain-lab {
+  display:flex; align-items:center; gap:8px; color:var(--accent);
+}
+.explain-kicker, .recall-head { justify-content:space-between }
+.explain-kicker, .explain-lab { font-size:14px; font-weight:600 }
+.explain-kicker .src { margin:0; font-weight:400 }
+.page__main .explain h2 { margin:7px 0; font-size:1.2rem; line-height:1.55; padding:0; border:0 }
+.explain p, .workshop p, .thread p, .chapter-recall p { text-indent:2em; margin:.6em 0 }
+.thread-link,.thread-link>span,.thread-picker,.thread-stops,.thread-next,.thread-next a {
+  display:flex; align-items:center; flex-wrap:wrap; gap:7px;
+}
+a.thread-link { margin:15px 0; text-decoration:none; font-size:14px; line-height:1.6; column-gap:10px }
+a.thread-link span { color:var(--fg-soft); font-weight:600 }
+.thread { border:1px solid var(--border); border-radius:14px; margin:20px 0 32px; padding:18px 21px; line-height:1.8; overflow-wrap:anywhere }
+.thread-picker { margin:12px 0 16px; gap:4px 5px }
+.thread-picker a { padding:5px 10px; background:var(--bg-soft); color:var(--fg-soft); font-size:14px; border-radius:7px; text-decoration:none }
+.thread-picker a[aria-current] { color:var(--bg); background:var(--accent); font-weight:600 }
+.graph .thread h2 { margin:0; border:0; padding:0; font-size:1.24rem }
+.thread-stops { align-items:stretch; gap:7px 3px; margin:12px 0 }
+.thread-stops a { flex:1 1 78px; display:flex; flex-direction:column; gap:4px; text-decoration:none;
+  text-align:center; align-items:center; font-size:14px; line-height:1.55; color:var(--fg-soft);
+  padding:7px 1px; border-radius:8px; position:relative; isolation:isolate }
+.thread-stops a small { display:grid; font:600 14px var(--mono); place-items:center; width:27px; height:27px;
+  background:var(--bg); border:1px solid var(--border); border-radius:50% }
+.thread-stops a::before { content:''; position:absolute; top:20px; left:-2px; right:-2px; height:1px; background:var(--border); z-index:-1 }
+.thread-stops a:first-child::before { left:50% }
+.thread-stops a:last-child::before { right:50% }
+.thread-stops a span { font-size:12px }
+.thread-stops a:is(:hover,[aria-current]) { color:var(--accent); background:var(--tint) }
+.thread-stops a[aria-current] small { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+.thread-focus { border-radius:11px; background:var(--bg-soft); padding:16px 18px }
+.thread-focus>div:first-child { color:var(--accent); font-size:14px; font-weight:600 }
+.graph .thread-focus h3 { font-size:1.12rem; line-height:1.5; margin:4px 0; padding:0 }
+.thread-next { gap:8px 18px; justify-content:flex-end; margin-top:16px; font-size:14px }
+.thread-next strong { flex:1 1 210px; font-size:15px }
+.thread-next a { text-decoration:none }
+.thread-next a.primary { border-radius:8px; padding:6px 11px; color:var(--bg); background:var(--accent) }
+.recall {
+  border:1px solid var(--border); border-radius:9px; border-spacing:0; border-collapse:separate;
+  width:100%; margin:16px 0 14px; overflow:hidden; table-layout:fixed; font-size:.94rem; text-align:left;
+}
+.recall caption { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.recall :is(th,td) { padding:9px 13px; line-height:1.68; border:none; vertical-align:middle; overflow-wrap:anywhere; text-align:left }
+.recall tr > :first-child { width:28%; border-right:1px solid var(--rule) }
+.recall thead th { background:var(--bg-soft); color:var(--fg); font-size:.91rem; padding-block:5px }
+.recall tbody :is(th,td) { border-top:1px solid var(--rule) }
+.recall tbody th { font-weight:600; color:var(--fg) }
+.recall-head { color:var(--fg); flex-wrap:wrap }
+.recall-head button { font-weight:500 }
+.recall-reveal { display:block; width:100%; background:var(--tint); border:1px dashed var(--border) }
+.try-change { background:color-mix(in srgb,var(--ok) 6%,var(--bg)); border-radius:10px; margin-top:12px }
+.try-change>button { display:flex; align-items:baseline; width:100%; text-align:left; color:var(--fg); gap:10px; white-space:normal;
+  font:inherit; font-size:.94rem; line-height:1.7; background:none; border:none; padding:12px 14px }
+.try-change>button>span { flex:1 }
+.try-change>button :is(b,strong) { white-space:nowrap; font-size:14px; color:var(--ok) }
+.try-change strong svg, .explain-link svg { vertical-align:middle }
+.try-change p { padding:0 15px 14px; margin:0; font-size:.95rem }
+.explain-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0 14px; }
+.explain-link { display:flex; flex-direction:column; gap:3px; color:var(--fg-soft); line-height:1.65; font-size:14px; text-decoration:none }
+.explain-link strong { color:var(--accent); font-weight:600; font-size:15px }
+.explain-link>span:first-child { font-size:13px; font-weight:600 }
+.explain-link+.explain-link { border-left:1px solid var(--border); padding-left:18px }
+.explain-link:hover { color:var(--fg); text-decoration:none }
+.explain-link:hover strong { text-decoration:underline }
+.explain-lab { padding-top:12px; border-top:1px solid var(--rule); font-weight:500; text-decoration:none }
+@media screen {
+  .focus-preview>li:nth-child(n+3), .covered { display:none }
+}
+@media (max-width:680px) {
+  .explain { padding:16px }
+  .explain-pair { grid-template-columns:1fr }
+  .explain-link+.explain-link { border:0; border-top:1px solid var(--rule); padding:11px 0 0 }
+  .try-change>button { display:grid; grid-template-columns:1fr auto; gap:4px }
+  .try-change>button>span { grid-column:span 2; grid-row:2 }
+  .recall :is(th,td) { padding:7px 9px }
+  .recall tr > :first-child { width:31% }
+}
+@media print {
+  .thread-next a, .thread-link, .thread-picker { display:none!important }
+  .focus-toggle, .recall button, .explain-lab, .try-change>button strong { display:none!important }
+  .try-change>button { display:flex!important }
+  .explain { padding:10px 12px }
+  .explain-pair, .try-change, .recall tr { break-inside:avoid }
+}

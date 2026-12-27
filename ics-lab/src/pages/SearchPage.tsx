@@ -5,6 +5,7 @@ import { useAllUnits } from '../components/useUnit';
 import { usePapers } from '../components/usePapers';
 
 const KIND_LABEL: Record<SearchHit['kind'],string> = {
+  concept:'概念速记',
   unit:'单元', block:'正文', exercise:'练习', card:'复习卡', term:'术语', paper:'试卷', question:'真题', example:'例题精选', sheet:'速查表',
 };
 type Scope = 'all' | 'units' | 'papers';
@@ -33,7 +34,11 @@ export function SearchPage({params}: {params:Record<string,string>}) {
     const out: SearchHit[] = scope === 'all' ? [...searchExamples(needle), ...searchSheets(needle)] : [];
     if (scope !== 'papers') out.push(...searchUnits(units, needle));
     if (scope !== 'units') out.push(...searchPapers(papers, needle));
-    const rank = (h:SearchHit) => ['unit', 'paper', 'example', 'sheet'].includes(h.kind) ? 0 : h.kind === 'term' ? 1 : 2;
+    const rank = (h:SearchHit) => {
+      if (['unit', 'paper', 'example', 'sheet'].includes(h.kind)) return 0;
+      if (h.kind === 'concept') return 1;
+      return h.kind === 'term' ? 2 : 3;
+    };
     return out.sort((a,b) => rank(a) - rank(b));
   }, [units, papers, needle, scope]);
   function change(q: string, s: Scope) {

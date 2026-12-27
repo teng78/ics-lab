@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { StandaloneDemo } from './components/ConceptDemo';
 import { Header, Sidebar, useCompactLayout } from './components/Sidebar';
 import { manifest, unitNeighbours } from './content';
 import { getProgress, getSettings, markRead, toggleBookmark, useStoreVersion } from './data/learning';
@@ -22,6 +23,7 @@ import { navigate, useRoute } from './routes';
 
 export function App() {
   const route = useRoute();
+  const standalone = route.query.view === 'demo' && route.segments[0] === 'unit';
   const compact = useCompactLayout(930);
   const [ready, setReady] = useState(false);
   useStoreVersion();
@@ -50,7 +52,7 @@ export function App() {
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
         return;
       }
-      if (!ready || event.isComposing || document.querySelector('dialog[open]')) return;
+      if (standalone || !ready || event.isComposing || document.querySelector('dialog[open]')) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const key = event.key;
       if (key === '/') {
@@ -79,18 +81,22 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [unitId, route.path, ready]);
+  }, [unitId, route.path, ready, standalone]);
 
   const [first, second] = route.segments;
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || standalone) return;
     const title = document.querySelector('main h1')?.textContent;
     const unit = unitId && manifest.unitById[unitId];
     document.title = (unit ? unit.bookNumber + ' ' + unit.title : title || '计算机系统') + ' · ICS Lab';
-  }, [ready, route.path, unitId]);
+  }, [ready, route.path, unitId, standalone]);
   let page: JSX.Element;
+  if (first === 'unit' && second && manifest.unitById[second]?.hasContent && route.query.view === 'demo') {
+    return <StandaloneDemo key={second + (route.query.d ?? '')} unitId={second} definition={route.query.d} panel={route.query.panel}/>;
+  }
   if (route.segments.length === 0) page = <HomePage />;
-  else if (first === 'chapter' && second) page = <ChapterPage key={second} chapterNumber={Number.parseInt(second, 10)} />;
+  else if (first === 'chapter' && second) page = <ChapterPage key={second}
+    chapterNumber={Number.parseInt(second, 10)} query={route.query}/>;
   else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;
   else if (first === 'examples' && !second) page = <ExamplesPage />;
   else if (first === 'sheets') page = <SheetsPage key={second + ':' + (route.query.q ?? '')} id={second} query={route.query.q} />;
@@ -101,7 +107,7 @@ export function App() {
   else if (first === 'wrong') page = <WrongBookPage />;
   else if (first === 'notes') page = <NotesPage />;
   else if (first === 'bookmarks') page = <BookmarksPage />;
-  else if (first === 'graph') page = <GraphPage />;
+  else if (first === 'graph') page = <GraphPage query={route.query} />;
   else if (first === 'search') page = <SearchPage params={route.query} />;
   else if (first === 'backup') page = <BackupPage />;
   else if (first === 'mock') page = <MockExamPage />;
@@ -119,9 +125,9 @@ export function App() {
 
   return (
     <>
-      <Header path={route.path} />
+      <Header path={route.path} anchor={route.query.a} />
       <div className={first ? 'app' : 'app app--home'}>
-        {first && !compact && <Sidebar key={route.path} path={route.path} />}
+        {first && !compact && <Sidebar key={route.path} path={route.path} anchor={route.query.a} />}
         <main className="app__body">
           {!ready && <p className="app__loading">正在读取本机学习记录…</p>}
           {ready && !store.isPersistent && <p role="alert" className="save-warning">

@@ -40,6 +40,18 @@
 
 可用的 block kind：`p` / `list` / `heading` / `formula` / `code`（可带 `note`）/ `table` / `figure`（独立成块的重绘图）/ `callout` / `definition` / `theorem` / `algorithm` / `example` / `errata` / `examFocus` / `lab` / `exercise` / `cards` / `cheatsheet`。图也可以挂在 `definition` / `theorem` / `example` 的 `figure` 字段上。
 
+### 章节提要、单元讲解和互动速记
+
+每次扩充课程时，同步补充以下文件。补充例子写明前提，题表和教学假设分开标注。
+
+1. `src/content/guides/overview.ts` 以章为单位，写出一个统领问题、概述和一句话速记。每节在 `stops` 中选一个已发布的单元作为入口，按教材目录排序。
+2. `src/content/guides/chN.ts` 按教材编号提供 `UnitGuide`。用一个场景解释难点，再给出条件和推理、变式和答案，最后用 `near` 和 `far` 各连接一个同章单元与另一个章节的单元。链接旁要写明为什么接着看它。
+3. `src/content/guides/concepts/chN.ts` 按教材编号和原讲义的定义 ID 排列。每条概念提供简称、解释、具体问题和答案。若由同一条定义拆出多个补充问题，新增 ID 并用 `sourceId` 指回原定义。搜索和正文会共用这份内容。
+4. 原有实验由 `LabHost` 加载。在 `src/components/visuals/` 可补充专门的交互图解，把名称和组件注册到 `index.ts` 的单元映射。`visualsFor` 可按定义指定打开哪一幅图，章节快捷入口自动去重。站内的「单独打开」链接记录单元、概念和面板，临时输入不会写入网址。
+5. `src/content/guides/trails.ts` 的每步指向一个已有单元，写明操作、结果、原因和引出下一步的问题。当前示例可从 `#/graph?path=read&step=4` 进入。
+
+`npm run validate` 会执行 `tests/guides.test.ts` 并生成 `dist/ics-guide.html`。单独重建离线版用 `npm run build:guide`。离线版内嵌提要、速记、定义、实验及图解，完整讲义和两道独立例题通过联网链接打开。浏览器回归位于 `tests/e2e/guides.spec.ts` 和 `tests/e2e/visuals.spec.ts`。
+
 ## 2. 加一套往年卷
 
 1. 新建 `src/content/papers/data/<paperId>.ts`，默认导出 `Paper`。

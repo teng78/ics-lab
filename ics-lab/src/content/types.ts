@@ -456,6 +456,8 @@ export interface ManifestUnit {
 
 export interface Unit extends ManifestUnit {
   content: UnitContent;
+  guide?: import('./guides/types').UnitGuide;
+  concepts?: Record<string, import('./guides/types').Concept>;
   labs: LabSpec[];
   exercises: Exercise[];
   cards: Card[];

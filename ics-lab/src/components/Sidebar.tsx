@@ -27,7 +27,8 @@ export function UnitLinks({ ids, path }: { ids: string[]; path?: string }) {
   </ul>;
 }
 
-export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: boolean }) {
+interface LocationProps { path: string; anchor?: string }
+export function Sidebar({ path, anchor, inDrawer = false }: LocationProps & { inDrawer?: boolean }) {
   const chapter = path.startsWith('/unit/') ? manifest.unitById[path.split('/')[2]]?.chapter
     : path.startsWith('/chapter/') ? Number(path.split('/')[2]) : null;
   const nav = useRef<HTMLElement>(null);
@@ -39,10 +40,11 @@ export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: b
     const frame = pane.getBoundingClientRect();
     if (box.top < frame.top || box.bottom > frame.bottom)
       pane.scrollTop += box.top - frame.top - frame.height * .36;
-  }, [path]);
+  }, [path, anchor]);
+  const currentPath = path.startsWith('/chapter/') && anchor === 'summary' ? path + '?a=summary' : path;
   const link = (id: string, title: string, icon?: IconName) =>
     <a className="side-link" key={id} href={'#/' + id}
-       aria-current={path === '/' + id || path.startsWith('/' + id + '/') ? 'page' : undefined}>
+       aria-current={currentPath === '/' + id || currentPath.startsWith('/' + id + '/') ? 'page' : undefined}>
       {icon && <Icon name={icon} size={16}/>}{title}
     </a>;
   return <nav className="sidebar" aria-label="站点目录" ref={nav}>
@@ -52,6 +54,7 @@ export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: b
       <details key={ch.id} open={chapter === ch.number}>
         <summary><Icon name="right" size={14}/>{ch.number}. {ch.title}</summary>
         {link('chapter/' + ch.number, '章节概览与复习')}
+        {link('chapter/' + ch.number + '?a=summary', '概念速记与演示')}
         <UnitLinks ids={ch.unitIds} path={path}/>
       </details>
     )}
@@ -65,7 +68,7 @@ export function Sidebar({ path, inDrawer = false }: { path: string; inDrawer?: b
   </nav>;
 }
 
-export function Header({ path }: { path: string }) {
+export function Header({ path, anchor }: LocationProps) {
   const settings = getSettings();
   const drawer = useRef<HTMLDialogElement>(null);
   const options = useRef<HTMLDivElement>(null);
@@ -73,7 +76,7 @@ export function Header({ path }: { path: string }) {
   useEffect(() => {
     setShow(false);
     drawer.current?.close();
-  }, [path]);
+  }, [path, anchor]);
   useEffect(() => {
     const outside = (e: Event) => {
       if (!options.current?.contains(e.target as Node)) setShow(false);
@@ -131,7 +134,7 @@ export function Header({ path }: { path: string }) {
       <div className="drawer-head"><strong>ICS Lab</strong>
         <button type="button" className="icon-btn" aria-label="关闭目录" onClick={() => drawer.current?.close()}><Icon name="close"/></button>
       </div>
-      {open && <Sidebar path={path} inDrawer/>}
+      {open && <Sidebar path={path} anchor={anchor} inDrawer/>}
     </dialog>
   </header>;
 }

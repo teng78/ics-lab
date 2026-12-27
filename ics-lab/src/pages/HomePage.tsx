@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadReview } from '../content/reviews';
-import { manifest, UNIT_TOTAL } from '../content';
+import { loadUnit, manifest, type Unit, UNIT_TOTAL } from '../content';
+import { ChapterGlossary, ChapterIntro } from '../components/ChapterGuide';
 import { BlockRenderer } from '../components/BlockRenderer';
 import { Rail, RailShortcuts } from '../components/Rail';
 import { paperIds } from '../content/papers';
@@ -9,8 +10,10 @@ import { Icon, type IconName } from '../components/Icon';
 import { studyTools, UnitLinks } from '../components/Sidebar';
 import { featuredExamples } from '../content/examples';
 import { sheets } from '../content/sheets';
+import { trails, trailHref } from '../content/guides/trails';
 
 const chapterIcons: IconName[] = ['cpu', 'binary', 'terminal', 'code', 'link', 'layers', 'disk', 'flow', 'io'];
+const offlineGuide = import.meta.env.DEV ? 'https://teng78.github.io/ics-lab/ics-guide.html' : './ics-guide.html';
 
 export function HomePage() {
   useStoreVersion();
@@ -84,6 +87,12 @@ export function HomePage() {
         </section>
         <section className="tool-list">
           <h2>复习工具</h2>
+          <a href={trailHref('hello')}>
+            <Icon name="flow" size={19}/>跨章串讲<small>{trails.length} 条路线</small><Icon name="right" size={15}/>
+          </a>
+          <a href={offlineGuide} download="ICS-九章互动速记.html">
+            <Icon name="download" size={19}/>九章互动速记<small>离线 HTML</small><Icon name="right" size={15}/>
+          </a>
           <a href="#/examples">
             <Icon name="layers" size={19}/>例题精选<small>{featuredExamples.length} 道互动例题</small><Icon name="right" size={15}/>
           </a>
@@ -99,26 +108,41 @@ export function HomePage() {
   </div>;
 }
 
-export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
+export function ChapterPage({ chapterNumber, query }: { chapterNumber: number; query: Record<string, string> }) {
   useStoreVersion();
   const chapter = manifest.chapters.find((c) => c.number === chapterNumber);
+  const [units, setUnits] = useState<Unit[]>([]);
+  const [unitError, setUnitError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [review, setReview] = useState<Awaited<ReturnType<typeof loadReview>>>(null);
 
   useEffect(() => {
     let alive = true;
-    loadReview(chapterNumber)
+    const unitLoad = Promise.all((chapter?.unitIds ?? []).map(loadUnit))
+      .then(list => { if (alive) setUnits(list.filter((u): u is Unit => u !== null)); })
+      .catch(() => { if (alive) setUnitError(true); });
+    const reviewLoad = loadReview(chapterNumber)
       .then((loaded) => {
         if (alive) setReview(loaded);
       })
       .catch(() => {
         if (alive) setReview(null);
-      })
+      });
+    void Promise.all([unitLoad, reviewLoad])
       .finally(() => { if (alive) setLoading(false); });
     return () => {
       alive = false;
     };
-  }, [chapterNumber]);
+  }, [chapterNumber, chapter]);
+
+  const anchor = query.a;
+  useEffect(() => {
+    if (loading || !anchor) return;
+    document.getElementById(anchor)?.scrollIntoView({block:'start'});
+  }, [anchor, query.entry, loading]);
+  const sectionLink = (id: string, title: string) =>
+    <a href={'#/chapter/' + chapterNumber + '?a=' + id} aria-current={anchor === id ? 'location' : undefined}
+      onClick={() => { if (anchor === id) document.getElementById(id)?.scrollIntoView(); }}>{title}</a>;
 
   if (!chapter) {
     return (
@@ -155,13 +179,23 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
           {chapter.exercisePages.length > 0 ? ` · 习题 p${chapter.exercisePages.join('、')}` : ''}
         </p>
 
+        <nav className="chapter-nav" aria-label="章内跳转">
+          {sectionLink('overview', '本章讲什么')}
+          {sectionLink('summary', '概念速记')}
+          {sectionLink('chapter-units', '章节目录')}
+          {sectionLink('rev-' + chapterNumber + '-summary', '章末复习')}
+          <a href={offlineGuide} download="ICS-九章互动速记.html">下载九章离线版</a>
+        </nav>
+        <ChapterIntro chapter={chapter} units={units}/>
         {examples.length > 0 && <section className="chapter-examples">
           <a href="#/examples"><Icon name="layers" size={17}/>例题精选</a>
           {examples.map(example => <a href={example.href} key={example.href}>
             第 {example.exercise} 题 · {example.title}<Icon name="arrow" size={16}/>
           </a>)}
         </section>}
-        <section className="chapter__sections">
+        {unitError && <p role="alert">本章概念和实验加载失败，请刷新重试。</p>}
+        {!!units.length && <ChapterGlossary key={query.entry ?? 'all'} units={units} chapter={chapter} entry={query.entry}/>}
+        <section className="chapter__sections" id="chapter-units">
           <h2>本章内容</h2>
           {chapter.sections.map((section) => {
             const children = unitsByParent.get(section.id) ?? [];
@@ -221,6 +255,10 @@ export function ChapterPage({ chapterNumber }: { chapterNumber: number }) {
         <section className="rail__box">
           <h3>跳转</h3>
           <ul>
+            <li>{sectionLink('overview', '本章讲什么')}</li>
+            <li>{sectionLink('summary', '概念速记与演示')}</li>
+            <li>{sectionLink('chapter-units', '章节目录')}</li>
+            <li>{sectionLink('rev-' + chapterNumber + '-summary', '章末复习')}</li>
             {chapter.number > 1 && <li><a href={`#/chapter/${chapter.number - 1}`}>上一章</a></li>}
             {chapter.number < manifest.chapters.length && <li><a href={`#/chapter/${chapter.number + 1}`}>下一章</a></li>}
             <li>

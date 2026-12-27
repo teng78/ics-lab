@@ -1,0 +1,31 @@
+.portable { width:min(94%,1270px); margin:auto; padding-bottom:90px }
+.portable>header { display:flex; gap:12px 21px; align-items:center; flex-wrap:wrap; margin-bottom:24px;
+  padding:15px 0; border-bottom:1px solid var(--border) }
+.portable>header .brand { text-decoration:none; color:var(--accent) }
+.portable>header b { margin-right:auto }
+.portable>header a:not(.brand), .portable>header button { font-size:14px; text-decoration:none }
+.portable-columns { display:grid; grid-template-columns:255px minmax(0,1fr); gap:48px; align-items:start }
+.portable-columns>nav { position:sticky; top:14px; max-height:calc(100vh - 30px); overflow:auto;
+  display:grid; gap:5px; padding-right:18px; border-right:1px solid var(--border); font-size:15px; line-height:1.65 }
+.portable-columns>nav label { font-size:14px; color:var(--fg-soft); font-weight:600; display:grid; gap:6px; margin:5px 3px 12px }
+.portable-columns>nav input[type=search] { padding:9px 10px; font-size:14px; width:100%; min-width:0; border-radius:8px; color:var(--fg); border:1px solid var(--border); background:var(--bg) }
+.portable-columns>nav a { text-decoration:none; color:var(--fg); padding:7px 11px; border-radius:8px; overflow-wrap:anywhere }
+.portable-columns>nav a:is([aria-current],:hover) { color:var(--accent); background:var(--tint) }
+.portable-columns>nav small { color:var(--fg-soft); border-top:1px solid var(--rule); margin-top:12px; padding-top:12px; font-size:14px }
+.portable .page__main { margin:0; padding:0; max-width:100% }
+.portable h1 { font-size:1.7rem; margin:0; line-height:1.6 }
+.portable h2 { margin-top:20px }
+.portable .portable-row { display:flex; gap:12px; padding:12px 2px; border-bottom:1px solid var(--rule); justify-content:space-between }
+.portable .portable-row a { text-decoration:none; color:var(--fg) }
+.portable .portable-row a:hover { color:var(--accent) }
+.portable .portable-unit h1 { margin-top:16px }
+.portable .portable-unit>section { margin-bottom:24px }
+.portable [id] { scroll-margin-top:12px }
+@media(max-width:900px) {
+  .portable-columns { grid-template-columns:1fr; gap:25px }
+  .portable-columns>nav { position:static; max-height:230px; border-right:none; border-bottom:1px solid var(--border); padding-bottom:12px }
+}
+@media print {
+  .portable-columns { display:block }
+  .portable-columns>nav, .portable>header,.portable .portable-row button { display:none!important }
+}
