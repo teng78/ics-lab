@@ -1,5 +1,15 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 九章讲解、互动速记和跨章串讲
+
+应用提交 `62c8606`，Pages 版本 `2662109`。[第 7 章速记](https://teng78.github.io/ics-lab/#/chapter/7?a=summary)可直接试装入 DS、二级分页、ASID、读 short 和 Cache 索引。其他章节也可以从左侧「概念速记与演示」进入，或从讲义定义旁的「看演示」进入。
+
+- 9 章的 36 节各有串讲入口，125 个单元各有情境、速记表、一道变式及同章和跨章去向。共 376 行推理、250 条对照和应用链接。路径放在 `ics-lab/src/content/guides/`，教学补充与原教材分开标注。
+- 按 419 个定义编写 425 条速记和配套问题，其中 6 条补充概念回到 7.1.3 的分段定义。速记可按节筛选、遮住解释、逐条核对或跳回定义。搜索可直接定位条目。
+- 40 个新图解与 128 个原有实验共用弹窗和独立链接。选择参数仅在当前演示中生效。「单独打开」保留概念和所选面板，按初始条件开始。5 条[跨章串讲](https://teng78.github.io/ics-lab/#/graph?path=read&step=1)共 33 步。
+- `npm run build` 同时生成 [ics-guide.html](https://teng78.github.io/ics-lab/ics-guide.html)。首页和章页都能下载，断网可打开提要、速记、讲解、串讲、图解和实验。完整讲义与两道独立例题的外链需联网。原有例题、三份速查表和学习记录的存储方式不变。
+- 测试见 `ics-lab/docs/test-results.md`，内容维护方法见 `ics-lab/ADD-CONTENT.md`。
+
 ## 2026-12-27 例题精选 · 第 7 章习题 6 和分段机制
 
 [CPU 的门禁卡](https://teng78.github.io/ics-lab/examples/segment-pass.html)排在「内存图书馆」之后。可从[例题精选](https://teng78.github.io/ics-lab/#/examples)、第 7 章概览和站内搜索打开。例题本身、插图、样式和计算逻辑都在 `ics-lab/public/examples/segment-pass.html` 中，列表另用同名 WebP 封面。
