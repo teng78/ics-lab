@@ -2,7 +2,8 @@
 export interface FeaturedExample {
   title: string;
   chapter: number;
-  exercise: number;
+  /** null 表示本站自编示例，避免误用列表序号作为教材习题号。 */
+  exercise: number | null;
   question: string;
   description: string;
   keywords: string[];
@@ -67,5 +68,28 @@ export const featuredExamples: FeaturedExample[] = [
       },
     ],
     related: ['u-7-1-3', 'u-7-2-3', 'u-7-3-2', 'u-7-4'],
+  },
+  {
+    title: 'main 调用 func',
+    chapter: 4,
+    exercise: null,
+    question: '同一条指令 ret，为什么两次返回的地址不同？',
+    description: 'main 把 5 传给 func，得到 8，最后算出 9。对照 C++ 和 25 条 IA-32 指令，逐步看两层栈帧怎样建立和撤销。',
+    keywords: ['例题03', '例题3', '第三题', '第3题', '第4章', '函数调用', '过程调用', '栈帧动画', 'IA-32', '栈指针', '压栈', '出栈'],
+    cover: './examples/stack-frame.webp',
+    coverAlt: '小机器人将橙色的 func 托盘放到蓝色的 main 托盘上。',
+    href: './examples/stack-frame.html',
+    filename: 'main调用func-栈帧动画.html',
+    sections: [
+      { id: 'trace', title: '栈帧动画', hint: '逐条执行，在两次 leave 和 ret 之间定格。',
+        aliases: ['栈帧', 'EBP', 'ESP', 'EIP', '函数栈帧', 'push ebp', 'mov ebp, esp', 'sub esp, 16', 'call', 'leave', 'ret', 'pop ebp'] },
+      { id: 'code', title: 'C++ 与汇编', hint: '点一行源码，找到对应的 Intel 和 AT&T 指令。',
+        aliases: ['main.cpp', 'CPP', 'func(int)', 'main 调用 func', 'AT&T', 'Intel', '汇编代码'] },
+      { id: 'frames', title: '寄存器对照', hint: '比较两个帧基址和栈上的两份返回地址。',
+        aliases: ['[ebp+8]', '栈顶', '帧指针', '局部变量', '返回值', '参数传递', '返回地址', '0x08048515'] },
+      { id: 'quiz', title: '随堂自测', hint: '判断参数在哪一格、谁清理参数、结果往哪传。',
+        aliases: ['cdecl', '调用者清栈', '函数返回'] },
+    ],
+    related: ['u-4-1-1', 'u-4-1-2', 'u-4-1-3', 'u-4-1-5'],
   },
 ];

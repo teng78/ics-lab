@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 例题 03 · main 调用 func
+
+[例题精选](https://teng78.github.io/ics-lab/#/examples)的第三题是第 4 章原创例题 [main 调用 func](https://teng78.github.io/ics-lab/examples/stack-frame.html)。封面中的蓝色 main 有四格，橙色 func 有一格，分别对应两个函数的局部变量。第 4 章、全站搜索和例题列表都能进入，离线 HTML 自带 C++、Intel 和 AT&T 两份汇编及复现用的入口文件。
+
+第 1～3 步和第 24～25 步保留 main 的建帧与返回指令。第 12 步可同时查看两层栈帧，第 14～16 步可分开观察恢复 EBP、返回 main 和清理参数。动画、寄存器对照和自测共用同一条执行顺序，校核方法见[测试记录](ics-lab/docs/test-results.md)。
+
 ## 2026-12-27 全书讲解、教材星标和两个互动附录
 
 当前发布配置为 `full-1-12-papers-v3`。12 章 56 节共 193 个学习单元，含 34 个星标单元、196 个实验、678 条速记、726 道原创练习和 811 张卡。旧版 125 个单元和新版共用一份学习记录。附录 A 和 B 与三份 PDF 一起放在「速查表」。
