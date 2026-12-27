@@ -1,5 +1,12 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 例题精选 · 第 7 章习题 4 的原题
+
+[第 7 章习题 4](https://teng78.github.io/ics-lab/examples/memory-library.html)默认先展示教材原题、四个小问和未标注的图 7.27。可放大图表、收起原题、查看第（4）问的六步推演或核对所有答案。在线页面和下载的 HTML 共用同一个文件。
+
+- 题干和四问按电子版第 1719–1720 页核对。原题区和分步区由同一组题设数据绘制，原始教材和页图仍只在本机保存。
+- 应用提交 `796e448`、`373f8bc`，Pages 提交 `a5398da`。后续编辑 `ics-lab/public/examples/memory-library.html` 时同步核对屏幕和打印两种布局。见[测试记录](./ics-lab/docs/test-results.md)。
+
 ## 2026-12-27 速查表
 
 在课程侧栏的「例题精选」下方和首页的复习工具中新增[速查表](https://teng78.github.io/ics-lab/#/sheets)，收录用户指定的 [IA-32 寄存器位数](https://teng78.github.io/ics-lab/#/sheets/ia32-registers)、[汇编指令开卷手抄版](https://teng78.github.io/ics-lab/#/sheets/assembly)和 [C 语言数据类型](https://teng78.github.io/ics-lab/#/sheets/c-types)三份单页复习资料。
