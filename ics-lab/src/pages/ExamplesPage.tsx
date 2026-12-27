@@ -12,7 +12,7 @@ export function ExamplesPage() {
             <article className="example">
               <div className="example__intro">
                 <a className="example__cover" href={example.href} aria-label={'打开' + example.title}>
-                  <img src={example.cover} width="960" height="458" alt="机器人带着借书单，经过便签、登记册和书架，找到桌上的书。"/>
+                  <img src={example.cover} width="960" height="458" alt={example.coverAlt}/>
                 </a>
                 <div className="example__description">
                   <div className="example__source">

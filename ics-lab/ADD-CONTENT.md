@@ -66,8 +66,8 @@
 ### 独立互动例题
 
 1. 在 `public/examples/` 放一个可离线打开的 HTML 和对应的小尺寸封面。页内的代码、图片和样式随 HTML 一同下载。在线页面用 `../#/examples` 返回列表，本地文件隐藏返回链接。
-2. 在 `src/content/examples.ts` 的 `featuredExamples` 里按展示顺序登记。填写章节和题号、检索词、下载文件名、分步入口和相关讲义。课程导航、章节概览和全站搜索共用这份列表。
-3. 沿用课程站的公开范围，按数据重绘教材图表，保持来源标注。独立例题不计入教材单元进度和往年卷。运行 `npm test` 和 `npm run e2e -- examples.spec.ts`，并从列表下载测试离线交互。
+2. 在 `src/content/examples.ts` 的 `featuredExamples` 里按展示顺序登记。填写章节和题号、检索词、封面说明 `coverAlt`、下载文件名、分步入口和相关讲义。分步入口可用 `aliases` 登记直达术语，如 `段选择符`。课程导航、章节概览和全站搜索共用这份列表。
+3. 沿用课程站的公开范围，按数据重绘教材图表，保持来源标注。独立例题不计入教材单元进度和往年卷。运行 `npm test` 和 `npm run e2e -- examples.spec.ts segment-pass.spec.ts`，并从列表下载测试离线交互。
 
 ### 速查表
 

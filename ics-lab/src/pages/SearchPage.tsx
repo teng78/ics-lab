@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { searchExamples, searchPapers, searchSheets, searchUnits, type SearchHit } from '../content/search';
 import { Rail } from '../components/Rail';
 import { useAllUnits } from '../components/useUnit';
@@ -8,6 +8,8 @@ const KIND_LABEL: Record<SearchHit['kind'],string> = {
   unit:'单元', block:'正文', exercise:'练习', card:'复习卡', term:'术语', paper:'试卷', question:'真题', example:'例题精选', sheet:'速查表',
 };
 type Scope = 'all' | 'units' | 'papers';
+const searchScope = (value: string | undefined): Scope =>
+  value === 'units' || value === 'papers' ? value : 'all';
 
 function Highlight({ text, query }: {text:string; query:string}) {
   const start = text.toLowerCase().indexOf(query.toLowerCase());
@@ -18,8 +20,14 @@ export function SearchPage({params}: {params:Record<string,string>}) {
   const { units, loading: unitsLoading, error:unitError } = useAllUnits();
   const { papers, loading: papersLoading, error:paperError } = usePapers();
   const [query, setQuery] = useState(params.q || '');
-  const [scope, setScope] = useState<Scope>(params.scope === 'units' || params.scope === 'papers' ? params.scope : 'all');
+  const [scope, setScope] = useState<Scope>(searchScope(params.scope));
   const [limit, setLimit] = useState(30);
+  // 同一搜索页的外部链接、前进和后退会更换路由参数。输入框使用 replaceState，不触发 hashchange。
+  useEffect(() => {
+    setQuery(params.q || '');
+    setScope(searchScope(params.scope));
+    setLimit(30);
+  }, [params]);
   const needle = useDeferredValue(query.trim());
   const hits = useMemo(() => {
     const out: SearchHit[] = scope === 'all' ? [...searchExamples(needle), ...searchSheets(needle)] : [];

@@ -124,12 +124,15 @@ export function searchExamples(needle: string): SearchHit[] {
   if (!q) return [];
   return featuredExamples.flatMap(example => {
     const title = `第 ${example.chapter} 章第 ${example.exercise} 题 · ${example.title}`;
-    const summary = `${example.question}。${example.description}`;
+    const summary = example.question + (/[？。]$/.test(example.question) ? '' : '。') + example.description;
     const entries = example.sections.map(s => s.title + ' ' + s.hint);
-    const text = ['例题精选', title, summary, ...example.keywords, ...entries].join(' ');
-    if (!text.toLowerCase().replace(/\s+/g, '').includes(q)) return [];
-    const section = example.sections.find(s => s.title.toLowerCase().includes(q));
-    return [hit('example', title, example.href + (section ? '#' + section.id : ''), summary, q)];
+    const aliases = example.sections.flatMap(s => s.aliases ?? []);
+    const fields = ['例题精选', title, summary, ...example.keywords, ...entries, ...aliases];
+    if (!fields.some(text => text.toLowerCase().replace(/\s+/g, '').includes(q))) return [];
+    const section = example.sections.find(s => s.title.toLowerCase().includes(q)
+      || s.aliases?.some(alias => alias.toLowerCase() === q));
+    const detail = section ? `${section.title} · ${section.hint}` : summary;
+    return [hit('example', title, example.href + (section ? '#' + section.id : ''), detail, q)];
   });
 }
 
