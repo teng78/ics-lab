@@ -39,6 +39,22 @@ test('第 7 章习题 4 先展示完整原题和无标注题图，再进入推�
   await expect(problem).toBeInViewport();
 });
 
+test('从单步演示打印，原题在前，六步解析按编号正序完整显示', async ({ page }) => {
+  await page.goto('/examples/memory-library.html');
+  await page.locator('.dots button').nth(4).click();
+  await page.setViewportSize({width: 704, height: 1032});
+  await page.emulateMedia({media: 'print'});
+  await expect(page.locator('.exercise')).toHaveCSS('break-after', 'page');
+  await expect(page.locator('.exercise-figure img')).toBeVisible();
+  await expect(page.locator('.trstep .tdesc:visible')).toHaveCount(6);
+  const positions = await page.locator('.trstep').evaluateAll(steps => steps.map(el => {
+    const {y, x} = el.getBoundingClientRect();
+    return [y, x];
+  }));
+  expect(positions).toEqual([...positions].sort(([y, x], [v, u]) => y - v || x - u));
+  expect(await page.locator('.traceboard').evaluate(el => el.scrollHeight)).toBeLessThan(1032);
+});
+
 test('例题精选首题包含完整推演，可返回列表，下载的 HTML 可离线使用', async ({ page, context }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));

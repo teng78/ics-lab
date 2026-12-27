@@ -2644,36 +2644,38 @@
         height: 91px;
         max-width: 100%;
       }
-      .focused .trstep:not(.active) .tdesc,
-      .focused .trstep:not(.active) code {
-        display: none;
-      }
-      .focused .trstep.active {
-        line-height: 1.75;
-      }
-      .traceboard.focused .trstep {
-        padding: 9px 12px;
-      }
-      .traceboard.focused .trstep.active {
-        padding: 12px;
-      }
-      .traceboard.focused .tdesc {
-        margin: 6px 0;
-      }
-      .focused .trstep:not(.active) strong {
-        font-size: 14px;
-        font-weight: 500;
-        color: #4f617d;
-      }
-      .focused .trstep:not(.active) i {
-        background: #e9eff7;
-        color: #556985;
-      }
-      .focused .trstep:not(.active) {
-        align-items: center;
-      }
-      .traceboard.focused .traceside .tracepic {
-        max-height: clamp(420px, calc(100vh - 280px), 625px);
+      @media screen {
+        .focused .trstep:not(.active) .tdesc,
+        .focused .trstep:not(.active) code {
+          display: none;
+        }
+        .focused .trstep.active {
+          line-height: 1.75;
+        }
+        .traceboard.focused .trstep {
+          padding: 9px 12px;
+        }
+        .traceboard.focused .trstep.active {
+          padding: 12px;
+        }
+        .traceboard.focused .tdesc {
+          margin: 6px 0;
+        }
+        .focused .trstep:not(.active) strong {
+          font-size: 14px;
+          font-weight: 500;
+          color: #4f617d;
+        }
+        .focused .trstep:not(.active) i {
+          background: #e9eff7;
+          color: #556985;
+        }
+        .focused .trstep:not(.active) {
+          align-items: center;
+        }
+        .traceboard.focused .traceside .tracepic {
+          max-height: clamp(420px, calc(100vh - 280px), 625px);
+        }
       }
       @media (min-width: 961px) and (max-height: 820px) {
         .traceboard.focused .tracecaption {
@@ -2792,6 +2794,8 @@
         .shelfpart .pair b {
           font-size: 17px;
         }
+      }
+      @media screen and (max-width: 960px) {
         .traceboard.focused:not(.poster) .tracebody {
           grid-template-columns: 1fr;
         }
@@ -2923,15 +2927,9 @@
         .lens {
           display: none;
         }
-        .traceboard.focused .trstep .tdesc,
-        .traceboard.focused .trstep code {
-          display: block !important;
-        }
-        .traceboard.focused .traceside .tracepic {
-          max-height: none;
-        }
-        .tracectrl {
-          display: none;
+        .trstep.active {
+          background: none;
+          box-shadow: none;
         }
       }
       .entrylinks,
