@@ -1,0 +1,3805 @@
+<!doctype html>
+<html lang="zh-CN" data-view="file">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>main 调用 func · 栈帧动画 | ICS Lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+      }
+      #lab {
+        --paper: var(--background, light-dark(#f5f7fa, #11161d));
+        --panel: var(--card, light-dark(#fff, #191f28));
+        --ink: var(--foreground, light-dark(#152438, #edf2fc));
+        --matte: var(--muted, light-dark(#f4f6f9, #222a36));
+        --sub: color-mix(in srgb, var(--ink) 72%, var(--panel));
+        --line: color-mix(in srgb, var(--ink) 14%, var(--panel));
+        --edge: color-mix(in srgb, var(--ink) 26%, var(--panel));
+        --bp: light-dark(#1759bd, #92beff);
+        --sp: light-dark(#a4440c, #ffb276);
+        --ip: light-dark(#00715c, #6bdfc2);
+        --active: light-dark(#154bb5, #a9c9ff);
+        --opposite: light-dark(#fff, #101f37);
+        --sc: color-mix(in srgb, var(--bp) 8%, var(--panel));
+        --mono: var(--font-mono, 'Cascadia Mono', Consolas, 'SFMono-Regular', 'Liberation Mono', monospace);
+        --sans: var(--font-sans, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif);
+        font: 15px/1.55 var(--sans);
+        background: var(--paper);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+        isolation: isolate;
+      }
+      html[data-view='file'] body {
+        background: light-dark(#f5f7fa, #11161d);
+      }
+      [data-view='file'] #lab {
+        width: min(1100px, calc(100% - 64px));
+        margin: clamp(20px, 5vh, 64px) auto 28px;
+      }
+      #lab ::selection {
+        background: var(--bp);
+        color: var(--panel);
+      }
+      #lab button,
+      #lab select,
+      #lab input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--active);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #lab button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        margin: 0;
+        background: none;
+        padding: 0;
+        gap: 7px;
+        text-align: left;
+        line-height: 1.2;
+        border-radius: 8px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #lab button:disabled {
+        opacity: 0.37;
+        cursor: default;
+      }
+      #lab :focus-visible {
+        outline: 3px solid var(--active);
+        outline-offset: 3px;
+        z-index: 4;
+      }
+      #lab button:not(:disabled):hover {
+        background: var(--matte);
+      }
+      #lab .icon {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      #lab h1,
+      #lab h2,
+      #lab p {
+        margin: 0;
+      }
+      #lab code,
+      #lab .mono {
+        font-family: var(--mono);
+        font-variant-ligatures: none;
+      }
+      #lab .top,
+      #lab .tools,
+      #lab .brand,
+      #lab .switch,
+      #lab .split,
+      #lab .caption,
+      #lab .controls,
+      #lab .reg-label,
+      #lab .step-heading,
+      #lab .act,
+      #lab .keyhelp {
+        display: flex;
+        align-items: center;
+      }
+      #lab .top {
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 0 20px;
+      }
+      #lab .brand {
+        gap: 12px;
+      }
+      #lab .brand svg {
+        width: 34px;
+        height: 34px;
+        color: var(--bp);
+      }
+      #lab h1 {
+        font-weight: 680;
+        font-size: clamp(22px, 2vw, 27px);
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+      }
+      #lab .arch {
+        font: 600 14px var(--mono);
+        color: var(--sub);
+        border-left: 1px solid var(--edge);
+        padding-left: 13px;
+        line-height: 22px;
+        margin: 2px 0 0 2px;
+      }
+      #lab .tools {
+        gap: 13px;
+      }
+      #lab .switch {
+        padding: 3px;
+        gap: 2px;
+        border: 1px solid var(--line);
+        background: var(--matte);
+        border-radius: 10px;
+      }
+      #lab .switch button {
+        font: 600 14px var(--mono);
+        padding: 0 13px;
+        min-height: 29px;
+        border-radius: 7px;
+        color: var(--sub);
+      }
+      #lab .switch button[aria-pressed='true'] {
+        background: var(--panel);
+        color: var(--ink);
+        box-shadow: 0 1px 4px #162e4919;
+      }
+      #lab .switch button:not([aria-pressed='true']):hover {
+        color: var(--active);
+      }
+      #lab .workspace {
+        display: grid;
+        grid-template-columns: 38% minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas: 'program diagram' 'note diagram';
+      }
+      [data-view='file'] #lab .shell {
+        background: var(--panel);
+        border-radius: 18px;
+        border: 1px solid var(--line);
+      }
+      #lab .program {
+        grid-area: program;
+        padding: 24px 23px 0;
+      }
+      #lab .split {
+        justify-content: space-between;
+        gap: 10px;
+      }
+      #lab h2 {
+        font-size: 16px;
+        font-weight: 650;
+        line-height: 1.4;
+      }
+      #lab .aside {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #lab .code-rows {
+        display: grid;
+        gap: 3px;
+        margin: 14px -7px 0;
+      }
+      #lab .code-row {
+        position: relative;
+        display: grid;
+        gap: 6px;
+        grid-template-columns: 27px 1fr max-content;
+        min-height: 43px;
+        align-items: center;
+        justify-content: stretch;
+        padding: 0 13px 0 10px;
+        white-space: nowrap;
+      }
+      #lab .code-row .n {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font: 13px var(--mono);
+        color: var(--sub);
+        width: 21px;
+        height: 21px;
+      }
+      #lab .code-row code {
+        font-size: clamp(16px, 1.5vw, 19px);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      #lab .code-row .mean {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #lab .code-row.done .n {
+        color: var(--ip);
+      }
+      #lab .code-row .n svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.35;
+      }
+      #lab .code-row[aria-current='step'],
+      #lab .code-row[aria-current='step']:hover {
+        color: var(--active);
+        background: color-mix(in srgb, var(--bp) 15%, var(--panel));
+      }
+      @media (max-width: 850px) {
+        #lab .code-row[aria-current='step'],
+        #lab .code-row[aria-current='step']:hover {
+          color: var(--opposite);
+          background: var(--active);
+        }
+      }
+      #lab .code-row[aria-current='step'] .n,
+      #lab .code-row[aria-current='step'] .mean {
+        color: inherit;
+        font-weight: 650;
+      }
+      #lab .code-row.is-next .n {
+        color: var(--active);
+      }
+      #lab .code-row .short-name {
+        display: none;
+      }
+      #lab .note {
+        grid-area: note;
+        margin: 19px 23px 0;
+        padding: 19px 0 22px;
+        border-top: 1px solid var(--line);
+        min-width: 0;
+      }
+      #lab .step-heading {
+        gap: 12px;
+        justify-content: space-between;
+        min-height: 28px;
+      }
+      #lab #stageTitle {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.015em;
+      }
+      #lab .status {
+        font-size: 12.5px;
+        color: var(--sub);
+        white-space: nowrap;
+      }
+      #lab .math {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin: 12px 0 10px;
+      }
+      #lab .operation {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--ink);
+        min-height: 24px;
+        font: 600 clamp(14px, 1.37vw, 16px) / 1.45 var(--mono);
+        font-variant-ligatures: none;
+        white-space: nowrap;
+      }
+      #lab .operation.num:before {
+        content: attr(data-num);
+        font: 500 12px var(--mono);
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--matte);
+        color: var(--sub);
+        flex: none;
+      }
+      #lab .operation.num.current:before {
+        background: var(--active);
+        color: var(--opposite);
+      }
+      #lab button.operation {
+        justify-content: flex-start;
+        padding: 1px 5px 1px 2px;
+        margin-left: -2px;
+        min-height: 27px;
+        border-radius: 6px;
+      }
+      #lab button.operation:hover {
+        background: var(--sc);
+      }
+      #lab button.operation:after {
+        content: '定格';
+        margin-left: auto;
+        padding-left: 3px;
+        color: var(--sub);
+        font: 500 11px var(--sans);
+        opacity: 0.92;
+      }
+      #lab button.operation.current {
+        background: color-mix(in srgb, var(--bp) 6%, var(--panel));
+      }
+      #lab button.operation.current:after {
+        color: var(--active);
+      }
+      #lab button.operation:focus-visible {
+        outline-width: 2px;
+        outline-offset: 1px;
+      }
+      #lab .operation.wait {
+        color: var(--sub);
+        font-weight: 400;
+      }
+      #lab .bp {
+        color: var(--bp);
+      }
+      #lab .sp {
+        color: var(--sp);
+      }
+      #lab .ip {
+        color: var(--ip);
+      }
+      #lab #message {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--sub);
+        text-wrap: pretty;
+        overflow-wrap: anywhere;
+      }
+      #lab .diagram {
+        grid-area: diagram;
+        padding: 24px 28px 22px;
+        position: relative;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--line);
+      }
+      #lab .registers {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.2fr;
+        gap: 10px;
+      }
+      #lab .reg {
+        padding: 0 8px 0 19px;
+        position: relative;
+        white-space: nowrap;
+      }
+      #lab .reg + .reg {
+        border-left: 1px solid var(--line);
+      }
+      #lab .reg:first-child {
+        padding-left: 0;
+        border: 0;
+      }
+      #lab .reg-label {
+        line-height: 20px;
+        gap: 7px;
+      }
+      #lab .reg-label b {
+        font: 700 15px var(--mono);
+      }
+      #lab .reg-label span {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      #lab .reg-val {
+        margin-top: 3px;
+        font: 650 clamp(21px, 2vw, 26px) / 1.27 var(--mono);
+        letter-spacing: -0.025em;
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+      }
+      #lab .reg-val:before {
+        content: '';
+        position: absolute;
+        inset: -1px -6px;
+        background: currentColor;
+        opacity: var(--pulse, 0);
+        z-index: -1;
+        border-radius: 5px;
+      }
+      #lab .caption {
+        border-top: 1px solid var(--line);
+        margin: 18px 0 10px;
+        justify-content: space-between;
+        padding-top: 15px;
+        gap: 10px;
+      }
+      #lab .cap-note {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #lab .cap-note svg {
+        width: 14px;
+        height: 14px;
+        margin: 0 -6px 0 0;
+      }
+      #lab .map {
+        flex: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        min-width: 0;
+        --rail: clamp(72px, 7.2vw, 90px);
+        --slot: clamp(40px, 5.05vh, 50px);
+        --addr: 30%;
+      }
+      #lab .ram {
+        margin-inline: var(--rail);
+        position: relative;
+      }
+      #lab .word {
+        position: relative;
+        display: grid;
+        align-items: center;
+        grid-template-columns: var(--addr) 1fr;
+        justify-content: stretch;
+        min-height: var(--slot);
+        text-align: center;
+        border: 1px solid var(--line);
+        border-top: 0;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      #lab .word .addr {
+        font: 600 15px var(--mono);
+        color: var(--sub);
+        text-align: center;
+        z-index: 1;
+      }
+      #lab .word .content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        height: 100%;
+        border-left: 1px solid var(--line);
+        font-size: 14px;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+      #lab .content b {
+        font: 600 16px/1.2 var(--mono);
+      }
+      #lab .word.anchor,
+      #lab .word.first {
+        border-top: 1px solid var(--line);
+        border-radius: 9px 9px 0 0;
+      }
+      #lab .word.anchor {
+        border-radius: 9px;
+      }
+      #lab .word.last {
+        border-radius: 0 0 9px 9px;
+      }
+      #lab .caller,
+      #lab .anchor.word {
+        background: var(--matte);
+      }
+      #lab .word.retword:not(.free) {
+        background: color-mix(in srgb, var(--ip) 9%, var(--panel));
+      }
+      #lab .word.bpword:not(.free) {
+        background: color-mix(in srgb, var(--bp) 11%, var(--panel));
+      }
+      #lab .word.free {
+        background: color-mix(in srgb, var(--matte) 55%, var(--panel));
+      }
+      #lab .word.free .content {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      #lab .word.free .content b {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      #lab .word.free .content .ip,
+      #lab .word.free .content .bp {
+        color: inherit;
+      }
+      #lab .word.focus-at .addr {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      #lab .sep {
+        height: 25px;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--sub);
+      }
+      #lab .sep:before,
+      #lab .sep:after {
+        content: '';
+        display: block;
+        border-top: 1px dashed var(--edge);
+        flex: 1;
+      }
+      #lab .pointer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        position: absolute;
+        width: calc(var(--rail) - 5px);
+        height: var(--slot);
+        top: 0;
+        pointer-events: none;
+        z-index: 2;
+        will-change: transform;
+      }
+      #lab .pointer.bp {
+        left: 0;
+      }
+      #lab .pointer.sp {
+        right: 0;
+        flex-direction: row-reverse;
+      }
+      #lab .pointer b {
+        border: 1.5px solid currentColor;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 15px/1 var(--mono);
+        min-height: 27px;
+        padding: 0 7px;
+        background: var(--panel);
+      }
+      #lab .pointer svg {
+        flex: 1;
+        min-width: 11px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 2.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        overflow: visible;
+      }
+      #lab .pointer.sp svg {
+        transform: rotate(180deg);
+      }
+      #lab .flying {
+        position: absolute;
+        z-index: 8;
+        top: 0;
+        left: 0;
+        padding: 3px 9px;
+        background: var(--panel);
+        border: 1.5px solid currentColor;
+        pointer-events: none;
+        font: 650 16px/1.25 var(--mono);
+        border-radius: 6px;
+        box-shadow: 0 4px 10px #081b3117;
+        will-change: transform, opacity;
+        opacity: 0;
+      }
+      #lab .trail {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        z-index: 6;
+      }
+      #lab .trail path {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 2;
+        stroke-dasharray: 3 6;
+        opacity: 0.78;
+      }
+      #lab .map-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 12.5px;
+        line-height: 1.35;
+        color: var(--sub);
+      }
+      #lab .map-foot span:last-child {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      #lab .map-foot b {
+        font-weight: 500;
+      }
+
+      #lab .transport {
+        border-top: 1px solid var(--line);
+        padding: 18px 24px 22px;
+      }
+      #lab .time {
+        height: 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0 0 11px;
+      }
+      #lab .track {
+        position: relative;
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      #lab .groove {
+        border-radius: 5px;
+        pointer-events: none;
+        width: 100%;
+        height: 5px;
+        background: var(--line);
+        position: relative;
+      }
+      #lab .progress {
+        position: absolute;
+        inset: 0;
+        background: var(--active);
+        transform-origin: left center;
+        transform: scaleX(0);
+        border-radius: 5px;
+      }
+      #lab .mark {
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--edge);
+        border: 2px solid var(--panel);
+        box-sizing: content-box;
+      }
+      #lab .mark.passed {
+        background: var(--active);
+      }
+      #lab .knob {
+        position: absolute;
+        background: var(--active);
+        border-radius: 50%;
+        height: 14px;
+        width: 14px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        left: 0;
+      }
+      #lab #scrub {
+        -webkit-appearance: none;
+        appearance: none;
+        position: absolute;
+        background: transparent;
+        top: -4px;
+        left: -7px;
+        margin: 0;
+        height: 30px;
+        width: calc(100% + 14px);
+        z-index: 3;
+        outline-offset: 1px;
+        border-radius: 7px;
+      }
+      #lab #scrub::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        background: transparent;
+      }
+      #lab #scrub::-moz-range-thumb {
+        background: transparent;
+        width: 14px;
+        height: 14px;
+        border: 0;
+      }
+      #lab #scrub::-moz-range-track {
+        background: transparent;
+        border: 0;
+      }
+      #lab .timelabel {
+        font-size: 13px;
+        color: var(--sub);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      #lab .controls {
+        gap: 9px;
+        justify-content: space-between;
+      }
+      #lab .act {
+        gap: 8px;
+      }
+      #lab .controls button {
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      #lab .controls button.edge {
+        border: 1px solid var(--line);
+      }
+      #lab #play {
+        background: var(--active);
+        color: var(--opposite);
+        min-width: 110px;
+      }
+      #lab #play:hover {
+        background: color-mix(in srgb, var(--active) 87%, var(--ink));
+      }
+      #lab #reset {
+        min-width: 40px;
+        color: var(--sub);
+        padding: 0 9px;
+      }
+      #lab #reset svg {
+        width: 17px;
+      }
+      #lab .extras {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      #lab .keyhelp {
+        gap: 5px;
+        color: var(--sub);
+        font-size: 12px;
+      }
+      #lab kbd {
+        font: 500 12px var(--sans);
+        border: 1px solid var(--line);
+        line-height: 20px;
+        padding: 0 5px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+      }
+      #lab kbd svg {
+        width: 13px;
+        height: 14px;
+      }
+      #lab .speed {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        position: relative;
+      }
+      #lab #rate {
+        min-height: 40px;
+        padding: 4px 28px 4px 13px;
+        color: var(--ink);
+        background: none;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 600 15px var(--mono);
+      }
+      #lab .speed option {
+        background: var(--panel);
+      }
+      #lab .speed .icon {
+        position: absolute;
+        right: 8px;
+        width: 14px;
+        pointer-events: none;
+      }
+      #lab .note-end {
+        color: var(--sub);
+        font-size: 12.5px;
+        line-height: 1.55;
+        margin: 14px 0 0;
+        text-align: center;
+      }
+      [data-view='chat'] #lab {
+        --panel: var(--background, light-dark(#fff, #191d24));
+        --paper: var(--panel);
+        --bp: color-mix(in srgb, var(--chart-1, light-dark(#1759bd, #92beff)) 82%, var(--ink));
+        --sp: color-mix(in srgb, var(--chart-2, light-dark(#a4440c, #ffb276)) 82%, var(--ink));
+        --ip: color-mix(in srgb, var(--chart-3, light-dark(#00715c, #6bdfc2)) 82%, var(--ink));
+        --active: var(--primary, light-dark(#153e9a, #a9c9ff));
+        --opposite: var(--primary-foreground, light-dark(#fff, #11161d));
+      }
+
+      /* 例题导航与指令轨迹 */
+      #lab {
+        --func-bg: color-mix(in srgb, var(--sp) 7%, var(--panel));
+        --muted-ink: color-mix(in srgb, var(--ink) 58%, var(--panel));
+        --row-h: 34px;
+      }
+      [data-view='file'] #lab {
+        width: min(1160px, calc(100% - 56px));
+        margin: clamp(14px, 3vh, 40px) auto 18px;
+      }
+      #lab .top {
+        margin: 0 0 10px;
+      }
+      #lab .brand {
+        gap: 10px;
+      }
+      #lab a {
+        text-decoration: none;
+        color: var(--active);
+      }
+      #lab #back {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--sub);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 3px 14px 3px 0;
+        margin-right: 4px;
+        border-right: 1px solid var(--line);
+      }
+      #lab #back .icon {
+        width: 19px;
+        height: 19px;
+        color: inherit;
+      }
+      #lab #back:hover,
+      #lab .source-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #lab .views {
+        display: flex;
+        gap: clamp(22px, 3vw, 42px);
+        margin-bottom: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      #lab .views a {
+        color: var(--sub);
+        display: block;
+        padding: 8px 0 10px;
+        font-size: 15px;
+        font-weight: 600;
+        position: relative;
+      }
+      #lab .views a[aria-current],
+      #lab .views a:hover {
+        color: var(--active);
+      }
+      #lab .views a[aria-current]:after {
+        content: '';
+        background: currentColor;
+        height: 3px;
+        border-radius: 3px;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+      }
+      #lab .workspace {
+        grid-template-columns: 39% minmax(0, 1fr);
+      }
+      #lab .source-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 13px;
+      }
+      #lab .source-link svg {
+        width: 16px;
+      }
+      #lab .active-cpp {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 15px;
+        background: var(--matte);
+        color: var(--ink);
+        padding: 10px 13px;
+        border-radius: 8px;
+        font: 600 16px var(--mono);
+        margin: 9px 0 14px;
+      }
+      #lab .active-cpp:hover {
+        box-shadow: inset 0 0 0 1px var(--bp);
+      }
+      #lab #fnTag {
+        border-right: 1px solid var(--edge);
+        padding-right: 13px;
+        font-size: 14px;
+      }
+      #lab .program,
+      #lab .reg,
+      #lab .word {
+        min-width: 0;
+      }
+      #lab .program {
+        padding: 20px 22px 0;
+      }
+      #lab .code-rows {
+        display: block;
+        position: relative;
+        overflow: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--edge) transparent;
+        margin: 8px -6px 0;
+        height: calc(var(--row-h) * 7);
+      }
+      #lab .code-row {
+        width: 100%;
+        padding: 0 8px 0 5px;
+        gap: 6px;
+        border-radius: 6px;
+        min-height: var(--row-h);
+        grid-template-columns: 24px 1fr auto;
+        line-height: 1.15;
+      }
+      #lab .code-row code {
+        font-size: clamp(14px, 1.22vw, 16px);
+        letter-spacing: -0.01em;
+        font-weight: 550;
+      }
+      #lab .code-row .n {
+        font-size: 12px;
+      }
+      #lab .code-row .mean {
+        font: 500 12px var(--mono);
+      }
+      #lab .code-row.func .mean {
+        color: var(--sp);
+      }
+      #lab .code-row.func[aria-current='step'],
+      #lab .code-row.func[aria-current='step']:hover {
+        background: color-mix(in srgb, var(--sp) 13%, var(--panel));
+        color: var(--sp);
+      }
+      #lab .code-row.is-next {
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      #lab .code-row:focus-visible,
+      #lab .pane button:focus-visible {
+        outline-width: 2px;
+        outline-offset: -2px;
+      }
+      #lab #mobileAsm {
+        display: none;
+      }
+      #lab .stage-jumps {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 12px;
+        justify-content: space-between;
+      }
+      #lab .stage-jumps button {
+        font: 600 12px var(--sans);
+        background: var(--matte);
+        color: var(--sub);
+        min-height: 32px;
+        flex: auto;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      #lab .stage-jumps button:hover,
+      #lab .stage-jumps button[aria-pressed='true'] {
+        background: var(--sc);
+        color: var(--active);
+        box-shadow: inset 0 0 0 1px var(--active);
+      }
+      #lab .note {
+        margin: 15px 22px 0;
+        padding: 14px 0 16px;
+        min-height: 197px;
+      }
+      #lab .step-heading {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #lab #stageTitle {
+        font-size: 18px;
+      }
+      #lab .math {
+        margin: 8px 0;
+        gap: 2px;
+      }
+      #lab .operation {
+        font-size: clamp(13px, 1.26vw, 16px);
+        gap: 7px;
+        min-width: 0;
+      }
+      #lab #message {
+        font-size: 14px;
+        line-height: 1.56;
+      }
+      #lab .diagram {
+        padding: 19px 24px 16px;
+      }
+      #lab .extra-reg {
+        display: flex;
+        justify-content: flex-start;
+        gap: 24px;
+        align-items: center;
+        margin: 9px 0 0;
+        font-size: 13px;
+      }
+      #lab .var-reg {
+        font: 14px var(--mono);
+        color: var(--sub);
+      }
+      #lab .var-reg code {
+        font-size: 16px;
+        color: var(--ink);
+        font-weight: 700;
+        margin-left: 4px;
+      }
+      #lab #contextName {
+        margin-left: auto;
+        font-weight: 600;
+      }
+      #lab .reg-val.changed {
+        --pulse: 0.09;
+      }
+      #lab .var-reg .changed {
+        color: var(--active);
+        background: var(--sc);
+        border-radius: 3px;
+        outline: 3px solid var(--sc);
+      }
+      #lab .caption {
+        margin: 11px 0 8px;
+        padding-top: 10px;
+        justify-content: flex-start;
+        gap: 15px;
+      }
+      #lab .groups {
+        display: flex;
+        gap: 12px;
+        font: 600 13px var(--mono);
+      }
+      #lab .groups span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      #lab .groups span:before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        background: currentColor;
+        border-radius: 2px;
+      }
+      #lab .cap-note {
+        margin-left: auto;
+      }
+      #lab .map {
+        --slot: clamp(30px, 3.6vh, 39px);
+        --addr: 21%;
+        --rail: clamp(68px, 6.25vw, 82px);
+      }
+      #lab .word {
+        height: var(--slot);
+        min-height: 0;
+      }
+      #lab .word .addr {
+        font-size: 14px;
+      }
+      #lab .word .content {
+        font-size: 13px;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 0 12px;
+        min-width: 0;
+        white-space: nowrap;
+      }
+      #lab .word .content b {
+        margin-left: auto;
+        font-size: 15px;
+      }
+      #lab .word .label {
+        font-weight: 600;
+      }
+      #lab .word.outer .content {
+        color: var(--sub);
+        justify-content: center;
+      }
+      #lab .outer .content b,
+      #lab .outer .offset {
+        display: none;
+      }
+      #lab .outer .label {
+        font-weight: 500;
+        font-size: 12px;
+      }
+      #lab .word.free .content {
+        color: var(--muted-ink);
+      }
+      #lab .word.free .label {
+        font-weight: 400;
+      }
+      #lab .word.free .content b {
+        font-size: 13px;
+      }
+      #lab .word.past .content b {
+        text-decoration: line-through;
+        text-decoration-thickness: 1px;
+      }
+      #lab .word.main:not(.free) {
+        background: var(--sc);
+        box-shadow: inset 3px 0 var(--bp);
+      }
+      #lab .word.func:not(.free) {
+        background: var(--func-bg);
+        box-shadow: inset 3px 0 var(--sp);
+      }
+      #lab .word.pass:not(.free) {
+        background: var(--matte);
+        box-shadow: inset 3px 0 var(--sub);
+      }
+      #lab .word.retword:not(.free) b {
+        color: var(--ip);
+      }
+      #lab .word.access:not(.free) {
+        outline: 1.5px solid var(--ip);
+        outline-offset: -2px;
+      }
+      #lab .offset {
+        margin-left: auto;
+        font: 12px var(--mono);
+        color: var(--sub);
+      }
+      #lab .sep {
+        height: 19px;
+      }
+      #lab .map-foot {
+        margin-top: 8px;
+      }
+      #lab .pointer {
+        gap: 4px;
+      }
+      #lab .pointer b {
+        font-size: 14px;
+        padding: 0 6px;
+        min-height: 24px;
+      }
+      #lab .transport {
+        padding: 11px 22px 16px;
+      }
+      #lab .time {
+        margin-bottom: 8px;
+      }
+      #lab .timelabel {
+        min-width: 48px;
+        text-align: right;
+      }
+      #lab .mark {
+        width: 3px;
+        height: 5px;
+        border: 0;
+        border-radius: 0;
+        background: var(--panel);
+      }
+      #lab .mark.landmark {
+        width: 7px;
+        height: 7px;
+        border: 2px solid var(--panel);
+        border-radius: 50%;
+        background: var(--edge);
+      }
+      #lab .mark.landmark.passed {
+        background: var(--active);
+      }
+      #lab .note-end {
+        margin-top: 9px;
+      }
+      #lab .a11y {
+        position: absolute;
+        overflow: hidden;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      /* 对照阅读 */
+      #lab .pane {
+        padding: 24px 26px;
+        min-width: 0;
+      }
+      #lab .pane h2 {
+        font-size: 19px;
+      }
+      #lab .pane p {
+        margin: 8px 0 14px;
+        color: var(--sub);
+        font-size: 14px;
+        line-height: 1.72;
+      }
+      #lab .pane h3 {
+        font-size: 16px;
+        line-height: 1.55;
+        margin: 0 0 7px;
+      }
+      #lab .pane .download-btn,
+      #lab .goto {
+        font-size: 13px;
+        font-weight: 600;
+        min-height: 32px;
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        color: var(--active);
+        border-radius: 7px;
+      }
+      #lab .pane .download-btn:hover,
+      #lab .goto:hover {
+        background: var(--sc);
+      }
+      #lab .code-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(25px, 3.8vw, 54px);
+      }
+      #lab .source-list,
+      #lab .asm-list {
+        background: var(--matte);
+        border-radius: 10px;
+        padding: 7px 0;
+      }
+      #lab .source-list button,
+      #lab .asm-list button,
+      #lab .skeleton button {
+        width: 100%;
+        height: 32px;
+        justify-content: flex-start;
+        border-radius: 0;
+        font: 15px/1.35 var(--mono);
+        gap: 15px;
+        padding: 0 11px;
+      }
+      #lab .source-list .blank {
+        height: 20px;
+      }
+      #lab .source-list code {
+        white-space: pre;
+      }
+      #lab .source-list strong {
+        color: var(--bp);
+      }
+      #lab .source-list button:hover,
+      #lab .asm-list button:hover,
+      #lab .skeleton button:hover {
+        background: var(--panel);
+        box-shadow: inset 0 0 0 1px var(--edge);
+      }
+      #lab .source-list button[aria-pressed='true'],
+      #lab .asm-list button.selected,
+      #lab #frameRows button.selected {
+        box-shadow: inset 3px 0 currentColor;
+        color: var(--active);
+        background: color-mix(in srgb, var(--bp) 12%, var(--panel));
+      }
+      #lab .source-list button > span,
+      #lab .asm-list button > span:first-child,
+      #lab .skeleton span {
+        text-align: right;
+        width: 20px;
+        color: var(--sub);
+        font-size: 12px;
+      }
+      #lab .asm-list button {
+        font-size: 14px;
+        gap: 13px;
+        min-height: 32px;
+      }
+      #lab .asm-list button .addr {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      #lab .asm-list .fn {
+        color: var(--bp);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      #lab .asm-list .func .fn {
+        color: var(--sp);
+      }
+      #lab .asm-list button.selected.func {
+        color: var(--sp);
+        background: var(--func-bg);
+      }
+      #lab .code-note,
+      #lab .lesson {
+        margin-top: 22px;
+      }
+      #lab .lesson h3:not(:first-child) {
+        margin-top: 22px;
+      }
+      #lab .skeleton {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      #lab .skeleton button {
+        font-size: 14px;
+      }
+      #lab .skeleton button:nth-child(4) {
+        border-top: 1px dashed var(--edge);
+      }
+      #lab details {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+      }
+      #lab summary {
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--active);
+        font-size: 14px;
+      }
+      #lab pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: var(--matte);
+        padding: 12px;
+        font: 13px/1.6 var(--mono);
+        border-radius: 8px;
+      }
+      #lab #rangeSwitch button {
+        font: 600 13px var(--sans);
+      }
+      #lab #frameRows {
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      #lab #frameRows > * {
+        display: grid;
+        grid-template-columns: minmax(250px, 2.2fr) 1fr 1fr 1.2fr 0.7fr 0.7fr;
+        min-width: 685px;
+        align-items: center;
+        justify-content: stretch;
+        width: 100%;
+        gap: 7px;
+        text-align: left;
+        padding: 0 14px;
+        height: 38px;
+        border-bottom: 1px solid var(--line);
+        font: 14px var(--mono);
+        border-radius: 0;
+      }
+      #lab #frameRows .thead {
+        background: var(--matte);
+        font-weight: 600;
+      }
+      #lab #frameRows .tag {
+        display: flex;
+        gap: 11px;
+        white-space: nowrap;
+        align-items: center;
+      }
+      #lab #frameRows .tag b {
+        font-size: 12px;
+        color: var(--sub);
+      }
+      #lab #frameRows .changed {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 600;
+      }
+      #lab #frameRows span:nth-child(2) {
+        color: var(--bp);
+      }
+      #lab #frameRows span:nth-child(3) {
+        color: var(--sp);
+      }
+      #lab #frameRows span:nth-child(4) {
+        color: var(--ip);
+      }
+      #lab #questions {
+        display: grid;
+        gap: 0 38px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #lab #questions article {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      #lab #questions h3 span {
+        font: 600 15px var(--mono);
+        color: var(--active);
+        margin-right: 10px;
+      }
+      #lab .options {
+        display: grid;
+        gap: 5px;
+        margin: 12px 0 0;
+      }
+      #lab .options button {
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        font-size: 14px;
+        min-height: 38px;
+        justify-content: flex-start;
+      }
+      #lab .options button[aria-pressed='true'],
+      #lab .feedback .sp {
+        color: var(--sp);
+        border-color: currentColor;
+        background: var(--func-bg);
+      }
+      #lab .options button.correct,
+      #lab .feedback .ip {
+        color: var(--ip);
+        border-color: currentColor;
+        background: color-mix(in srgb, var(--ip) 6%, var(--panel));
+      }
+      #lab .feedback p {
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+      }
+      #lab #score {
+        font-weight: 650;
+        margin: 4px 0;
+        color: var(--ink);
+      }
+
+      @media (min-width: 851px) and (max-height: 890px) {
+        [data-view='file'] #lab {
+          margin-top: 13px;
+          margin-bottom: 12px;
+        }
+        #lab .top {
+          margin-bottom: 4px;
+        }
+        #lab .views {
+          margin-bottom: 10px;
+        }
+        #lab .views a {
+          padding-block: 6px 8px;
+        }
+        #lab .code-rows {
+          height: calc(var(--row-h) * 6);
+          margin-top: 6px;
+        }
+        #lab .program {
+          padding-top: 15px;
+        }
+        #lab .diagram {
+          padding-block: 15px 12px;
+        }
+        #lab .note {
+          min-height: 188px;
+          margin-top: 12px;
+          padding-block: 10px;
+        }
+        #lab .stage-jumps {
+          margin-top: 9px;
+        }
+        #lab .active-cpp {
+          padding-block: 8px;
+          margin-block: 6px 10px;
+        }
+        #lab .math {
+          margin: 5px 0;
+        }
+      }
+      @media (min-width: 851px) and (max-height: 800px) {
+        [data-view='file'] #lab {
+          margin-top: 9px;
+        }
+        #lab {
+          --row-h: 32px;
+        }
+        #lab .map {
+          --slot: clamp(25px, 3.6vh, 28px);
+        }
+        #lab .code-rows {
+          height: calc(var(--row-h) * 5);
+        }
+        #lab .reg-val {
+          font-size: 22px;
+        }
+        #lab .caption {
+          margin-block: 8px 6px;
+          padding-top: 7px;
+        }
+        #lab .extra-reg {
+          margin-top: 5px;
+        }
+        #lab .note {
+          min-height: 179px;
+        }
+        #lab .transport {
+          padding-block: 7px 10px;
+        }
+        #lab .time {
+          margin-bottom: 6px;
+        }
+        #lab .map-foot {
+          margin-top: 5px;
+        }
+      }
+      @media (min-width: 851px) and (max-height: 720px) {
+        #lab .program,
+        #lab .diagram {
+          padding-top: 11px;
+        }
+        #lab .code-rows {
+          height: calc(var(--row-h) * 4);
+        }
+        #lab .note {
+          min-height: 174px;
+          margin-top: 8px;
+        }
+        #lab .views a {
+          padding-block: 5px;
+        }
+        #lab .top {
+          margin-bottom: 2px;
+        }
+        #lab .views {
+          margin-bottom: 7px;
+        }
+        #lab .caption {
+          padding-top: 4px;
+          margin-top: 5px;
+        }
+        #lab .sep {
+          height: 15px;
+        }
+        #lab .math {
+          gap: 0;
+          margin-block: 4px;
+        }
+        #lab .map {
+          --slot: 25px;
+        }
+        #lab .pointer b {
+          min-height: 22px;
+        }
+        #lab .transport {
+          padding-block: 4px 8px;
+        }
+        #lab .time {
+          margin-bottom: 4px;
+        }
+      }
+      @media (min-width: 851px) and (max-width: 1090px) {
+        [data-view='file'] #lab {
+          width: calc(100% - 30px);
+        }
+        #lab .program,
+        #lab .diagram {
+          padding-inline: 15px;
+        }
+        #lab .note {
+          margin-inline: 15px;
+        }
+        #lab #stageTitle {
+          font-size: 16px;
+        }
+        #lab .code-row {
+          gap: 3px;
+          padding-inline: 3px;
+        }
+        #lab .code-row code {
+          font-size: 14px;
+        }
+        #lab .stage-jumps button {
+          font-size: 11.5px;
+        }
+        #lab .reg {
+          padding: 0 4px 0 10px;
+        }
+        #lab .reg:first-child {
+          padding-left: 0;
+        }
+        #lab .reg-val {
+          font-size: 21px;
+        }
+        #lab .map {
+          --rail: 62px;
+        }
+        #lab .word .content {
+          gap: 3px;
+          padding-inline: 8px;
+        }
+        #lab .word .content b {
+          font-size: 14px;
+        }
+        #lab .word .addr {
+          font-size: 13px;
+        }
+        #lab .map .offset {
+          font-size: 11px;
+        }
+        #lab #message {
+          font-size: 13.5px;
+        }
+        #lab .math .operation {
+          gap: 5px;
+          font-size: 13px;
+        }
+        #lab .keyhelp {
+          display: none;
+        }
+        #lab .code-pair {
+          gap: 20px;
+          grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
+        }
+        #lab .asm-list button {
+          gap: 10px;
+          padding-inline: 6px;
+        }
+        #lab .pane {
+          padding: 20px 16px;
+        }
+      }
+      @media (max-width: 850px) {
+        [data-view='file'] #lab {
+          width: calc(100% - 24px);
+          max-width: 680px;
+          margin: 12px auto;
+        }
+        #lab .top {
+          margin-bottom: 3px;
+          gap: 8px;
+        }
+        #lab .views {
+          justify-content: space-between;
+          gap: 5px;
+          margin-bottom: 9px;
+        }
+        #lab .views a {
+          font-size: 14px;
+          padding-block: 6px 9px;
+        }
+        #lab .brand {
+          gap: 6px;
+        }
+        #lab .brand > svg {
+          width: 28px;
+          height: 28px;
+        }
+        #lab .arch,
+        #lab #back span,
+        #lab .program .split,
+        #lab .code-rows,
+        #lab .keyhelp {
+          display: none;
+        }
+        #lab #back {
+          padding-right: 8px;
+          margin: 0;
+        }
+        #lab #viewer {
+          display: flex;
+          flex-direction: column;
+        }
+        #lab .workspace {
+          display: contents;
+        }
+        #lab .transport {
+          order: 1;
+          padding: 7px 15px 10px;
+        }
+        #lab .note {
+          order: 2;
+          margin: 0 15px;
+          min-height: 168px;
+          padding: 10px 0;
+        }
+        #lab .program {
+          padding: 12px 15px 0;
+        }
+        #lab .diagram {
+          border: 0;
+          padding: 12px 15px 8px;
+        }
+        #lab .active-cpp {
+          margin: 0;
+          padding: 7px 10px;
+          gap: 12px;
+          font-size: 14px;
+        }
+        #lab .active-cpp:after {
+          content: '源码 ↗';
+          font: 12px var(--sans);
+          color: var(--active);
+          margin-left: auto;
+        }
+        #lab #mobileAsm {
+          display: flex;
+          width: 100%;
+          justify-content: flex-start;
+          gap: 12px;
+          align-items: center;
+          padding: 7px 0 2px 8px;
+        }
+        #lab #mobileAsm .icon {
+          margin-left: auto;
+          width: 14px;
+          height: 14px;
+          margin-right: 8px;
+          color: var(--active);
+        }
+        #lab #mobileNum {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--sub);
+        }
+        #lab #mobileCode {
+          color: var(--active);
+          font-size: 16px;
+          font-weight: 600;
+        }
+        #lab .stage-jumps {
+          margin-top: 5px;
+        }
+        #lab .stage-jumps button {
+          min-height: 31px;
+        }
+        #lab .reg {
+          padding: 0 4px 0 10px;
+        }
+        #lab .reg:first-child {
+          padding-left: 0;
+        }
+        #lab .reg-val {
+          font-size: 21px;
+        }
+        #lab .extra-reg {
+          margin-top: 5px;
+        }
+        #lab .caption {
+          margin: 7px 0 5px;
+          padding-top: 6px;
+          gap: 10px;
+        }
+        #lab .caption h2 {
+          font-size: 14px;
+        }
+        #lab .map {
+          --rail: 65px;
+          --addr: 23%;
+          --slot: 28px;
+        }
+        #lab .sep {
+          height: 18px;
+        }
+        #lab .map-foot {
+          margin-top: 6px;
+        }
+        #lab .time {
+          margin-bottom: 5px;
+          gap: 12px;
+        }
+        #lab .controls button {
+          min-height: 37px;
+          padding: 0 10px;
+        }
+        #lab .operation {
+          font-size: 14px;
+        }
+        #lab #stageTitle {
+          font-size: 17px;
+        }
+        #lab .math {
+          margin: 5px 0;
+        }
+        #lab .pane {
+          padding: 16px;
+        }
+        #lab .pane h2 {
+          font-size: 17px;
+        }
+        #lab .code-pair,
+        #lab #questions {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #lab .code-pair {
+          gap: 22px;
+        }
+        #lab #frameRows > * {
+          min-width: 0;
+          grid-template-columns: 1fr 1fr 1.5fr 0.65fr 0.65fr;
+          font-size: 13px;
+          gap: 5px;
+          height: auto;
+          min-height: 33px;
+          padding: 6px 9px;
+        }
+        #lab #frameRows .thead span:first-child {
+          display: none;
+        }
+        #lab #frameRows .tag {
+          grid-column: 1/-1;
+          color: var(--ink);
+          font-size: 13px;
+        }
+        #lab #frameRows .thead {
+          position: sticky;
+          top: 0;
+          z-index: 1;
+        }
+        #lab #frameRows {
+          overflow: visible;
+        }
+        #lab #rangeSwitch button {
+          font-size: 12px;
+          padding-inline: 10px;
+        }
+      }
+      @media (max-width: 565px) {
+        [data-view='file'] #lab {
+          width: calc(100% - 14px);
+          margin: 7px auto;
+        }
+        [data-view='file'] #lab .shell {
+          border-radius: 11px;
+        }
+        #lab h1 {
+          font-size: 18px;
+          letter-spacing: -0.035em;
+        }
+        #lab .top {
+          gap: 5px;
+        }
+        #lab .brand {
+          gap: 5px;
+        }
+        #lab .brand > svg {
+          height: 22px;
+          width: 22px;
+        }
+        #lab .switch {
+          padding: 2px;
+          gap: 1px;
+          border-radius: 8px;
+        }
+        #lab .switch button {
+          font-size: 13px;
+          min-height: 27px;
+          padding: 0 9px;
+        }
+        #lab .views a {
+          font-size: 13px;
+          padding: 6px 1px 7px;
+        }
+        #lab .views {
+          margin-bottom: 7px;
+        }
+        #lab .program,
+        #lab .diagram,
+        #lab .transport {
+          padding-inline: 10px;
+        }
+        #lab .program {
+          padding-top: 8px;
+        }
+        #lab .stage-jumps {
+          gap: 4px;
+          margin-top: 3px;
+        }
+        #lab .stage-jumps button {
+          font-size: 11.5px;
+          min-height: 29px;
+        }
+        #lab .note {
+          margin: 0 10px;
+          min-height: 180px;
+        }
+        #lab .diagram {
+          padding-block: 8px 6px;
+        }
+        #lab .active-cpp {
+          padding: 6px 8px;
+          gap: 10px;
+        }
+        #lab #fnTag {
+          font-size: 13px;
+          padding-right: 8px;
+        }
+        #lab #mobileAsm {
+          padding-left: 6px;
+          gap: 9px;
+        }
+        #lab #mobileCode {
+          font-size: 14px;
+        }
+        #lab .registers {
+          grid-template-columns: 1fr 1fr 1.35fr;
+          gap: 6px;
+        }
+        #lab .reg {
+          padding: 0 0 0 7px;
+        }
+        #lab .reg-val {
+          font-size: clamp(16px, 4.5vw, 20px);
+          margin: 0;
+        }
+        #lab .reg-label {
+          gap: 4px;
+          line-height: 18px;
+        }
+        #lab .reg-label b,
+        #lab .var-reg,
+        #lab .var-reg code {
+          font-size: 13px;
+        }
+        #lab .reg-label span,
+        #lab .cap-note {
+          font-size: 11px;
+        }
+        #lab .extra-reg {
+          margin-top: 2px;
+          gap: 18px;
+          font-size: 12px;
+        }
+        #lab .groups {
+          font-size: 12px;
+          gap: 8px;
+        }
+        #lab .groups span {
+          gap: 3px;
+        }
+        #lab .groups span:before {
+          width: 7px;
+          height: 7px;
+        }
+        #lab .caption {
+          margin-block: 5px;
+          padding-top: 5px;
+        }
+        #lab .cap-note {
+          gap: 5px;
+        }
+        #lab .cap-note svg {
+          margin-right: -4px;
+        }
+        #lab .map {
+          --rail: 46px;
+          --addr: 25%;
+          --slot: clamp(23px, 3.05vh, 27px);
+        }
+        #lab .pointer {
+          gap: 2px;
+          width: calc(var(--rail) - 2px);
+        }
+        #lab .pointer b {
+          font-size: 11.5px;
+          min-height: 20px;
+          padding: 0 4px;
+          border-radius: 5px;
+        }
+        #lab .pointer svg {
+          height: 13px;
+          min-width: 9px;
+          stroke-width: 2.8;
+        }
+        #lab .word .addr {
+          font-size: 12px;
+          letter-spacing: -0.02em;
+        }
+        #lab .word .content {
+          padding-inline: 6px;
+          gap: 3px;
+        }
+        #lab .word .content,
+        #lab .word.free .content,
+        #lab .outer .label {
+          font-size: 12px;
+        }
+        #lab .word .content b,
+        #lab .word.free .content b {
+          font-size: 13px;
+        }
+        #lab .word .offset {
+          font-size: 11.5px;
+        }
+        #lab .word.retword .offset,
+        #lab .word.bpword .offset {
+          display: none;
+        }
+        #lab .sep {
+          height: 15px;
+          font-size: 10px;
+        }
+        #lab .map-foot {
+          font-size: 11px;
+          margin-top: 5px;
+        }
+        #lab .act {
+          gap: 5px;
+        }
+        #lab .transport {
+          padding-block: 5px 9px;
+        }
+        #lab .controls {
+          gap: 4px;
+        }
+        #lab .controls button {
+          min-height: 34px;
+          font-size: 13px;
+          gap: 3px;
+          padding-inline: 8px;
+        }
+        #lab #rate {
+          padding-inline: 8px 17px;
+          min-height: 34px;
+          font-size: 13px;
+        }
+        #lab .speed .icon {
+          right: 3px;
+          width: 12px;
+        }
+        #lab .controls .icon {
+          width: 15px;
+          height: 15px;
+        }
+        #lab #reset {
+          min-width: 31px;
+          font-size: 0;
+          gap: 0;
+          padding-inline: 4px;
+        }
+        #lab #play {
+          min-width: 72px;
+        }
+        #lab .time {
+          margin-bottom: 2px;
+        }
+        #lab .keyhelp {
+          display: none;
+        }
+        #lab .math .operation {
+          font-size: 13.5px;
+          gap: 5px;
+        }
+        #lab #stageTitle {
+          font-size: 16px;
+        }
+        #lab .status {
+          font-size: 12px;
+        }
+        #lab #message {
+          font-size: 13.5px;
+        }
+        #lab .note-end {
+          font-size: 11px;
+        }
+        #lab .pane {
+          padding: 13px 10px;
+        }
+        #lab .pane p {
+          font-size: 13px;
+        }
+        #lab .pane h3 {
+          font-size: 15px;
+        }
+        #lab .source-list button,
+        #lab .asm-list button,
+        #lab .skeleton button {
+          padding-inline: 6px;
+          gap: 8px;
+          font-size: 13px;
+        }
+        #lab .asm-list .addr {
+          display: none;
+        }
+        #lab .asm-list button .fn {
+          font-size: 12px;
+        }
+        #lab #frameRows > * {
+          font-size: 12px;
+          gap: 5px;
+          padding-inline: 4px;
+        }
+        #lab #frameRows .thead {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 380px) {
+        #lab .brand > svg {
+          display: none;
+        }
+        #lab h1 {
+          font-size: 16px;
+        }
+        #lab .views a {
+          font-size: 12px;
+        }
+        #lab .program,
+        #lab .diagram,
+        #lab .transport {
+          padding-inline: 6px;
+        }
+        #lab .active-cpp,
+        #lab #mobileCode {
+          font-size: 13px;
+        }
+        #lab .active-cpp:after {
+          content: '↗';
+        }
+        #lab .note {
+          margin-inline: 6px;
+        }
+        #lab .map {
+          --rail: 40px;
+          --addr: 24%;
+        }
+        #lab .pointer b {
+          padding-inline: 2px;
+          font-size: 11px;
+        }
+        #lab .pointer svg {
+          min-width: 8px;
+        }
+        #lab .word .content {
+          padding-inline: 5px;
+        }
+        #lab .word .addr,
+        #lab .word .content,
+        #lab .word.free .content,
+        #lab .word .offset {
+          font-size: 11px;
+        }
+        #lab .word .content b,
+        #lab .word.free .content b {
+          font-size: 12px;
+        }
+        #lab .word .label {
+          letter-spacing: -0.02em;
+        }
+        #lab .extra-reg {
+          gap: 11px;
+        }
+        #lab .reg-label span {
+          font-size: 10px;
+        }
+        #lab .reg-val {
+          font-size: 15px;
+        }
+        #lab .caption {
+          gap: 6px;
+        }
+        #lab .caption h2 {
+          font-size: 13px;
+        }
+        #lab .cap-note {
+          font-size: 10px;
+        }
+        #lab .act {
+          gap: 3px;
+        }
+        #lab #play {
+          min-width: 61px;
+        }
+        #lab .controls button {
+          font-size: 12px;
+          padding-inline: 5px;
+        }
+        #lab .controls .edge .icon {
+          display: none;
+        }
+        #lab .math .operation {
+          font-size: 12px;
+          gap: 4px;
+        }
+        #lab #stageTitle {
+          font-size: 15px;
+        }
+        #lab #frameRows > * {
+          font-size: 11px;
+          gap: 3px;
+        }
+        #lab .asm-list button {
+          font-size: 12px;
+          gap: 4px;
+          padding-inline: 3px;
+        }
+      }
+      [data-view='chat'] #lab .note-end {
+        display: none;
+      }
+      [data-view='chat'] #lab .top {
+        margin-bottom: 3px;
+      }
+      [data-view='chat'] #lab .views {
+        margin-bottom: 5px;
+      }
+      [data-view='chat'] #lab .pane {
+        padding-inline: 0;
+      }
+      @media (max-width: 850px) {
+        [data-view='chat'] #lab .diagram,
+        [data-view='chat'] #lab .program,
+        [data-view='chat'] #lab .transport {
+          padding-inline: 0;
+        }
+        [data-view='chat'] #lab .note {
+          margin-inline: 0;
+        }
+        [data-view='chat'] #lab .map {
+          --slot: 25px;
+        }
+        [data-view='chat'] #lab .program {
+          padding-top: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #lab * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="lab" aria-labelledby="mainTitle">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style="position: absolute; overflow: hidden"
+      >
+        <defs>
+          <symbol viewBox="0 0 24 24" id="i-play">
+            <path
+              d="M6 4.6Q6 3.3 7.3 4L19.2 11Q20.7 12 19.2 13L7.3 20Q6 20.7 6 19.4Z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </symbol>
+          <symbol viewBox="0 0 24 24" id="i-pause"><path d="M8 5V19M16 5V19" stroke-width="4" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-rewind"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-prev"><path d="M5 5v14M18 5l-9 7 9 7z" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-next"><path d="M19 5v14M6 5l9 7-9 7z" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-chevron"><path d="m6 9 6 6 6-6" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-dn"><path d="M12 2v19m-6-6 6 6 6-6" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-table">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 9h18M3 14.5h18M9.5 9v11" />
+          </symbol>
+          <symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-back"><path d="m10 5-7 7 7 7M3 12h18" /></symbol>
+          <symbol viewBox="0 0 24 24" id="i-fw"><path d="m14 5 7 7-7 7M3 12h18" /></symbol>
+        </defs>
+      </svg>
+      <header class="top">
+        <div class="brand">
+          <a href="../#/examples" id="back" aria-label="返回 ICS Lab 例题精选" hidden>
+            <svg class="icon"><use href="#i-back" /></svg>
+            <span>例题精选</span>
+          </a>
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m2.5 9 13.5-6 13.5 6L16 15.5Z" fill="currentColor" fill-opacity=".10" />
+            <path d="m2.5 16 13.5 6.5L29.5 16M2.5 23 16 29l13.5-6" />
+          </svg>
+          <h1 id="mainTitle">main 调用 func</h1>
+          <span class="arch">IA-32</span>
+        </div>
+        <div class="tools">
+          <div class="switch" role="group" aria-label="汇编语法">
+            <button id="intel" aria-pressed="true" title="Intel 语法，目的操作数在前">Intel</button>
+            <button id="att" aria-pressed="false" title="AT&amp;T 语法，源操作数在前">AT&amp;T</button>
+          </div>
+        </div>
+      </header>
+      <nav class="views" aria-label="例题内容">
+        <a href="#trace" data-pane="trace">栈帧动画</a>
+        <a href="#code" data-pane="code">C++ 与汇编</a>
+        <a href="#frames" data-pane="frames">寄存器对照</a>
+        <a href="#quiz" data-pane="quiz">随堂自测</a>
+      </nav>
+      <div class="shell">
+        <div id="viewer">
+          <div class="workspace">
+            <section class="program" aria-label="汇编执行顺序">
+              <div class="split">
+                <h2>当前源码</h2>
+                <a class="source-link" href="#code">
+                  查看完整代码
+                  <svg class="icon"><use href="#i-fw" /></svg>
+                </a>
+              </div>
+              <a class="active-cpp" href="#code">
+                <b id="fnTag">main</b>
+                <code id="activeCpp">int main() {</code>
+              </a>
+              <div class="split asm-heading">
+                <h2>汇编指令</h2>
+                <span class="aside">点一行单独播放</span>
+              </div>
+              <nav class="code-rows" id="instructions" aria-label="按执行顺序排列的汇编指令"></nav>
+              <button id="mobileAsm" title="点击播放本条指令">
+                <span id="mobileNum"></span>
+                <code id="mobileCode"></code>
+                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+              </button>
+              <div class="stage-jumps" id="jumps" aria-label="跳到关键时刻">
+                <button data-jump="3">main 建帧</button>
+                <button data-jump="6">call</button>
+                <button data-jump="12">两层栈帧</button>
+                <button data-jump="15">回 main</button>
+                <button data-jump="25">结束</button>
+              </div>
+            </section>
+            <section class="diagram" id="diagram" aria-label="寄存器和栈内存">
+              <div class="registers">
+                <div class="reg bp">
+                  <div class="reg-label">
+                    <b>EBP</b>
+                    <span>帧基址</span>
+                  </div>
+                  <strong class="reg-val" id="bpVal">0x2000</strong>
+                </div>
+                <div class="reg sp">
+                  <div class="reg-label">
+                    <b>ESP</b>
+                    <span>栈顶</span>
+                  </div>
+                  <strong class="reg-val" id="spVal">0x1000</strong>
+                </div>
+                <div class="reg ip">
+                  <div class="reg-label">
+                    <b>EIP</b>
+                    <span>指令地址</span>
+                  </div>
+                  <strong class="reg-val" id="ipVal">0x08048500</strong>
+                </div>
+              </div>
+              <div class="extra-reg">
+                <span class="var-reg">
+                  <b>EAX</b>
+                  <code id="axVal">—</code>
+                </span>
+                <span class="var-reg">
+                  <b>EDX</b>
+                  <code id="dxVal">—</code>
+                </span>
+                <span id="contextName">当前在 main</span>
+              </div>
+              <div class="caption">
+                <h2>栈内存</h2>
+                <div class="groups">
+                  <span class="bp">main</span>
+                  <span class="sp">func</span>
+                </div>
+                <div class="cap-note">
+                  每格 4 字节
+                  <svg class="icon" aria-hidden="true"><use href="#i-dn" /></svg>
+                  向低地址增长
+                </div>
+              </div>
+              <div class="map" id="map">
+                <div id="ram" class="ram" role="list" aria-label="高地址在上，低地址在下"></div>
+                <div class="pointer bp" id="bpArrow" aria-hidden="true">
+                  <b>EBP</b>
+                  <svg viewBox="0 0 30 16" preserveAspectRatio="none"><path d="M1 8h27M21.5 2 28 8l-6.5 6" /></svg>
+                </div>
+                <div class="pointer sp" id="spArrow" aria-hidden="true">
+                  <b>ESP</b>
+                  <svg viewBox="0 0 30 16" preserveAspectRatio="none"><path d="M1 8h27M21.5 2 28 8l-6.5 6" /></svg>
+                </div>
+              </div>
+              <div class="map-foot">
+                <span id="foot">起点为 call 执行后</span>
+                <span id="depth">栈顶 0x1000</span>
+              </div>
+              <svg class="trail" aria-hidden="true" focusable="false"><path id="trail"></path></svg>
+              <span id="payload" class="flying" aria-hidden="true"></span>
+            </section>
+            <section class="note" aria-label="当前步骤" aria-live="polite" aria-atomic="true">
+              <div class="step-heading">
+                <h2 id="stageTitle">刚进入函数</h2>
+                <span id="status" class="status">开始前</span>
+              </div>
+              <div id="math" class="math"></div>
+              <p id="message"></p>
+            </section>
+          </div>
+          <div class="transport">
+            <div class="time">
+              <div class="track">
+                <div class="groove" id="groove">
+                  <div class="progress" id="progress"></div>
+                  <div class="knob" id="knob"></div>
+                </div>
+                <input
+                  id="scrub"
+                  type="range"
+                  min="0"
+                  max="59760"
+                  step="1"
+                  value="0"
+                  aria-label="播放进度，拖动查看中间动作"
+                />
+              </div>
+              <div class="timelabel" id="count">0 / 25</div>
+            </div>
+            <div class="controls">
+              <div class="act">
+                <button type="button" id="play" aria-keyshortcuts="Space">
+                  <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+                  <span>播放</span>
+                </button>
+                <button
+                  type="button"
+                  class="edge"
+                  id="prev"
+                  title="上一步，左方向键"
+                  aria-label="上一步"
+                  aria-keyshortcuts="ArrowLeft"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-prev" /></svg>
+                  上一步
+                </button>
+                <button
+                  type="button"
+                  class="edge"
+                  id="next"
+                  title="下一步，右方向键"
+                  aria-label="下一步"
+                  aria-keyshortcuts="ArrowRight"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-next" /></svg>
+                  下一步
+                </button>
+                <button type="button" id="reset" aria-label="重置" title="重置到入口" aria-keyshortcuts="Home">
+                  <svg class="icon" aria-hidden="true"><use href="#i-rewind" /></svg>
+                  重置
+                </button>
+              </div>
+              <div class="extras">
+                <div class="keyhelp">
+                  <kbd>空格</kbd>
+                  播放 / 暂停　
+                  <kbd>
+                    <svg class="icon"><use href="#i-back" /></svg>
+                  </kbd>
+                  <kbd>
+                    <svg class="icon"><use href="#i-fw" /></svg>
+                  </kbd>
+                  逐条
+                </div>
+                <div class="speed">
+                  <select id="rate" aria-label="播放速度" title="播放速度">
+                    <option value=".5">0.5×</option>
+                    <option value=".75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section id="codePane" class="pane" hidden aria-label="C++ 与汇编">
+          <div class="code-pair">
+            <article class="source-col">
+              <div class="split">
+                <h2>main.cpp</h2>
+                <button class="download-btn" id="downloadCpp">下载 .cpp</button>
+              </div>
+              <p>点击源码行，查看对应的汇编。选择任一汇编指令可以回到动画。</p>
+              <div class="source-list" id="cpp"></div>
+              <div class="code-note">
+                <h3>把五条指令放回 main</h3>
+                <p>
+                  先保存旧 EBP，再建立新帧并预留 16 字节。中间按值调用 func，最后用 leave 恢复栈帧，ret
+                  再取走返回地址。动画将单条指令拆成几个动作，方便观察先后关系。
+                </p>
+                <div class="skeleton" id="skeleton"></div>
+                <p>
+                  main 中有 a、b、c 和 result 四个 int，在本例中各占一格。func 只给 y 留一格，所以它用的是
+                  <code id="sub4">sub esp, 4</code>
+                  。
+                </p>
+              </div>
+              <details id="compileNote">
+                <summary>如何复现这份汇编？</summary>
+                <p>
+                  本例使用 Linux 上的 G++ 11.4，按 IA-32
+                  编译，关闭优化并保留帧指针。为了看清参数清理，单独为这个不调用外部库的小例子选择了 4 字节栈对齐。
+                </p>
+                <pre id="emitAsm">
+g++ -m32 -O0 -fno-pie -fno-stack-protector -fno-omit-frame-pointer -mpreferred-stack-boundary=2 -S -masm=intel main.cpp -o main.s</pre
+                >
+                <p>
+                  编译器生成的
+                  <code>_Z4funci</code>
+                  是
+                  <code>func(int)</code>
+                  的修饰名。列表按执行顺序重排了机器指令，省略汇编伪指令。切换语法不改变执行结果。
+                </p>
+                <p>
+                  代码地址来自本例的链接布局。为便于手算，进入 main 时的 ESP 记作 0x1000，外层 EBP 用 0x2000
+                  示意。EAX、EDX 中的横线表示程序尚未设置该寄存器。换编译器、ABI 或优化选项，栈布局可能不同。
+                </p>
+                <button class="download-btn" id="downloadEntry">下载示例入口 entry.s</button>
+                <pre>
+g++ -m32 -O0 -fno-pie -fno-stack-protector -fno-omit-frame-pointer -mpreferred-stack-boundary=2 -c main.cpp -o frames.o
+as --32 entry.s -o entry.o
+ld -m elf_i386 --section-start=.entry=0x08048430 -Ttext 0x080484ec -e _start entry.o frames.o -o example
+objdump -dC -Mintel example
+./example
+echo $?</pre
+                >
+                <p>最后一行可在支持 i386 的 Linux 上看到退出码 9。启动代码不计入 25 条指令。程序没有打印输出。</p>
+              </details>
+            </article>
+            <article class="listing-col">
+              <div class="split">
+                <h2>汇编执行顺序</h2>
+                <button class="download-btn" id="downloadAsm">下载 .s</button>
+              </div>
+              <p id="matchNote" aria-live="polite"></p>
+              <div class="asm-list" id="listing"></div>
+            </article>
+          </div>
+        </section>
+        <section id="framePane" class="pane" hidden aria-label="寄存器对照">
+          <div class="split">
+            <h2>寄存器对照</h2>
+            <div class="switch" id="rangeSwitch">
+              <button aria-pressed="true" id="keyOnly">关键步骤</button>
+              <button aria-pressed="false" id="allRows">全部</button>
+            </div>
+          </div>
+          <p>行内为执行后的状态，下划线标出这条指令改变的寄存器。点一行就能回到对应的栈图。</p>
+          <div id="frameRows"></div>
+          <div class="lesson">
+            <h3>为什么 [EBP+8] 能取出 5？</h3>
+            <p>
+              从 func 的帧基址往高地址看。0x0FE0 保存 main 的 EBP，0x0FE4 保存返回地址。再往上才是参数，所以 x 位于
+              0x0FE0 + 8 = 0x0FE8。
+            </p>
+            <button data-jump="10" class="goto">查看取参数的一步</button>
+            <h3>两个 ret 取走的是哪两份地址？</h3>
+            <p>
+              func 的 ret 从 0x0FE4 取出 0x08048515，下一步由 main 清理参数。main 的 ret 从 0x1000 取出
+              0x08048435，返回启动代码。整数结果由 EAX 带回。
+            </p>
+            <button data-jump="15" class="goto">看第一次 ret</button>
+            <button data-jump="25" class="goto">看第二次 ret</button>
+          </div>
+        </section>
+        <section id="quizPane" class="pane" hidden aria-label="随堂自测">
+          <div class="split">
+            <h2>随堂自测</h2>
+            <button id="quizReset" class="download-btn">重新作答</button>
+          </div>
+          <p>按本例的栈布局作答。每题都可以回到对应指令，查看栈顶和帧基址。</p>
+          <div id="questions"></div>
+          <p id="score" role="status"></p>
+        </section>
+      </div>
+      <p class="note-end">IA-32 · G++ 11.4 · 栈地址为教学示意。? 表示已预留但尚未赋值，浅灰色的旧值已出栈。</p>
+      <noscript>请在支持 JavaScript 的浏览器中打开，以播放栈帧动画。</noscript>
+    </main>
+    <script id="machine">
+      // main.cpp · GCC 11.4 · 32 位 i386。按实际执行顺序组织，由 pc 和指令长度决定返回地址。
+      // m 表示相对 EBP 的内存操作数。日期、绝对路径及运行环境数据均不参与计算。
+      const StackMachine = (() => {
+        const source = [
+          'int func(int x) {',
+          '    int y = x + 3;',
+          '    return y;',
+          '}',
+          '',
+          'int main() {',
+          '    int a = 5;',
+          '    int b = func(a);',
+          '    int c = 1;',
+          '    int result = b + c;',
+          '    return result;',
+          '}',
+        ];
+        // 链接后的机器码、源代码行号、操作数、讲解。两种汇编语法由同一行生成。
+        const rows = [
+          [
+            0x08048500,
+            '55',
+            6,
+            'push',
+            'ebp',
+            null,
+            '保存调用者的 EBP',
+            '原来的 EBP 是 0x2000。先把栈顶降低 4 字节，再把这个值写进 0x0FFC。',
+          ],
+          [
+            0x08048501,
+            '89 E5',
+            6,
+            'mov',
+            'ebp',
+            'esp',
+            '建立 main 的栈帧',
+            '把 ESP 里的地址复制给 EBP。两根指针现在指向同一格，里面仍保存着旧基址 0x2000。',
+          ],
+          [
+            0x08048503,
+            '83 EC 10',
+            6,
+            'sub',
+            'esp',
+            16,
+            '预留四个 int 的空间',
+            '16 字节等于 0x10。ESP 下移四格，EBP 留在 0x0FFC。预留空间不会把这四格清零。',
+          ],
+          [
+            0x08048506,
+            'C7 45 FC 05 00 00 00',
+            7,
+            'mov',
+            'm-4',
+            5,
+            '把 5 写入 a',
+            'a 在 main 的帧基址下方 4 字节。写入已经预留的格子时，ESP 和 EBP 都不动。',
+          ],
+          [
+            0x0804850d,
+            'FF 75 FC',
+            8,
+            'push',
+            'm-4',
+            null,
+            '传入参数 x',
+            '把 a 的值 5 复制到栈顶。main 的 a 和传给 func 的 x 是两个不同的存储位置。',
+          ],
+          [
+            0x08048510,
+            'E8 D7 FF FF FF',
+            8,
+            'call',
+            'func',
+            null,
+            '保存返回地址，跳到 func',
+            'call 占 5 字节。它保存的是下一条指令 0x08048515 的地址，再跳到 0x080484EC。此刻 EBP 仍属于 main。',
+          ],
+          [
+            0x080484ec,
+            '55',
+            1,
+            'push',
+            'ebp',
+            null,
+            '保存 main 的帧基址',
+            'func 还要用 EBP。先把 main 的基址 0x0FFC 存在 0x0FE0，返回时就有办法恢复它。',
+          ],
+          [
+            0x080484ed,
+            '89 E5',
+            1,
+            'mov',
+            'ebp',
+            'esp',
+            '建立 func 的栈帧',
+            'EBP 改指向 0x0FE0。向上 4 字节是返回地址，再向上 4 字节是参数 x。main 的栈帧仍在上方。',
+          ],
+          [
+            0x080484ef,
+            '83 EC 04',
+            1,
+            'sub',
+            'esp',
+            4,
+            '给 y 留出一格',
+            'func 只需要 4 字节存放 y。此时两层栈帧同时存在，ESP 到达本例最低的地址 0x0FDC。',
+          ],
+          [
+            0x080484f2,
+            '8B 45 08',
+            2,
+            'mov',
+            'eax',
+            'm+8',
+            '从 [EBP+8] 读取参数',
+            '0x0FE0 + 8 = 0x0FE8。跳过保存的 EBP 和返回地址，读到 main 传来的 5，放进 EAX。',
+          ],
+          [
+            0x080484f5,
+            '83 C0 03',
+            2,
+            'add',
+            'eax',
+            3,
+            '计算 x + 3',
+            'EAX 从 5 变成 8。这一步只计算加法，栈上的局部变量 y 还没写入。',
+          ],
+          [
+            0x080484f8,
+            '89 45 FC',
+            2,
+            'mov',
+            'm-4',
+            'eax',
+            '把 8 写入 y',
+            '现在 [EBP−4] 是 func 的 y，地址为 0x0FDC。main 的 a 仍在 0x0FF8，值仍然为 5。',
+          ],
+          [
+            0x080484fb,
+            '8B 45 FC',
+            3,
+            'mov',
+            'eax',
+            'm-4',
+            '准备 func 的返回值',
+            '把 y 读入 EAX，作为函数返回值。EAX 原本就是 8，这条指令仍然执行了一次内存读取。',
+          ],
+          [
+            0x080484fe,
+            'C9',
+            4,
+            'leave',
+            null,
+            null,
+            '撤销 func 的栈帧',
+            '释放 y，再恢复 main 的 EBP。此时 ESP 指向 0x0FE4，栈顶保存的是回到 main 的地址。',
+          ],
+          [
+            0x080484ff,
+            'C3',
+            4,
+            'ret',
+            null,
+            null,
+            '从 func 回到 main',
+            '从栈顶取回 0x08048515，继续执行 call 后的指令。返回值 8 在 EAX 里，参数 5 还留在栈顶。',
+          ],
+          [
+            0x08048515,
+            '83 C4 04',
+            8,
+            'add',
+            'esp',
+            4,
+            '由 main 回收参数',
+            'ESP 加 4，越过参数 x，回到压参前的 0x0FEC。这里采用调用者清理参数的约定。',
+          ],
+          [
+            0x08048518,
+            '89 45 F8',
+            8,
+            'mov',
+            'm-8',
+            'eax',
+            '把返回值写入 b',
+            '用恢复后的 EBP 定位 main 的 b。0x0FFC − 8 = 0x0FF4，把 EAX 里的 8 存到这里。',
+          ],
+          [
+            0x0804851b,
+            'C7 45 F4 01 00 00 00',
+            9,
+            'mov',
+            'm-12',
+            1,
+            '给 c 赋值 1',
+            '在 main 的栈帧中，c 位于 0x0FF0。func 已经返回，main 仍能继续执行。',
+          ],
+          [
+            0x08048522,
+            '8B 55 F8',
+            10,
+            'mov',
+            'edx',
+            'm-8',
+            '读取 b 到 EDX',
+            '把 b 的值 8 暂存在 EDX 中。下一条指令会用 EAX 存放另一项。',
+          ],
+          [
+            0x08048525,
+            '8B 45 F4',
+            10,
+            'mov',
+            'eax',
+            'm-12',
+            '读取 c 到 EAX',
+            '把 c 的值 1 放进 EAX。之前的返回值 8 已经保存在 b 中，现在 EDX 也持有一份。',
+          ],
+          [
+            0x08048528,
+            '01 D0',
+            10,
+            'add',
+            'eax',
+            'edx',
+            '计算 b + c',
+            'EAX 中的 1 加上 EDX 中的 8，得到 9。加法结果写回 EAX。',
+          ],
+          [
+            0x0804852a,
+            '89 45 F0',
+            10,
+            'mov',
+            'm-16',
+            'eax',
+            '把 9 保存到 result',
+            'result 位于 0x0FEC，也就是 main 预留的第 4 格。对它赋值不需要再移动 ESP。',
+          ],
+          [
+            0x0804852d,
+            '8B 45 F0',
+            11,
+            'mov',
+            'eax',
+            'm-16',
+            '准备 main 的返回值',
+            '从 result 读出 9，放进 EAX。随后撤销栈帧不会抹掉 EAX 中的返回值。',
+          ],
+          [
+            0x08048530,
+            'C9',
+            12,
+            'leave',
+            null,
+            null,
+            '撤销 main 的栈帧',
+            '这一次释放 16 字节，恢复入口时的 EBP = 0x2000。ESP 回到 0x1000，指向外层返回地址。',
+          ],
+          [
+            0x08048531,
+            'C3',
+            12,
+            'ret',
+            null,
+            null,
+            '从 main 回到启动代码',
+            '取出 0x08048435 并交给 EIP。ESP 恢复到调用 main 前的 0x1004，EAX 保留最终结果 9。',
+          ],
+        ];
+        const hex = (x, n = 4) => '0x' + x.toString(16).toUpperCase().padStart(n, '0');
+        const pc = (x) => hex(x, 8);
+        const isMem = (a) => typeof a === 'string' && a[0] === 'm';
+        const offset = (x) => Number(x.slice(1));
+        function asm(r, att = false, full = false) {
+          const arg = (x) => {
+            if (typeof x === 'number') return (att ? '$' : '') + x;
+            if (isMem(x))
+              return att
+                ? offset(x) + '(%ebp)'
+                : (full || r.kind === 'push' || typeof r.b === 'number' ? 'DWORD PTR ' : '') +
+                    '[ebp' +
+                    x.slice(1) +
+                    ']';
+            return (att && x !== 'func' ? '%' : '') + x;
+          };
+          const parts = [r.a, r.b].filter((x) => x !== null).map(arg);
+          if (att) parts.reverse();
+          const op = r.kind + (att && ['mov', 'push', 'sub', 'add'].includes(r.kind) ? 'l' : '');
+          return op + (parts.length ? ' ' + parts.join(', ') : '');
+        }
+        const ops = rows.map(([address, bytes, line, kind, a, b, title, detail], index) => {
+          const fn = line <= 4 ? 'func' : 'main';
+          return { address, bytes, line, kind, a, b, title, detail, fn, num: index + 1, len: bytes.split(' ').length };
+        });
+        const byAddress = new Map(ops.map((op) => [op.address, op]));
+        const first = ops[0].address,
+          func = ops.find((op) => op.fn === 'func').address;
+        const saved = 0x08048435;
+        const initial = { esp: 0x1000, ebp: 0x2000, eip: first, eax: null, edx: null, mem: { [0x1000]: saved } };
+        function simulate() {
+          let s = { ...initial, mem: { ...initial.mem } },
+            now = 0;
+          const result = [],
+            frames = [s],
+            phases = [];
+          for (const op of ops) {
+            if (op.address !== s.eip) throw Error('控制流和指令地址不一致');
+            const { kind, a, b, len, address } = op,
+              fall = address + len;
+            const seq = [],
+              start = now;
+            function phase(ms, change, formula, link = null, help = '') {
+              const before = s;
+              s = { ...s, ...change };
+              const piece = {
+                before,
+                after: s,
+                formula,
+                link,
+                help,
+                start: now,
+                end: now + ms,
+                op,
+                part: seq.length + 1,
+              };
+              seq.push(piece);
+              phases.push(piece);
+              now += ms;
+            }
+            const addr = (operand) => s.ebp + offset(operand);
+            const read = (operand) =>
+              isMem(operand) ? s.mem[addr(operand)] : typeof operand === 'number' ? operand : s[operand];
+            const place = (operand) => (isMem(operand) ? '[' + hex(addr(operand)) + ']' : operand.toUpperCase());
+            const ref = (operand) => (isMem(operand) ? addr(operand) : operand);
+            const val = (operand, num) => (['ebp', 'esp'].includes(operand) ? hex(num) : String(num));
+            const write = (loc, data) => ({ mem: { ...s.mem, [loc]: data } });
+            if (kind === 'push' || kind === 'call') {
+              const isCall = kind === 'call',
+                value = isCall ? fall : read(a),
+                dst = s.esp - 4;
+              phase(
+                1120,
+                { esp: dst },
+                'ESP ← ' + hex(s.esp) + ' − 4 = ' + hex(dst),
+                null,
+                isCall
+                  ? '为返回地址留出一格。现在 EBP 仍指向 main，参数 x 在新栈顶的上面一格。'
+                  : '先把 ESP 减去 4，腾出一格。接下来才会把值写到新栈顶。',
+              );
+              phase(
+                isCall ? 2050 : 1590,
+                { ...write(dst, value), eip: isCall ? func : fall },
+                '[' + hex(dst) + '] ← ' + (isCall ? pc(value) : val(a, value)),
+                [isCall ? 'link' : ref(a), dst, isCall ? pc(value) : val(a, value)],
+              );
+            } else if (kind === 'mov') {
+              const v = read(b),
+                w = isMem(a) ? write(addr(a), v) : { [a]: v };
+              phase(
+                a === 'ebp' ? 2450 : 1860,
+                { ...w, eip: fall },
+                place(a) + ' ← ' + (typeof b === 'number' ? '' : place(b) + ' = ') + val(b, v),
+                [typeof b === 'number' ? 'literal' : ref(b), ref(a), val(b, v)],
+              );
+            } else if (kind === 'sub' || kind === 'add') {
+              const x = s[a],
+                y = read(b),
+                z = kind === 'sub' ? x - y : x + y;
+              phase(
+                kind === 'sub' ? 2500 : 1880,
+                { [a]: z, eip: fall },
+                place(a) +
+                  ' ← ' +
+                  val(a, x) +
+                  (kind === 'sub' ? ' − ' : ' + ') +
+                  (y === 16 ? '0x10' : y) +
+                  ' = ' +
+                  val(a, z),
+              );
+            } else if (kind === 'leave') {
+              const count = s.ebp - s.esp;
+              phase(
+                1830,
+                { esp: s.ebp },
+                'ESP ← EBP = ' + hex(s.ebp),
+                ['ebp', 'esp', hex(s.ebp)],
+                '先把 ESP 移回 EBP，释放 ' +
+                  count +
+                  ' 字节局部空间。栈顶的 ' +
+                  hex(s.mem[s.ebp]) +
+                  ' 是要恢复的旧 EBP。',
+              );
+              const bp = s.mem[s.esp];
+              phase(
+                2180,
+                { ebp: bp, esp: s.esp + 4, eip: fall },
+                'EBP ← ' + hex(bp) + '，ESP 加 4',
+                [s.esp, 'ebp', hex(bp)],
+                '从栈顶读回 ' + hex(bp) + '，再把 ESP 加 4。现在栈顶存着返回地址，下一条 ret 才会跳转。',
+              );
+            } else if (kind === 'ret') {
+              const target = s.mem[s.esp];
+              phase(
+                1540,
+                { eip: target },
+                'EIP ← [ESP] = ' + pc(target),
+                [s.esp, 'eip', pc(target)],
+                '从 ' +
+                  hex(s.esp) +
+                  ' 读出返回地址 ' +
+                  pc(target) +
+                  '。EAX 里的 ' +
+                  s.eax +
+                  ' 才是要交给上层的返回值。',
+              );
+              phase(1610, { esp: s.esp + 4 }, 'ESP ← ' + hex(s.esp) + ' + 4 = ' + hex(s.esp + 4));
+            }
+            result.push({ op, start, end: now, seq, post: s });
+            frames.push(s);
+          }
+          if (s.eip !== saved) throw Error('出口地址不一致');
+          return { result, frames, phases, duration: now };
+        }
+        return { source, ops, byAddress, initial, simulate, asm, hex, pc };
+      })();
+    </script>
+    <script>
+      (() => {
+        'use strict';
+        const $ = (id) => document.getElementById(id),
+          root = $('lab');
+        const { ops, source, asm, hex, pc } = StackMachine;
+        const { frames, result, phases, duration } = StackMachine.simulate();
+        const files = [
+          '\t.file\t"main.cpp"\n\t.intel_syntax noprefix\n\t.text\n\t.globl\t_Z4funci\n\t.type\t_Z4funci, @function\n_Z4funci:\n.LFB0:\n\t.cfi_startproc\n\tpush\tebp\n\t.cfi_def_cfa_offset 8\n\t.cfi_offset 5, -8\n\tmov\tebp, esp\n\t.cfi_def_cfa_register 5\n\tsub\tesp, 4\n\tmov\teax, DWORD PTR [ebp+8]\n\tadd\teax, 3\n\tmov\tDWORD PTR [ebp-4], eax\n\tmov\teax, DWORD PTR [ebp-4]\n\tleave\n\t.cfi_restore 5\n\t.cfi_def_cfa 4, 4\n\tret\n\t.cfi_endproc\n.LFE0:\n\t.size\t_Z4funci, .-_Z4funci\n\t.globl\tmain\n\t.type\tmain, @function\nmain:\n.LFB1:\n\t.cfi_startproc\n\tpush\tebp\n\t.cfi_def_cfa_offset 8\n\t.cfi_offset 5, -8\n\tmov\tebp, esp\n\t.cfi_def_cfa_register 5\n\tsub\tesp, 16\n\tmov\tDWORD PTR [ebp-4], 5\n\tpush\tDWORD PTR [ebp-4]\n\tcall\t_Z4funci\n\tadd\tesp, 4\n\tmov\tDWORD PTR [ebp-8], eax\n\tmov\tDWORD PTR [ebp-12], 1\n\tmov\tedx, DWORD PTR [ebp-8]\n\tmov\teax, DWORD PTR [ebp-12]\n\tadd\teax, edx\n\tmov\tDWORD PTR [ebp-16], eax\n\tmov\teax, DWORD PTR [ebp-16]\n\tleave\n\t.cfi_restore 5\n\t.cfi_def_cfa 4, 4\n\tret\n\t.cfi_endproc\n.LFE1:\n\t.size\tmain, .-main\n\t.ident\t"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"\n\t.section\t.note.GNU-stack,"",@progbits\n',
+          '\t.file\t"main.cpp"\n\t.text\n\t.globl\t_Z4funci\n\t.type\t_Z4funci, @function\n_Z4funci:\n.LFB0:\n\t.cfi_startproc\n\tpushl\t%ebp\n\t.cfi_def_cfa_offset 8\n\t.cfi_offset 5, -8\n\tmovl\t%esp, %ebp\n\t.cfi_def_cfa_register 5\n\tsubl\t$4, %esp\n\tmovl\t8(%ebp), %eax\n\taddl\t$3, %eax\n\tmovl\t%eax, -4(%ebp)\n\tmovl\t-4(%ebp), %eax\n\tleave\n\t.cfi_restore 5\n\t.cfi_def_cfa 4, 4\n\tret\n\t.cfi_endproc\n.LFE0:\n\t.size\t_Z4funci, .-_Z4funci\n\t.globl\tmain\n\t.type\tmain, @function\nmain:\n.LFB1:\n\t.cfi_startproc\n\tpushl\t%ebp\n\t.cfi_def_cfa_offset 8\n\t.cfi_offset 5, -8\n\tmovl\t%esp, %ebp\n\t.cfi_def_cfa_register 5\n\tsubl\t$16, %esp\n\tmovl\t$5, -4(%ebp)\n\tpushl\t-4(%ebp)\n\tcall\t_Z4funci\n\taddl\t$4, %esp\n\tmovl\t%eax, -8(%ebp)\n\tmovl\t$1, -12(%ebp)\n\tmovl\t-8(%ebp), %edx\n\tmovl\t-12(%ebp), %eax\n\taddl\t%edx, %eax\n\tmovl\t%eax, -16(%ebp)\n\tmovl\t-16(%ebp), %eax\n\tleave\n\t.cfi_restore 5\n\t.cfi_def_cfa 4, 4\n\tret\n\t.cfi_endproc\n.LFE1:\n\t.size\tmain, .-main\n\t.ident\t"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"\n\t.section\t.note.GNU-stack,"",@progbits\n',
+          '.section .entry,"ax",@progbits\n.globl _start\n_start:\n    call main\n    movl %eax, %ebx\n    movl $1, %eax\n    int $0x80\n.section .note.GNU-stack,"",@progbits\n',
+        ];
+        const chat = document.documentElement.dataset.view === 'chat';
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        const icon = (name) => '<svg aria-hidden="true" class="icon"><use href="#i-' + name + '"/></svg>';
+        const text = (el, v) => {
+          if (el.textContent !== String(v)) el.textContent = v;
+        };
+        const cap = (x) => Math.max(0, Math.min(1, x));
+        const ease = (u) => {
+          const r = cap(u);
+          return r * r * (3 - 2 * r);
+        };
+        const padded = (x) => String(x).padStart(2, '0');
+        const front = [1, 2, 3, 24, 25],
+          keys = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 22, 24, 25];
+        const nav = { trace: 'viewer', code: 'codePane', frames: 'framePane', quiz: 'quizPane' };
+        let pane = 'trace',
+          att = false,
+          allSteps = false,
+          selectedLine = 6;
+        let t = 0,
+          playing = false,
+          until = duration,
+          request = 0,
+          lastTime = 0,
+          shownStep = -1,
+          shownState = null,
+          activePhase = null;
+        const stepAt = (ms) => (ms ? phases.find((p) => ms <= p.end).op.num : 0);
+        const stopAt = (n) => (n ? result[n - 1].end : 0);
+        const mode = () => (att ? 'AT&T' : 'Intel');
+        const syntax = (op) => asm(op, att);
+        const register = { ebp: 'bpVal', esp: 'spVal', eip: 'ipVal', eax: 'axVal', edx: 'dxVal' };
+        const format = (name, x) =>
+          x == null ? '—' : name === 'eip' ? pc(x) : ['esp', 'ebp'].includes(name) ? hex(x) : String(x);
+        const rows = new Map();
+        const cells = [
+          [0x2000, '外层栈帧', 'outer', 'anchor'],
+          [0x1004, '调用 main 前的栈顶', 'outer', 'first'],
+          [0x1000, '返回启动代码', 'main', 'retword'],
+          [0x0ffc, '保存的外层 EBP', 'main', 'bpword'],
+          [0x0ff8, 'a', 'main'],
+          [0x0ff4, 'b', 'main'],
+          [0x0ff0, 'c', 'main'],
+          [0x0fec, 'result', 'main'],
+          [0x0fe8, '参数 x', 'pass'],
+          [0x0fe4, '返回 main', 'func', 'retword'],
+          [0x0fe0, '保存的 main EBP', 'func', 'bpword'],
+          [0x0fdc, 'y', 'func', 'last'],
+        ];
+        for (const [addr, label, owner, kind = ''] of cells) {
+          const el = document.createElement('div');
+          el.className = 'word ' + owner + ' ' + kind;
+          el.dataset.address = hex(addr);
+          el.setAttribute('role', 'listitem');
+          el.innerHTML =
+            '<span class="addr">' +
+            hex(addr) +
+            '</span><div class="content"><span class="label">' +
+            label +
+            '</span><span class="offset"></span><b></b></div>';
+          $('ram').append(el);
+          rows.set(addr, {
+            el,
+            label,
+            kind,
+            owner,
+            value: el.querySelector('b'),
+            offset: el.querySelector('.offset'),
+            body: el.querySelector('.content'),
+          });
+          if (addr === 0x2000) {
+            const sep = document.createElement('div');
+            sep.className = 'sep';
+            sep.textContent = '中间地址省略';
+            sep.setAttribute('aria-hidden', 'true');
+            $('ram').append(sep);
+          }
+        }
+        function renderState(s, phase) {
+          for (const [key, id] of Object.entries(register)) {
+            const el = $(id);
+            text(el, format(key, s[key]));
+            el.classList.toggle('changed', !!phase && s[key] !== phase.before[key]);
+          }
+          const fn = s.eip === 0x08048435 ? '启动代码' : StackMachine.byAddress.get(s.eip)?.fn;
+          text($('contextName'), 'EIP 指向 ' + fn);
+          $('contextName').className = fn === 'func' ? 'sp' : 'bp';
+          for (const [addr, r] of rows) {
+            const active = addr >= s.esp,
+              outer = r.owner === 'outer',
+              v = s.mem[addr];
+            const formatted =
+              v === undefined ? '' : r.kind === 'retword' ? pc(v) : r.kind === 'bpword' ? hex(v) : String(v);
+            const delta = addr - s.ebp;
+            const valid =
+              (s.ebp === 0x0ffc && addr <= 0x1000 && addr >= 0x0fec) ||
+              (s.ebp === 0x0fe0 && addr <= 0x0fe8 && addr >= 0x0fdc);
+            const rel = active && valid ? '[EBP' + (delta > 0 ? '+' + delta : delta || '') + ']' : '';
+            const value = outer ? '' : formatted || (active ? '?' : '—');
+            text(r.offset, rel);
+            text(r.value, value);
+            r.el.classList.toggle('free', !active);
+            r.el.classList.toggle('past', !active && v !== undefined);
+            r.el.classList.toggle('focus-at', addr === s.ebp || addr === s.esp);
+            r.el.classList.toggle('access', !!phase?.link?.includes(addr) && active);
+            const status = outer
+              ? ''
+              : active
+                ? formatted || '已预留，尚未写入'
+                : formatted
+                  ? '已出栈，旧值 ' + formatted
+                  : '尚未分配';
+            r.el.title = [hex(addr), r.label, rel, status].filter(Boolean).join(' · ');
+            r.el.setAttribute('aria-label', r.el.title);
+          }
+          const topMessages = {
+            0x1004: 'main 已返回，栈顶已恢复',
+            0x1000: '外层返回地址在栈顶',
+            0x0ffc: '栈顶保存外层的 EBP',
+            0x0fec: '当前基址属于 main',
+            0x0fe8: '参数 x 在栈顶',
+            0x0fe4: '返回 main 的地址在栈顶',
+            0x0fe0: '栈顶保存 main 的 EBP',
+            0x0fdc: '两层栈帧 · 当前基址属于 func',
+          };
+          const pending = phase?.part === 1 && ['push', 'call'].includes(phase.op.kind) && s === phase.after;
+          text($('foot'), pending ? '新栈顶已预留，等待写入' : topMessages[s.esp]);
+          text($('depth'), '栈占用 ' + (0x1004 - s.esp) + ' B');
+        }
+        function placePointers(p, u, s) {
+          const map = $('map').getBoundingClientRect();
+          for (const [key, id] of [
+            ['ebp', 'bpArrow'],
+            ['esp', 'spArrow'],
+          ]) {
+            const y = (addr) => {
+              const box = rows.get(addr).el.getBoundingClientRect();
+              return box.top - map.top + box.height / 2;
+            };
+            const arrow = $(id);
+            const start = p?.before[key] ?? s[key],
+              end = p?.after[key] ?? s[key];
+            const mix = reduce.matches
+              ? Number(u >= 0.72)
+              : p?.op.kind === 'leave' && p.part === 2
+                ? ease((u - 0.48) / 0.35)
+                : ease((u - 0.09) / 0.63);
+            const pos = y(start) + (y(end) - y(start)) * mix;
+            arrow.style.transform = 'translateY(' + (pos - arrow.offsetHeight / 2) + 'px)';
+          }
+        }
+        function flight(p, u) {
+          const chip = $('payload'),
+            trail = $('trail');
+          const f = (u - 0.06) / 0.67;
+          if (!p?.link || f <= 0 || f >= 1 || reduce.matches) {
+            chip.style.opacity = '0';
+            chip.style.transform = 'none';
+            trail.removeAttribute('d');
+            return;
+          }
+          const [from, to, label] = p.link;
+          const base = $('diagram').getBoundingClientRect();
+          const center = (point) => {
+            const el =
+              typeof point === 'number'
+                ? rows.get(point).body
+                : point === 'literal'
+                  ? $('contextName')
+                  : point === 'link'
+                    ? $('ipVal')
+                    : $(register[point]);
+            const box = el.getBoundingClientRect();
+            return [box.left + box.width / 2 - base.left, box.top + box.height / 2 - base.top];
+          };
+          const [ax, ay] = center(from),
+            [bx, by] = center(to);
+          const mx = (ax + bx) / 2 + (Math.abs(ax - bx) < 42 ? -72 : 0),
+            my = (ay + by) / 2 + (Math.abs(ay - by) < 40 ? 55 : 0);
+          const c =
+            from === 'link' || to === 'eip' ? 'var(--ip)' : from === 'esp' || to === 'esp' ? 'var(--sp)' : 'var(--bp)';
+          const k = ease(f),
+            blend = (a, m, b) => (1 - k) ** 2 * a + 2 * k * (1 - k) * m + k * k * b;
+          trail.setAttribute('d', 'M' + ax + ' ' + ay + ' Q' + mx + ' ' + my + ' ' + bx + ' ' + by);
+          trail.style.color = c;
+          chip.style.color = c;
+          text(chip, label);
+          const x = Math.max(2, Math.min(base.width - chip.offsetWidth - 2, blend(ax, mx, bx) - chip.offsetWidth / 2));
+          chip.style.transform = 'translate(' + x + 'px,' + (blend(ay, my, by) - chip.offsetHeight / 2) + 'px)';
+          chip.style.opacity = String(Math.min(1, f * 7, (1 - f) * 7));
+        }
+        function fillInstructions() {
+          $('instructions').innerHTML = ops
+            .map(
+              (o) =>
+                '<button class="code-row ' +
+                o.fn +
+                '" data-replay="' +
+                o.num +
+                '" aria-label="重演第 ' +
+                o.num +
+                ' 步 ' +
+                o.fn +
+                ' ' +
+                syntax(o) +
+                '" title="' +
+                pc(o.address) +
+                ' · ' +
+                o.title +
+                '"><span class="n">' +
+                padded(o.num) +
+                '</span><code>' +
+                syntax(o) +
+                '</code><span class="mean">' +
+                o.fn +
+                '</span></button>',
+            )
+            .join('');
+          $('skeleton').innerHTML = front
+            .map(
+              (n) =>
+                '<button data-jump="' +
+                n +
+                '"><span>' +
+                padded(n) +
+                '</span><code>' +
+                syntax(ops[n - 1]) +
+                '</code></button>',
+            )
+            .join('');
+          text($('sub4'), syntax(ops[8]));
+        }
+        function syncCode(step) {
+          const op = ops[Math.max(0, step - 1)],
+            fn = op.fn;
+          text($('fnTag'), fn);
+          $('fnTag').className = fn === 'func' ? 'sp' : 'bp';
+          text($('activeCpp'), source[op.line - 1].trim());
+          text($('mobileNum'), step ? '第 ' + step + ' 步' : '即将执行');
+          text($('mobileCode'), syntax(op));
+          $('mobileAsm').dataset.replay = op.num;
+          $('mobileAsm').setAttribute('aria-label', '重演第 ' + op.num + ' 步 ' + syntax(op));
+          const parent = $('instructions');
+          for (const row of parent.children) {
+            const num = Number(row.dataset.replay);
+            if (step === num) row.setAttribute('aria-current', 'step');
+            else row.removeAttribute('aria-current');
+            row.classList.toggle('done', num < step);
+            row.classList.toggle('is-next', step === 0 && num === 1);
+          }
+          const focus = parent.children[Math.max(0, step - 1)];
+          if (focus.offsetHeight) {
+            const middle = Math.floor((parent.clientHeight / focus.offsetHeight - 1) / 2);
+            parent.scrollTop = Math.max(0, focus.offsetTop - middle * focus.offsetHeight);
+          }
+          for (const b of $('jumps').children) b.setAttribute('aria-pressed', String(step === Number(b.dataset.jump)));
+          selectedLine = op.line;
+        }
+        function equations(step) {
+          const area = $('math');
+          area.replaceChildren();
+          if (!step) {
+            area.innerHTML = '<div class="operation ip">[0x1000] = 0x08048435</div>';
+            return;
+          }
+          const { seq } = result[step - 1];
+          seq.forEach((part, i) => {
+            const node = document.createElement(seq.length > 1 ? 'button' : 'div');
+            node.className = 'operation';
+            if (seq.length > 1) {
+              node.classList.add('num');
+              node.dataset.num = i + 1;
+              node.dataset.freeze = part.end;
+              node.title = '定格在第 ' + (i + 1) + ' 个动作结束时';
+            }
+            text(node, part.formula);
+            area.append(node);
+          });
+        }
+        function explain(p, done) {
+          if (!p) {
+            text($('stageTitle'), '刚进入 main');
+            text($('status'), '执行前');
+            text(
+              $('message'),
+              '启动代码刚执行完 call main，返回地址已在栈顶。接下来 main 把 5 传给 func。两次 ret 分别会从哪一格取地址？',
+            );
+            return;
+          }
+          const { op, part } = p;
+          text($('stageTitle'), op.title);
+          const groups = result[op.num - 1].seq;
+          const full = done && groups.at(-1) === p;
+          const tag =
+            op.kind === 'leave' && !full
+              ? part === 1
+                ? att
+                  ? 'movl %ebp, %esp'
+                  : 'mov esp, ebp'
+                : att
+                  ? 'popl %ebp'
+                  : 'pop ebp'
+              : full
+                ? '执行后'
+                : groups.length === 1
+                  ? '执行中'
+                  : '动作 ' + part + ' / ' + groups.length;
+          text($('status'), tag);
+          for (const [i, el] of [...$('math').children].entries()) {
+            el.classList.toggle('current', part === i + 1);
+            el.classList.toggle('wait', part < i + 1);
+            if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(done && i + 1 === part));
+          }
+          const intro =
+            op.kind === 'leave' && full
+              ? att
+                ? 'leave 相当于先 movl %ebp, %esp，再 popl %ebp。'
+                : 'leave 相当于先 mov esp, ebp，再 pop ebp。'
+              : '';
+          text($('message'), full ? intro + op.detail : p.help || op.detail);
+        }
+        const marks = result.slice(0, -1).map((row) => {
+          const mark = document.createElement('span');
+          mark.className = 'mark';
+          mark.style.left = (row.end * 100) / duration + '%';
+          mark.classList.toggle('landmark', [3, 6, 12, 15, 24].includes(row.op.num));
+          $('groove').insertBefore(mark, $('knob'));
+          return mark;
+        });
+        $('scrub').max = duration;
+        function render(force = false) {
+          if (pane !== 'trace') return;
+          const p = t === 0 ? null : phases.find((x) => x.end >= t);
+          const step = p?.op.num ?? 0,
+            raw = p ? (t - p.start) / (p.end - p.start) : 1;
+          const done = raw >= 1,
+            committed = raw >= 0.72;
+          const state = p ? (committed ? p.after : p.before) : frames[0];
+          if (force || step !== shownStep) {
+            root.dataset.step = step;
+            syncCode(step);
+            equations(step);
+            text($('count'), step + ' / ' + ops.length);
+            marks.forEach((mark, i) => mark.classList.toggle('passed', i < step - 1 || (i === step - 1 && done)));
+            shownStep = step;
+          }
+          const tag = (p?.start ?? -1) + '/' + done;
+          if (force || activePhase !== tag) {
+            explain(p, done);
+            activePhase = tag;
+            if (done && step > 0 && step < ops.length) marks[step - 1].classList.add('passed');
+            $('scrub').setAttribute(
+              'aria-valuetext',
+              step ? '第 ' + step + ' 步 ' + syntax(p.op) + (done ? ' 动作完成' : '') : '刚进入 main',
+            );
+          }
+          if (force || state !== shownState || root.dataset.part !== String(p?.part ?? 0)) {
+            root.dataset.part = p?.part ?? 0;
+            renderState(state, p);
+            shownState = state;
+          }
+          const ratio = t / duration;
+          $('progress').style.transform = 'scaleX(' + ratio + ')';
+          $('knob').style.left = 100 * ratio + '%';
+          $('scrub').value = Math.floor(t);
+          placePointers(p, raw, state);
+          flight(p, raw);
+          $('prev').disabled = t <= 0;
+          $('next').disabled = t >= duration;
+          const label = playing ? '暂停' : t === duration ? '重播' : t > 0 ? '继续' : '播放';
+          const play = $('play');
+          if (play.dataset.label !== label) {
+            play.dataset.label = label;
+            play.innerHTML =
+              icon(playing ? 'pause' : t === duration ? 'rewind' : 'play') + '<span>' + label + '</span>';
+          }
+          root.dataset.playing = String(playing);
+        }
+        function pause() {
+          cancelAnimationFrame(request);
+          playing = false;
+          lastTime = 0;
+        }
+        function jump(ms, force = false) {
+          pause();
+          t = Math.max(0, Math.min(duration, ms));
+          render(force);
+        }
+        function tick(now) {
+          if (!playing) return;
+          t = Math.min(until, t + Math.min(150, now - lastTime) * Number($('rate').value));
+          lastTime = now;
+          if (t >= until) pause();
+          render();
+          if (playing) request = requestAnimationFrame(tick);
+        }
+        function play(end = duration) {
+          pause();
+          if (t === duration) t = 0;
+          playing = true;
+          until = end;
+          lastTime = performance.now();
+          render();
+          request = requestAnimationFrame(tick);
+        }
+        function toggle() {
+          if (playing) jump(t);
+          else play();
+        }
+        function replay(n) {
+          jump(result[n - 1].start + 0.001, true);
+          play(result[n - 1].end);
+        }
+        function next() {
+          const target = result.find((r) => r.end > t);
+          jump(target ? target.end : duration);
+        }
+        function previous() {
+          const target = result.find((r) => r.end >= t);
+          jump(target ? target.start : 0);
+        }
+        $('play').onclick = toggle;
+        $('prev').onclick = previous;
+        $('next').onclick = next;
+        $('reset').onclick = () => jump(0, true);
+        $('scrub').onpointerdown = () => jump(t);
+        $('scrub').oninput = (e) => jump(Number(e.target.value));
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && playing) jump(t);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (
+            pane !== 'trace' ||
+            e.altKey ||
+            e.ctrlKey ||
+            e.metaKey ||
+            e.target.closest('input,select,textarea,summary,[contenteditable]')
+          )
+            return;
+          const key = e.code;
+          if (key === 'Space' && e.target.closest('button,a') && e.target.closest('button,a') !== $('play')) return;
+          const fns = {
+            ArrowLeft: previous,
+            ArrowRight: next,
+            Space: toggle,
+            Home: () => jump(0, true),
+            End: () => jump(duration, true),
+          };
+          if (Object.hasOwn(fns, key)) {
+            e.preventDefault();
+            if (e.repeat && key === 'Space') return;
+            fns[key]();
+          }
+        });
+        function highlightLine(line) {
+          selectedLine = line;
+          const matching = ops.filter((o) => o.line === line);
+          for (const e of $('cpp').querySelectorAll('button'))
+            e.setAttribute('aria-pressed', String(Number(e.dataset.line) === line));
+          for (const el of $('listing').children) el.classList.toggle('selected', Number(el.dataset.lineRef) === line);
+          const ranges = [];
+          for (const op of matching) {
+            const prev = ranges.at(-1);
+            if (prev && prev[1] + 1 === op.num) prev[1] = op.num;
+            else ranges.push([op.num, op.num]);
+          }
+          const desc = ranges.map(([from, to]) => (from === to ? from : from + '～' + to)).join('、');
+          text($('matchNote'), '第 ' + line + ' 行对应第 ' + desc + ' 步，共 ' + matching.length + ' 条指令。');
+        }
+        function codeView() {
+          $('cpp').innerHTML = source
+            .map((line, i) =>
+              line
+                ? '<button data-line="' +
+                  (i + 1) +
+                  '"><span>' +
+                  (i + 1) +
+                  '</span><code>' +
+                  line.replace(/\b(int|return)\b/g, '<strong>$1</strong>') +
+                  '</code></button>'
+                : '<div class="blank"></div>',
+            )
+            .join('');
+          $('listing').innerHTML = ops
+            .map(
+              (o) =>
+                '<button class="' +
+                o.fn +
+                '" data-line-ref="' +
+                o.line +
+                '" data-jump="' +
+                o.num +
+                '" title="' +
+                o.bytes +
+                ' · ' +
+                o.title +
+                '"><span>' +
+                padded(o.num) +
+                '</span><span class="fn">' +
+                o.fn +
+                '</span><span class="addr">' +
+                pc(o.address) +
+                '</span><code>' +
+                asm(o, att, true) +
+                '</code></button>',
+            )
+            .join('');
+          highlightLine(selectedLine);
+          text($('downloadAsm'), '下载 ' + mode() + ' .s');
+          text(
+            $('emitAsm'),
+            'g++ -m32 -O0 -fno-pie -fno-stack-protector -fno-omit-frame-pointer -mpreferred-stack-boundary=2 -S ' +
+              (att ? '-masm=att main.cpp -o main-att.s' : '-masm=intel main.cpp -o main.s'),
+          );
+        }
+        function table() {
+          const names = ['ebp', 'esp', 'eip', 'eax', 'edx'];
+          const title =
+            '<div class="thead"><span>执行后</span>' +
+            names.map((k) => '<span>' + k.toUpperCase() + '</span>').join('') +
+            '</div>';
+          const entries = frames.map((frame, i) => {
+            if (!allSteps && !keys.includes(i)) return '';
+            const op = ops[i - 1],
+              cols = names
+                .map((k) => {
+                  const changed = !!i && frames[i - 1][k] !== frame[k];
+                  return '<span class="' + (changed ? 'changed' : '') + '">' + format(k, frame[k]) + '</span>';
+                })
+                .join('');
+            return (
+              '<button data-jump="' +
+              i +
+              '" class="' +
+              (stepAt(t) === i ? 'selected' : '') +
+              '" title="' +
+              (op?.title ?? '刚进入 main') +
+              '"><span class="tag"><b>' +
+              padded(i) +
+              '</b><code>' +
+              (op ? syntax(op) : 'main 入口') +
+              '</code></span>' +
+              cols +
+              '</button>'
+            );
+          });
+          $('frameRows').innerHTML = title + entries.join('');
+          $('keyOnly').setAttribute('aria-pressed', String(!allSteps));
+          $('allRows').setAttribute('aria-pressed', String(allSteps));
+        }
+        function setSyntax(isAtt) {
+          att = isAtt;
+          $('intel').setAttribute('aria-pressed', String(!att));
+          $('att').setAttribute('aria-pressed', String(att));
+          fillInstructions();
+          codeView();
+          table();
+          render(true);
+        }
+        $('intel').onclick = () => setSyntax(false);
+        $('att').onclick = () => setSyntax(true);
+        $('keyOnly').onclick = () => {
+          allSteps = false;
+          table();
+        };
+        $('allRows').onclick = () => {
+          allSteps = true;
+          table();
+        };
+        function download(name, data) {
+          const url = URL.createObjectURL(new Blob([data], { type: 'text/plain;charset=utf-8' }));
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = name;
+          document.body.append(anchor);
+          anchor.click();
+          anchor.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
+        $('downloadCpp').onclick = () => download('main.cpp', source.join('\n') + '\n');
+        $('downloadAsm').onclick = () => download(att ? 'main-att.s' : 'main.s', files[att ? 1 : 0]);
+        $('downloadEntry').onclick = () => download('entry.s', files[2]);
+        const quiz = [
+          [
+            '执行 sub esp, 16 后，ESP 指向哪里？',
+            ['0x0FEC', '0x0FF0', '0x100C'],
+            0,
+            'push ebp 已把 ESP 从 0x1000 降到 0x0FFC，再减 0x10 得到 0x0FEC。',
+            3,
+          ],
+          [
+            '执行 call func 时，压入的是什么？',
+            ['参数 5', '0x080484EC', '0x08048515'],
+            2,
+            '参数在上一条 push 时入栈。call 把下一条指令的地址压栈，跳转的目标才是 0x080484EC。',
+            6,
+          ],
+          [
+            'func 建好栈帧后，参数 x 在哪里？',
+            ['[EBP−4]', '[EBP+8]', '[EBP+4]'],
+            1,
+            '[EBP] 保存 main 的帧指针，[EBP+4] 保存返回地址，再往上 4 字节才是 x。',
+            10,
+          ],
+          [
+            'func 执行完 leave，下一条 ret 会读到什么？',
+            ['0x08048515', '0x0FFC', '8'],
+            0,
+            'leave 恢复了 main 的 EBP。此刻 ESP 指向 0x0FE4，里面是回到 main 的指令地址。8 由 EAX 带回。',
+            14,
+          ],
+          [
+            'func 返回后，谁负责回收参数占用的 4 字节？',
+            ['func 的 leave', 'func 的 ret', 'main 的 add esp, 4'],
+            2,
+            '本例遵循 cdecl 调用约定。ret 取走返回地址后，参数仍在 0x0FE8，调用者 main 随后回收它。',
+            16,
+          ],
+          [
+            'main 执行完最后的 ret，EAX 中是多少？',
+            ['5', '9', '8'],
+            1,
+            'func 先返回 5 + 3 = 8，main 再返回 8 + 1 = 9。ret 从栈中恢复 EIP，EAX 仍是 9。',
+            25,
+          ],
+        ];
+        let answers = [];
+        function resetQuiz() {
+          answers = quiz.map(() => -1);
+          $('questions').innerHTML = quiz
+            .map(
+              ([q, choices], i) =>
+                '<article><h3><span>' +
+                padded(i + 1) +
+                '</span>' +
+                q +
+                '</h3><div class="options">' +
+                choices
+                  .map(
+                    (value, k) =>
+                      '<button data-q="' + i + '" data-answer="' + k + '" aria-pressed="false">' + value + '</button>',
+                  )
+                  .join('') +
+                '</div><div class="feedback" role="status"></div></article>',
+            )
+            .join('');
+          score();
+        }
+        function score() {
+          const answered = answers.filter((v) => v !== -1).length,
+            right = answers.filter((v, i) => v === quiz[i][2]).length;
+          text(
+            $('score'),
+            '已答 ' +
+              answered +
+              ' / ' +
+              quiz.length +
+              '　答对 ' +
+              right +
+              ' 题' +
+              (quiz.length === right ? '，全部正确！' : ''),
+          );
+        }
+        function answer(i, k) {
+          answers[i] = k;
+          const [, , right, why, jump] = quiz[i],
+            block = $('questions').children[i],
+            pass = k === right;
+          for (const el of block.querySelectorAll('.options button')) {
+            const selected = Number(el.dataset.answer) === k;
+            el.setAttribute('aria-pressed', String(selected));
+            el.classList.toggle('correct', selected && pass);
+          }
+          block.querySelector('.feedback').innerHTML =
+            '<p class="' +
+            (pass ? 'ip' : 'sp') +
+            '">' +
+            (pass ? '答对了。' : '再想一想。') +
+            why +
+            '</p><button data-jump="' +
+            jump +
+            '" class="goto">回看第 ' +
+            jump +
+            ' 步 ' +
+            icon('fw') +
+            '</button>';
+          score();
+        }
+        $('quizReset').onclick = resetQuiz;
+        function show(name, update = false) {
+          if (!Object.hasOwn(nav, name)) name = 'trace';
+          pause();
+          pane = name;
+          root.dataset.pane = pane;
+          for (const [key, id] of Object.entries(nav)) $(id).hidden = key !== pane;
+          for (const a of document.querySelectorAll('[data-pane][href]')) {
+            if (a.dataset.pane === pane) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+          }
+          if (update && !chat && location.hash !== '#' + pane) {
+            try {
+              history.pushState(null, '', '#' + pane);
+            } catch {
+              location.hash = pane;
+            }
+          }
+          if (pane === 'trace') render(true);
+          if (pane === 'frames') table();
+          if (pane === 'code') highlightLine(selectedLine);
+          if (update && !chat) window.scrollTo(0, 0);
+        }
+        root.addEventListener('click', (e) => {
+          const navLink = e.target.closest('a[href^="#"]');
+          if (navLink && !e.ctrlKey && !e.metaKey) {
+            e.preventDefault();
+            show(navLink.hash.slice(1), true);
+            return;
+          }
+          const button = e.target.closest('button');
+          if (!button) return;
+          const data = button.dataset;
+          if ('replay' in data) replay(Number(data.replay));
+          else if ('freeze' in data) jump(Number(data.freeze));
+          else if ('jump' in data) {
+            t = stopAt(Number(data.jump));
+            if (pane === 'trace') jump(t, true);
+            else show('trace', true);
+          } else if ('line' in data) highlightLine(Number(data.line));
+          else if ('q' in data) answer(Number(data.q), Number(data.answer));
+        });
+        window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+        if (!chat && /^https?:$/.test(location.protocol)) $('back').hidden = false;
+        const resize = () => {
+          if (pane === 'trace') render(true);
+        };
+        new ResizeObserver(resize).observe($('map'));
+        window.addEventListener('resize', resize);
+        resetQuiz();
+        setSyntax(false);
+        show(chat ? 'trace' : location.hash.slice(1));
+      })();
+    </script>
+  </body>
+</html>
