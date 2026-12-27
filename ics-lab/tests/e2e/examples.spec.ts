@@ -1,6 +1,44 @@
 import { expect, test } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 
+test('第 7 章习题 4 先展示完整原题和无标注题图，再进入推演和答案', async ({ page }) => {
+  await page.goto('/examples/memory-library.html');
+  const problem = page.getByRole('region', { name: '教材原题' });
+  await expect(problem).toBeInViewport();
+  await expect(problem).toContainText('按字节编址，虚拟地址 16 位，物理地址 12 位，页大小为 128 B');
+  await expect(problem).toContainText('TLB 采用 4 路组相联方式，共有 16 个页表项');
+  await expect(problem).toContainText('直接映射方式，块大小为 4 B，共 16 行');
+  await expect(problem).toContainText('图 7.27 中数据都为十六进制形式');
+  await expect(problem.getByRole('listitem')).toHaveText([
+    /虚拟页号.*TLB 标记.*TLB 组索引/,
+    /物理页号.*页内偏移量/,
+    /标记字段、行索引字段和块内地址字段/,
+    /067AH.*short.*说明 CPU 读取虚拟地址 067AH 中内容的过程/,
+  ]);
+  await expect(problem).not.toContainText('2D4AH');
+  const figure = problem.getByRole('button', {name:'放大图 7.27'});
+  const src = await figure.locator('img').getAttribute('src');
+  expect(src).toBe(await page.locator('.tracepic > image').getAttribute('href'));
+  await figure.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await page.locator('dialog img').getAttribute('src')).toBe(src);
+  await page.keyboard.press('Escape');
+  await expect(figure).toBeFocused();
+  await page.getByRole('button', {name:'收起原题'}).click();
+  await expect(problem).toBeHidden();
+  await page.locator('.dots button').nth(2).click();
+  await expect(problem).toBeHidden();
+  await page.getByRole('button', {name:'展开原题'}).click();
+  await expect(page.locator('.trstep.active')).toContainText('查页表');
+  await problem.getByRole('button', {name:'看第（4）问推演'}).click();
+  await expect(page.locator('.trstep.active')).toContainText('选第 0 组');
+  await expect(page.locator('.tracectrl')).toBeInViewport();
+  await problem.getByRole('link', {name:'核对四问答案'}).click();
+  await expect(page.locator('.keytable')).toContainText('V15~9');
+  await page.getByRole('link', {name:'回看原题'}).click();
+  await expect(problem).toBeInViewport();
+});
+
 test('例题精选首题包含完整推演，可返回列表，下载的 HTML 可离线使用', async ({ page, context }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -39,6 +77,8 @@ test('例题精选首题包含完整推演，可返回列表，下载的 HTML �
   await download.saveAs(saved);
   await context.setOffline(true);
   await page.goto(pathToFileURL(saved).href);
+  await expect(page.locator('.exercise-parts > li')).toHaveCount(4);
+  await expect.poll(() => page.locator('.exercise-figure img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(600);
   await expect(page.locator('.laststrip')).toContainText('2D4AH');
   await expect(page.locator('.to-index')).toBeHidden();
   await page.getByRole('button', {name:'思路图', exact:true}).click();
