@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { workbenchFor, workbenchNumbers } from '../src/core/algorithms/workbench';
 import { initialValues, restoreValues, type Result } from '../src/core/algorithms/workbench/model';
-import { isStarred, loadAllUnits, readingLists } from '../src/content';
+import { isStarred, loadAllUnits } from '../src/content';
 
 const units=await loadAllUnits();
 function run(num:string,...values:number[]) {
@@ -11,9 +11,10 @@ function run(num:string,...values:number[]) {
 const s=(num:string,...values:number[])=>run(num,...values).steps.map(step=>step[1]);
 
 describe('全书新增的实验和教材范围',()=>{
-  it('保留前九章原 125 个入口，星号为单独 34 项，另有高章 34 项',()=>{
-    expect(readingLists.map(x=>x.units.length)).toEqual([193,125,34,34]);
-    expect([...new Set(readingLists.slice(1).flatMap(x=>x.units.map(u=>u.unitId)))]).toHaveLength(193);
+  it('全书统一按教材顺序收录 193 个单元，其中 34 个标星',()=>{
+    expect(units).toHaveLength(193);
+    expect(units.filter(isStarred)).toHaveLength(34);
+    expect(new Set(units.map(u=>u.unitId)).size).toBe(units.length);
     const added=units.filter(u=>isStarred(u)||u.chapter>=10);
     expect(added.map(u=>u.bookNumber).sort()).toEqual(workbenchNumbers().sort());
     for (const u of added) {

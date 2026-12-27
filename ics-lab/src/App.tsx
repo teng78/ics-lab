@@ -95,7 +95,7 @@ export function App() {
     return <StandaloneDemo key={second + (route.query.d ?? '')} unitId={second} definition={route.query.d}
       panel={route.query.panel} snapshot={route.query.v}/>;
   }
-  if (route.segments.length === 0) page = <HomePage scopeKey={route.query.scope} />;
+  if (route.segments.length === 0) page = <HomePage />;
   else if (first === 'chapter' && second) page = <ChapterPage key={second}
     chapterNumber={Number.parseInt(second, 10)} query={route.query}/>;
   else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;

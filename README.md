@@ -1,6 +1,6 @@
 [![ICS Lab · 计算机系统实验室。按 IEEE 754 单精度格式拆解 0xC0A00000 得到 −5.0。](.github/overview.svg)](https://teng78.github.io/ics-lab/#/unit/u-2-3-3?a=lab-2-3-3-ieee754)
 
-**[打开 ICS Lab](https://teng78.github.io/ics-lab/)** · [★ 星标内容](https://teng78.github.io/ics-lab/#/?scope=star) · [第 10–12 章](https://teng78.github.io/ics-lab/#/?scope=later) · [前九章非星标](https://teng78.github.io/ics-lab/#/?scope=core) · [全书互动速记 HTML](https://teng78.github.io/ics-lab/ics-guide.html)
+**[全书目录](https://teng78.github.io/ics-lab/)** · [例题精选](https://teng78.github.io/ics-lab/#/examples) · [跨章串讲](https://teng78.github.io/ics-lab/#/graph) · [全书互动速记 HTML](https://teng78.github.io/ics-lab/ics-guide.html)
 
 配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）复习。全书 **12 章、56 节、[193 个学习单元](ics-lab/docs/coverage.md)**，含 34 个教材星标单元。每章有提要、概念速记和易混点对照，每个单元都有可调参数的实验、例题和自测。
 
@@ -24,7 +24,7 @@
 - **查表和调试**　[速查表](https://teng78.github.io/ics-lab/#/sheets)收录 IA-32 寄存器、汇编指令和 C 类型三份 PDF。[附录 A](https://teng78.github.io/ics-lab/#/sheets/gcc)可以组合 GCC 命令，[附录 B](https://teng78.github.io/ics-lab/#/sheets/gdb)用同一个小程序对照 GDB 的 `step` 和 `next`。
 - **离线和分享**　从首页下载「全书互动速记」，双击单个 HTML 就能断网使用提要、速记、串讲、实验和互动附录。完整讲义、练习、试卷和 PDF 在主站，两个独立例题可按需另存。分享链接仅带实验编号和输入参数。
 
-无需登录。笔记、错题与进度存于本机浏览器，换设备前可在[备份页](https://teng78.github.io/ics-lab/#/backup)导出 JSON。目录筛选共用学习记录，全书进度按 193 个单元统计。
+首页按教材顺序列出全部 12 章。★ 标在相应小节旁，全书进度统一按 193 个单元统计。无需登录，笔记、错题与进度存于本机浏览器，换设备前可在[备份页](https://teng78.github.io/ics-lab/#/backup)导出 JSON。
 
 站点使用 Vite、React、TypeScript 和 KaTeX，采用哈希路由与相对路径（`base: './'`）。源码在 `main`，GitHub Pages 从 `gh-pages` 分支根目录发布静态产物。
 

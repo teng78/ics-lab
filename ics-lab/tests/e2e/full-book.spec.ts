@@ -1,35 +1,30 @@
 import { expect,test } from '@playwright/test';
 
-test('全书、原有范围、星标与新增三章使用同一份进度，筛选链接可分享',async({page})=>{
-  await page.goto('/#/');
-  const filters=page.getByRole('group',{name:'筛选课程目录'});
+test('只显示一份全书目录，旧链接也能看到全部章节和统一的进度',async({page})=>{
   const unitLinks=page.locator('.chapter-index .unit-list a');
-  await expect(filters.locator('small')).toHaveText(['193','125','34','34']);
-  await filters.getByText('星标内容',{exact:false}).first().click();
-  await expect(page).toHaveURL(/scope=star/);
-  await expect(unitLinks).toHaveCount(34);
-  await expect(unitLinks.locator('.book-star')).toHaveCount(34);
-  await page.reload();
-  await expect(unitLinks).toHaveCount(34);
+  const rows=page.locator('.chapter-row');
+  for(const suffix of ['', '?scope=core','?scope=star','?scope=later']){
+    await page.goto('/#/'+suffix);
+    await expect(rows).toHaveCount(12);
+    await expect(page.getByRole('group',{name:'筛选课程目录'})).toHaveCount(0);
+    await expect(page.locator('.chapter-index .section-head button')).toHaveCount(1);
+    await expect(page.locator('.progress-line')).toContainText('0 / 193');
+    await page.getByRole('button',{name:'全部展开'}).click();
+    await expect(unitLinks).toHaveCount(193);
+    await expect(unitLinks.locator('.book-star')).toHaveCount(34);
+    await expect(unitLinks.first()).toContainText('1.1.1');
+    await expect(unitLinks.last()).toContainText('12.4.2');
+    if(suffix!=='?scope=later')await page.getByRole('button',{name:'全部收起'}).click();
+  }
   await unitLinks.filter({hasText:'逻辑地址到线性地址'}).click();
   await expect(page.locator('article.unit .unit__crumb .book-star')).toContainText('★ 所属节 7.5 标星');
   await expect(page.locator('article.unit h1')).toContainText('7.5.1');
   await page.keyboard.press('r');
   await expect(page.getByRole('button',{name:'取消已读'}).first()).toBeVisible();
   await page.goBack();
-  await expect(page.locator('.scope-status')).toContainText('1 / 34');
-  await filters.locator('button').last().click();
-  await expect(unitLinks).toHaveCount(34);
-  await expect(unitLinks.locator('.book-star')).toHaveCount(0);
-  await expect(page.locator('.scope-status')).toContainText('0 / 34');
-  await expect(page.locator('.home-start span')).toContainText('10.1.1');
-  await filters.locator('button').nth(1).click();
-  await expect(page.locator('.chapter-row')).toHaveCount(9);
-  await page.getByRole('button',{name:'全部展开'}).click();
-  await expect(unitLinks).toHaveCount(125);
-  await filters.locator('button').first().click();
-  await expect(page.locator('.chapter-row')).toHaveCount(12);
+  await expect(rows).toHaveCount(12);
   await expect(page.locator('.progress-line')).toContainText('1 / 193');
+  await expect(page.locator('.home-start span')).toContainText('7.5.1');
 });
 
 test('星标讲义与往年卷能按小问双向定位',async({page})=>{

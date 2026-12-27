@@ -8,7 +8,7 @@
 
 1. 确认目标小节在 `src/content/manifest/textbook-toc.json` 里（没有就先补目录）。
 2. 确认它在 `src/content/manifest/publish-config.json` 的发布范围内：
-   - 当前发布第 1–12 章的全部教材单元，含自身或所属节带星号的单元。首页的 `core`、`star`、`later` 只筛选目录。
+   - 当前发布第 1–12 章的全部教材单元，含自身或所属节带星号的单元。目录、学习入口和进度共用一份全书清单。
    - 在独立配置中可用 `excludeStarredAncestorsAndSelf` 排除星标，或用 `excludeSubtrees` 指定子树。
    - 需要额外开放时用 `includeOverrides`（写祖先或自身的教材节号，后代自动跟随）；
    - 需要下线时用 `disabled`（节点及其后代一起移除）。
