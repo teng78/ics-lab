@@ -742,6 +742,166 @@
         display: block;
       }
 
+      .exercise-tools,
+      .exercise-actions,
+      .exercise-copy h2,
+      .exercise-caption {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .exercise:not([hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        margin-bottom: 26px;
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        background: var(--paper);
+      }
+      .exercise-copy {
+        padding: 24px 28px;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+      .exercise-copy h2 {
+        gap: 9px;
+        margin-bottom: 12px;
+        font-size: 20px;
+      }
+      .exercise-copy h2 svg,
+      .exercise-parts .part-no {
+        color: var(--blue);
+      }
+      .exercise-copy p {
+        text-indent: 2em;
+        color: inherit;
+      }
+      .exercise-copy b,
+      .exercise-copy strong {
+        white-space: nowrap;
+        color: #163e89;
+      }
+      .exercise-ask {
+        margin-top: 16px;
+        font-weight: 600;
+      }
+      .exercise-parts {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+      }
+      .exercise-parts li {
+        display: grid;
+        grid-template-columns: 2.6em minmax(0, 1fr);
+        margin-top: 7px;
+        text-wrap: pretty;
+      }
+      .exercise-parts .part-no {
+        margin-left: -0.45em;
+        font-weight: 600;
+      }
+      .exercise-actions {
+        margin-top: 20px;
+      }
+      .exercise-figure {
+        min-width: 0;
+        align-self: center;
+        border-left: 1px solid var(--stroke);
+        margin: 22px 0;
+        padding: 0 22px;
+      }
+      .exercise-figure button,
+      .exercise-figure img,
+      .exercise-zoom img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .exercise-figure button {
+        cursor: zoom-in;
+      }
+      .exercise-caption {
+        justify-content: space-between;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+        gap: 6px;
+        text-align: left;
+      }
+      .exercise-caption .link {
+        align-items: center;
+        gap: 4px;
+      }
+      .exercise-figure button:hover .link {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .exercise-zoom {
+        width: min(94%, clamp(680px, 102dvh - 72px, 1100px));
+      }
+      .exercise-zoom #popbody {
+        padding: 12px 16px;
+      }
+      .exercise-zoom img {
+        min-width: 620px;
+      }
+      .tracectrl h2 {
+        font-size: 19px;
+        white-space: nowrap;
+      }
+      @media (max-width: 1200px) {
+        .exercise:not([hidden]) {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        }
+        .exercise-copy {
+          padding: 20px;
+          font-size: 15px;
+        }
+        .exercise-figure {
+          padding: 0 16px;
+        }
+      }
+      @media (max-width: 980px) {
+        .exercise-zoom {
+          width: 96%;
+        }
+        .exercise:not([hidden]) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .exercise-figure {
+          margin: 0 0 20px;
+          border: 0;
+          padding: 0 20px;
+        }
+        .tracectrl h2 {
+          display: none;
+        }
+      }
+      @media print {
+        .exercise-tools,
+        .exercise-actions {
+          display: none;
+        }
+        .exercise:not([hidden]) {
+          display: block;
+          border: 0;
+          break-after: page;
+        }
+        .exercise-copy {
+          padding: 0;
+          font-size: 13px;
+          line-height: 1.55;
+        }
+        .exercise-figure {
+          width: 70%;
+          margin: 16px auto 0;
+          padding: 0;
+          border: 0;
+          break-inside: avoid;
+        }
+      }
+
       .traceboard {
         border: 1px solid #dce4ee;
         background: white;
@@ -2421,24 +2581,45 @@
         .traceboard {
           break-inside: avoid;
         }
-        .traceboard .tracebody {
-          grid-template-columns: 1.4fr 1fr;
+        :root:has(.traceboard) {
+          background: white;
+        }
+        .traceboard:not(.poster) .tracebody {
+          display: block;
+          padding: 10px 14px;
+        }
+        .traceboard .traceside {
+          max-width: 145mm;
+          margin: 0 auto 10px;
         }
         .traceboard .tracelist {
-          display: block !important;
+          display: grid !important;
           grid-row: auto !important;
+          grid-template-columns: 1fr 1fr;
+          gap: 5px 10px;
         }
         .traceboard .tracelist .trstep {
           display: flex !important;
+          gap: 6px;
+          padding: 4px;
+          line-height: 1.45;
+        }
+        .traceboard .startstrip,
+        .traceboard .laststrip {
+          padding: 10px;
+          gap: 14px;
+        }
+        .traceboard .laststrip b {
+          width: auto;
         }
         .trstep strong {
           font-size: 12px;
         }
-        .trstep .tdesc,
-        .trstep code {
-          font-size: 10px;
+        .traceboard .trstep .tdesc,
+        .traceboard .trstep code {
+          font-size: 11px;
         }
-        .tracegroup {
+        .tracepic g[opacity] {
           opacity: 1 !important;
         }
         * {
@@ -15320,6 +15501,7 @@ const paths = {
   pointer: 'M4 3l6 18 2-8 8-3zM14 15l5 5',
   swap: 'M4 7h16l-4-4m4 14H4l4 4',
   up: 'm6 15 6-6 6 6',
+  zoom: 'M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM7 10.5h7M10.5 7v7',
 };
 const ic = (name, size = 18) =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
@@ -15790,14 +15972,48 @@ function traceBoard(n = 0, print = false) {
  <div class="tracelist">${n ? zoomLine(n) : ''}${traceSteps.map(([title, desc, math, c], i) => `<button class="trstep ${n === i + 1 ? 'active' : ''}" style="--c:${c}" data-do="trace:${i + 1}" aria-pressed="${n === i + 1}"><i>${i + 1}</i><span><strong>${title}</strong><span class="tdesc">${desc}</span><code>${math}</code></span></button>`).join('')}</div></div>
  <div class="laststrip"><b>按 x86 小端序合并</b><span><em>2D</em> 高字节</span><span><em>4A</em> 低字节</span>${ic('next', 23)}<strong>short = ${H(r.val, 4)}</strong></div></div>`;
 }
+// 教材电子版第 1719–1720 页。读题和推演共用图 7.27 的数据，未标注的图不提示查找路径。
+let problemOpen = true;
+const problemFigure = `<img src="${figSrc}" width="600" height="536" alt="图 7.27，上方为 TLB，下方左侧为页表前 16 项，右侧为 L1 Data Cache。">`;
+function textbookProblem() {
+  return `<section class="exercise" id="exercise" aria-labelledby="exercise-title" ${problemOpen ? '' : 'hidden'}>
+    <div class="exercise-copy">
+      <h2 id="exercise-title">${ic('book', 21)}教材原题</h2>
+      <p>假定一个计算机系统中有一个 TLB 和一个 L1 Data Cache。该系统按字节编址，虚拟地址 <b>16 位</b>，物理地址 <b>12 位</b>，页大小为 <b>128 B</b>；TLB 采用 <b>4 路组相联</b>方式，共有 <b>16 个页表项</b>；L1 Data Cache 采用<b>直接映射</b>方式，块大小为 <b>4 B</b>，共 <b>16 行</b>。在系统运行到某一时刻时，TLB、页表和 L1 Data Cache 中的部分内容如图 7.27 所示。</p>
+      <div class="exercise-ask">请问（假定图 7.27 中数据都为十六进制形式）：</div>
+      <ol class="exercise-parts" role="list">
+        <li><span class="part-no">（1）</span><span>虚拟地址中哪几位表示虚拟页号？哪几位表示页内偏移量？虚拟页号中哪几位表示 TLB 标记？哪几位表示 TLB 组索引？</span></li>
+        <li><span class="part-no">（2）</span><span>物理地址中哪几位表示物理页号？哪几位表示页内偏移量？</span></li>
+        <li><span class="part-no">（3）</span><span>物理地址如何划分成标记字段、行索引字段和块内地址字段？</span></li>
+        <li><span class="part-no">（4）</span><span>若从虚拟地址 <strong>067AH</strong> 中读取一个 <strong>short</strong> 型变量，则这个变量的值为多少？说明 CPU 读取虚拟地址 067AH 中内容的过程。</span></li>
+      </ol>
+      <div class="exercise-actions">
+        ${btn('begintrace', '看第（4）问推演' + ic('down', 17), 'primary')}
+        ${link('review', '核对四问答案' + ic('next', 16))}
+      </div>
+    </div>
+    <figure class="exercise-figure">
+      <button data-do="zoomproblem" aria-label="放大图 7.27" aria-haspopup="dialog">
+        ${problemFigure}
+        <span class="exercise-caption"><span>图 7.27　TLB、页表和 L1 Data Cache 中的部分内容（重绘）</span>
+          <span class="link">${ic('zoom', 16)}放大查看</span>
+        </span>
+      </button>
+    </figure>
+  </section>`;
+}
 function renderTrace() {
   return (
     heading(
       '跟着题图读出一个 short',
-      '第 7 章习题 4 · 点编号放大题表，跟着 067AH 找到两个字节。',
-      btn('poster', ic('save') + '保存标注图'),
+      '第 7 章习题 4 · 先划分地址字段，再从 067AH 开始读两个字节。',
+      `<div class="exercise-tools">
+        ${btn('toggleproblem', problemOpen ? '收起原题' + ic('up') : '展开原题' + ic('down'), 'link', `aria-expanded="${problemOpen}" aria-controls="exercise"`)}
+        ${btn('poster', ic('save') + '保存标注图')}
+      </div>`,
     ) +
-    `<div class="tracectrl">${btn('trace:0', '全程', 'navbtn ' + (frameNo === 0 ? 'blueon' : ''))}
+    textbookProblem() +
+    `<div class="tracectrl"><h2>第（4）问推演</h2>${btn('trace:0', '全程', 'navbtn ' + (frameNo === 0 ? 'blueon' : ''))}
  <div class="dots">${traceSteps.map((a, i) => btn('trace:' + (i + 1), i + 1, 'dot ' + (frameNo === i + 1 ? 'picked' : ''), `aria-label="第 ${i + 1} 步" aria-pressed="${frameNo === i + 1}"`)).join('')}</div>
  ${btn('tplay', tracePlaying ? ic('pause', 16) + '暂停' : ic('play', 16) + '自动演示', 'link')}
  <div class="tcontrols">${btn('tprev', ic('prev', 16) + '上一步', 'outline', frameNo === 0 ? 'disabled' : '')}${btn('tnext', frameNo === 6 ? '看全程' : '下一步' + ic('next', 16), 'primary')}</div></div>
@@ -16326,7 +16542,7 @@ function renderReview() {
     heading(
       '原题四问与自测',
       '教材图 7.27 给出的是一个时刻的快照。下面的答案始终使用原题地址 067AH。',
-      btn('origtable', ic('table') + '查看图 7.27'),
+      `<div class="exercise-tools">${link('trace', ic('book') + '回看原题')}${btn('origtable', ic('table') + '查看图 7.27')}</div>`,
     ) +
     `<div class="reviewgrid"><section class="sheet"><h2>第 4 题 · 按字节编址</h2><p>虚拟地址 16 位，物理地址 12 位，每页 128 B。TLB 共 16 项、4 路组相联。L1 数据 Cache 直接映射，共 16 行，每块 4 B。</p>
  <h3>前三问 · 各字段取哪几位？</h3>
@@ -16370,6 +16586,7 @@ function position() {
   $('#pop').close();
   const key = location.hash.slice(1);
   route = Object.hasOwn(renderers, key) ? key : 'trace';
+  if (route === 'trace') problemOpen = true;
   document.querySelectorAll('nav a').forEach((a) => {
     if (a.hash === '#' + route) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -16432,6 +16649,17 @@ document.addEventListener('click', (e) => {
   if (k !== 'play') stopAuto();
   if (k !== 'tplay') stopTrace();
   switch (k) {
+    case 'toggleproblem':
+      problemOpen = !problemOpen;
+      break;
+    case 'zoomproblem':
+      modal('图 7.27 · 题设数据（十六进制）', problemFigure, 'exercise-zoom');
+      return;
+    case 'begintrace':
+      frameNo = 1;
+      paint('trace:1');
+      revealTrace();
+      return;
     case 'tplay':
       playTrace();
       return;
