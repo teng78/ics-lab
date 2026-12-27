@@ -35,6 +35,7 @@ import { SymbolResolverLab } from './SymbolResolverLab';
 import { TlbCacheLab } from './TlbCacheLab';
 import { VnStepperLab } from './VnStepperLab';
 import { X86StepperLab } from './X86StepperLab';
+import { WorkbenchLab } from './WorkbenchLab';
 
 export interface LabProps {
   spec: LabSpec;
@@ -43,6 +44,7 @@ export interface LabProps {
 }
 
 const registry: Record<string, ComponentType<LabProps>> = {
+  'workbench': WorkbenchLab,
   'vn-stepper': VnStepperLab,
   'build-pipeline': BuildPipelineLab,
   'layer-pairing': LayerPairingLab,

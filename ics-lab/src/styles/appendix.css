@@ -1,0 +1,61 @@
+.commands { color:var(--fg); line-height:1.75; min-width:0; font-size:16px; overflow-wrap:anywhere }
+.commands p { margin:10px 0 15px; text-indent:2em }
+.commands .cmd-heading { margin:27px 0 12px }
+.commands .cmd-heading h2,.commands h3 { color:var(--fg); margin:3px 0 12px; padding:0; border:none; line-height:1.45 }
+.commands .cmd-heading h2 { font-size:26px }
+.commands h3 { font-size:19px }
+.commands small,.commands [role="search"]>span { color:var(--fg-soft); font-size:14px }
+.commands code,.commands pre { font-family:var(--mono); font-size:.94em; color:inherit; padding:0; background:none }
+.commands pre { white-space:pre-wrap; margin:8px 0 }
+.cmd-experiment { margin:20px 0 24px; padding:22px; border:1px solid var(--border); border-radius:14px }
+.cmd-experiment summary { color:var(--accent); cursor:pointer }
+.cmd-experiment details { font-size:14px }
+.commands :is(button,select,input[type=search]) { background:var(--bg); color:var(--fg); padding:6px 11px; line-height:1.55; border:1px solid var(--border); border-radius:7px; font-size:14px }
+.commands button:not(:disabled):hover,.commands select:hover { color:var(--accent); border-color:var(--accent) }
+.commands button:disabled { opacity:.46 }
+.cmd-stages { display:grid; gap:10px; grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 }
+.commands .cmd-stages button { flex-direction:column; display:flex; align-items:start; padding:10px 16px; border-radius:10px; gap:5px }
+.commands .cmd-stages b { font:600 17px/1.6 var(--mono) }
+.commands .cmd-stages [data-before=true] { background:var(--bg-soft) }
+.commands .cmd-stages [aria-pressed=true] { border-color:var(--accent); background:var(--tint); color:var(--accent) }
+.commands .cmd-stages [aria-pressed=true] small { color:inherit }
+.cmd-options,.cmd-options label,.cmd-shell,.cmd-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px }
+.cmd-options label { font-size:15px; gap:6px }
+.cmd-options input { accent-color:var(--accent); min-width:0 }
+.cmd-options select { max-width:100% }
+.cmd-options label:has(input[type=search]) { flex:1; min-width:min(240px,100%) }
+.cmd-options label input[type=search] { flex:1 }
+.cmd-shell { border-radius:9px; padding:12px 15px; gap:10px; margin:14px 0; background:#142644; color:#f7f9ff }
+.cmd-shell code { flex:1; min-width:160px; user-select:all }
+.commands .cmd-shell button { flex:none; background:#23436a; border:1px solid #476992; color:#f7f9ff }
+.commands .cmd-shell button:hover:not(:disabled) { color:white; border-color:white }
+.commands .cmd-table { width:100%; border-collapse:collapse; margin:14px 0 20px; table-layout:fixed; font-size:15px }
+.commands .cmd-table th,.commands .cmd-table td { padding:10px 14px; text-align:left; border:1px solid var(--border); vertical-align:top; overflow-wrap:anywhere }
+.commands .cmd-table thead { background:var(--bg-soft) }
+.cmd-table th:first-child { width:24% }
+.cmd-table th:nth-child(3) { width:32% }
+.commands .cmd-table th code { color:var(--accent) }
+.cmd-actions { margin:16px 0; gap:7px 10px }
+.commands .cmd-actions a { font-size:15px; color:var(--accent); padding:4px 9px; border-radius:7px; text-decoration:none }
+.commands .cmd-actions a[aria-current],.commands .cmd-actions a:hover { background:var(--tint) }
+.cmd-debug { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:14px; margin:16px 0 }
+.cmd-source,.cmd-stop { padding:10px 0; border:1px solid var(--border); border-radius:10px }
+.cmd-source>div { display:grid; align-items:center; grid-template-columns:32px 24px minmax(0,1fr); min-height:28px; padding-right:6px }
+.cmd-source small { text-align:right; padding-right:8px; font-family:var(--mono); font-variant-numeric:tabular-nums }
+.cmd-source code,.cmd-stop code { white-space:pre-wrap }
+.cmd-source [data-current=true] { background:var(--tint); color:var(--accent); box-shadow:inset 3px 0 var(--accent) }
+.commands .cmd-source button { padding:0; background:none; height:28px; color:var(--fg-soft); font-size:16px; border:0 }
+.commands .cmd-source button[aria-pressed=true] { color:#de4a42 }
+.cmd-stop { display:flex; flex-direction:column; padding:16px; background:var(--bg-soft); font-size:15px }
+.cmd-stop>span { font:14px/1.5 var(--mono); color:var(--accent) }
+.cmd-stop>b { font-size:18px; margin:6px 0 }
+.cmd-stop>small { margin-top:12px }
+@media (max-width:1100px) {
+  .cmd-debug { grid-template-columns:1fr }
+  .cmd-stages { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media print {
+  .commands .cmd-options,.commands .cmd-actions,.commands .cmd-shell button { display:none }
+  .commands tr,.cmd-experiment { break-inside:avoid }
+  .cmd-shell { background:white; color:black }
+}

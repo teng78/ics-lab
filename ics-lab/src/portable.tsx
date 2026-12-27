@@ -7,10 +7,12 @@ import './styles/guides.css';
 import './styles/concepts.css';
 import './styles/visuals.css';
 import './styles/portable.css';
-import { manifest, loadAllUnits, type Unit } from './content';
+import { manifest, isStarred, loadAllUnits, type Unit } from './content';
 import { guideHref } from './content/guides';
 import { trailHref } from './content/guides/trails';
 import { ChapterIntro, ChapterGlossary } from './components/ChapterGuide';
+import { appendices, appendixHref } from './content/appendices';
+import { CommandAppendix } from './components/CommandAppendix';
 import { UnitExplanation } from './components/UnitExplanation';
 import { CrossChapterTrail } from './components/CrossChapterTrail';
 import { DemoButton, StandaloneDemo } from './components/ConceptDemo';
@@ -25,7 +27,7 @@ const home = 'https://teng78.github.io/ics-lab/';
 function QuickUnit({unit}: {unit:Unit}) {
   return <article className="unit portable-unit">
     <a href={'#/chapter/'+unit.chapter+'?a=summary'}>← 第 {unit.chapter} 章速记</a>
-    <h1>{unit.bookNumber} {unit.title}</h1>
+    <h1>{unit.bookNumber} {unit.title}{isStarred(unit) && <sup className="book-star" aria-label="教材星标">★</sup>}</h1>
     {unit.guide && <UnitExplanation unit={unit} guide={unit.guide}/>}
     {unit.content.blocks.map(block=>block.kind==='definition' &&
       <section key={block.id} id={block.id} className="block block--definition">
@@ -45,15 +47,17 @@ function Reader({units}: {units:Unit[]}) {
   const chapter = manifest.chapters.find(c=>c.number===(unit?.chapter ?? Number(id))) ?? manifest.chapters[0];
   const [search,setSearch]=useState('');
   const [dark,setDark]=useState(matchMedia('(prefers-color-scheme: dark)').matches);
-  const title=kind==='graph'?'跨章串讲':unit?.title ?? chapter.title;
+  const appendix=kind==='sheets'?appendices.find(a=>a.id===id):undefined;
+  const title=kind==='graph'?'跨章串讲':appendix?.title ?? unit?.title ?? chapter.title;
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
   useEffect(()=>{
-    if(query.view!=='demo') document.title=title+' · ICS 九章互动速记';
+    if(query.view!=='demo') document.title=title+' · ICS 全书互动速记';
     window.scrollTo(0,0);
     if (query.a) document.getElementById(query.a)?.scrollIntoView();
     setSearch('');
   },[path,query.a,query.entry,query.view,title]);
-  if(unit && query.view==='demo') return <StandaloneDemo key={unit.unitId + query.d} unitId={unit.unitId} definition={query.d} panel={query.panel}/>;
+  if(unit && query.view==='demo') return <StandaloneDemo key={unit.unitId + query.d} unitId={unit.unitId}
+    definition={query.d} panel={query.panel} snapshot={query.v}/>;
   const list=units.filter(u=>u.chapter===chapter.number);
   const norm=(s:string)=>s.toLowerCase().replace(/\s+/g,'');
   const needle=norm(search);
@@ -62,7 +66,7 @@ function Reader({units}: {units:Unit[]}) {
     ? [{key:u.unitId+'/'+id, name:u.bookNumber+'　'+c.label, chapter:u.chapter}] : [])): [];
   return <div className="portable">
     <header><a href="#/chapter/1" className="brand"><Icon name="cpu"/> ICS Lab</a>
-      <b>九章互动速记</b>
+      <b>全书互动速记</b>
       <a href={trailHref('hello')}>跨章串讲</a>
       <a href={home} target="_blank" rel="noopener noreferrer">在线课程 ↗</a>
       <button type="button" onClick={()=>setDark(!dark)}>{dark?'浅色':'深色'}</button>
@@ -75,12 +79,13 @@ function Reader({units}: {units:Unit[]}) {
           {matches.map(m=><a key={m.key} href={'#/chapter/'+m.chapter+'?a=summary&entry='+encodeURIComponent(m.key)} onClick={()=>setSearch('')}>{m.name}</a>)}
           <button type="button" onClick={()=>setSearch('')}>回到目录</button>
         </> : <>
-          {manifest.chapters.map(c=><a key={c.id} href={'#/chapter/'+c.number} aria-current={kind!=='graph' && chapter===c?'page':undefined}>{c.number}. {c.title}</a>)}
+          {manifest.chapters.map(c=><a key={c.id} href={'#/chapter/'+c.number} aria-current={!appendix && kind!=='graph' && chapter===c?'page':undefined}>{c.number}. {c.title}</a>)}
+          {appendices.map(a=><a key={a.id} href={appendixHref(a.id)} aria-current={a===appendix?'page':undefined}>{a.label} 命令速查</a>)}
           <small>章节速记、图解、自测和实验可断网使用。带 ↗ 的课程与例题链接需要联网。</small>
         </>}
       </nav>
       <main className="page__main chapter graph">
-        {kind==='graph'?<CrossChapterTrail query={query}/> : unit ? <QuickUnit key={unit.unitId} unit={unit}/> :
+        {appendix?<CommandAppendix offline entry={appendix} query={query.q} key={appendix.id}/> : kind==='graph'?<CrossChapterTrail query={query}/> : unit ? <QuickUnit key={unit.unitId} unit={unit}/> :
           <div key={chapter.id}>
             <h1>第 {chapter.number} 章 {chapter.title}</h1>
             <nav className="chapter-nav">{[['overview','本章讲什么'],['summary','概念速记'],['chapter-units','各节图解与实验']].map(([name,level])=>
@@ -88,7 +93,7 @@ function Reader({units}: {units:Unit[]}) {
             <ChapterIntro units={list} chapter={chapter}/>
             <ChapterGlossary key={query.entry ?? 'all'} chapter={chapter} units={list} entry={query.entry}/>
             <h2 id="chapter-units">各节图解与实验</h2>
-            {list.map(u=><div key={u.unitId} className="portable-row"><a href={guideHref(u.bookNumber)}>{u.bookNumber}　{u.title}</a>
+            {list.map(u=><div key={u.unitId} className="portable-row"><a href={guideHref(u.bookNumber)}>{u.bookNumber}　{u.title}{isStarred(u) && <sup className="book-star" aria-label="教材星标">★</sup>}</a>
               <DemoButton unit={u}/></div>)}
           </div>}
       </main>
@@ -98,4 +103,4 @@ function Reader({units}: {units:Unit[]}) {
 
 const root = document.getElementById('root')!;
 void loadAllUnits().then(units=>createRoot(root).render(<Reader units={units}/>))
-  .catch(error=>{console.error(error);root.textContent='文件未能完整打开，请重新下载九章互动速记。';});
+  .catch(error=>{console.error(error);root.textContent='文件未能完整打开，请重新下载全书互动速记。';});

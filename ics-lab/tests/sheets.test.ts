@@ -25,7 +25,9 @@ describe('速查表', () => {
 
   it('全站搜索返回原表和可定位到命中行的链接', () => {
     expect(searchSheets(' ')).toEqual([]);
-    expect(searchSheets('速查表')).toHaveLength(3);
+    expect(searchSheets('速查表')).toHaveLength(5);
+    expect(searchSheets('GDB').some(h=>h.href==='#/sheets/gdb')).toBe(true);
+    expect(searchSheets('-fPIC').some(h=>h.href==='#/sheets/gcc?q=-fPIC')).toBe(true);
     for (const sheet of sheets) {
       expect(searchSheets(sheet.filename)[0].href).toBe(sheet.href);
     }

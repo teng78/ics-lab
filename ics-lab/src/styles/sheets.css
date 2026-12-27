@@ -16,7 +16,9 @@
 .sheets__actions .sheets__download { color: white; background: #285ae5; padding-inline: 16px; border-radius: 8px }
 .sheets__actions .sheets__download:hover { background: #1847cf; text-decoration: none }
 .sheets__sticky { position: sticky; top: var(--bar); background: var(--bg); z-index: 2 }
-.sheets__tabs { gap: clamp(14px,2.6vw,44px); border-bottom: 1px solid var(--border); flex-wrap: wrap; row-gap: 0 }
+.sheets__tabs { gap: clamp(14px,1.6vw,30px); border-bottom: 1px solid var(--border); flex-wrap: wrap; row-gap: 0 }
+.sheets__head .cmd-print { padding:6px 12px; color:var(--accent); background:var(--bg); border:1px solid var(--border); border-radius:8px }
+@media print { .sheets:has(.commands) :is(.sheets__head,.sheets__sticky) { display:none } }
 .sheets__tabs a {
   gap: 9px; font-size: 16px; color: var(--fg-soft); padding: 12px 1px 13px;
   margin-bottom: -1px; border-bottom: 3px solid transparent;

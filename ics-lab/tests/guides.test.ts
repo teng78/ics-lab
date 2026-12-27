@@ -7,6 +7,7 @@ import { trailForChapter, trails, trailHref } from '../src/content/guides/trails
 import { searchUnits } from '../src/content/search';
 import { parseHash } from '../src/routes';
 import { visualsFor } from '../src/components/visuals';
+import { workbenchFor, workbenchNumbers } from '../src/core/algorithms/workbench';
 
 const all = await loadAllUnits();
 const byNumber = new Map(all.map(unit=>[unit.bookNumber,unit]));
@@ -70,13 +71,19 @@ describe('章节提要、原创讲解与互动入口', () => {
       expect(unit.labs.length).toBeGreaterThan(0);
     }
     expect(questions.size).toBe(total);
-    expect(total).toBeGreaterThanOrEqual(425);
+    expect(total).toBeGreaterThanOrEqual(425+68*3);
   });
 
   it('跨章串讲、专用图解所需的章节、原实验与分享参数齐全', () => {
     const chapters = new Set<number>();
     const views = new Set();
+    const modelViews:string[] = [];
     for (const u of all) {
+      if (u.labs.some(lab => lab.kind === 'workbench')) {
+        expect(workbenchFor(u.bookNumber),u.bookNumber).toBeDefined();
+        chapters.add(u.chapter);
+        modelViews.push(u.bookNumber);
+      }
       for (const [,visual] of visualsFor(u.bookNumber)) {
         chapters.add(u.chapter);
         views.add(visual);
@@ -84,6 +91,8 @@ describe('章节提要、原创讲解与互动入口', () => {
     }
     expect(chapters.size).toBe(manifest.chapters.length);
     expect(views.size).toBeGreaterThanOrEqual(40);
+    expect(modelViews.sort()).toEqual(workbenchNumbers().sort());
+    expect(modelViews).toHaveLength(68);
     expect(new Set(trails.map(t=>t.slug)).size).toBe(trails.length);
     for(const trail of trails) {
       expect(new Set(trail.steps.map(([n])=>byNumber.get(n)?.chapter)).size).toBeGreaterThan(1);

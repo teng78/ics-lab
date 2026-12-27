@@ -262,14 +262,12 @@ export function resolveManifest(
     if (!chapterAllowed.has(chapter)) continue;
     const selfStarred = n.starred;
     const inhStarred = inheritedStarred.get(n.number) ?? false;
-    const starExcluded = config.excludeStarredAncestorsAndSelf
-      ? selfStarred || inhStarred
-      : selfStarred;
+    const starExcluded = config.excludeStarredAncestorsAndSelf && (selfStarred || inhStarred);
     if (starExcluded) continue;
     if (excludeSubtrees.has(n.number)) continue;
     // 排除子树的祖先由 excluded 传播处理：祖先被排除时后代必然被排除
     const ancestors = ancestorsOf(n.number);
-    if (ancestors.some((a) => excludeSubtrees.has(a) || (config.excludeStarredAncestorsAndSelf && byNumber.get(a)!.starred))) {
+    if (ancestors.some((a) => excludeSubtrees.has(a))) {
       continue;
     }
     included.add(n.number);
@@ -338,7 +336,7 @@ export function resolveManifest(
         chapter,
         parentId: chapterIdOf(chapter),
         sortKey: [...segments(String(chapter)), 999],
-        pages: [],
+        pages: byNumber.get(String(chapter))?.exercisePages ?? [],
         introPages: [],
         isUnit: false,
       });
@@ -420,8 +418,12 @@ export function resolveManifest(
       } else {
         end = range ? Math.max(range.end, start) : start;
       }
+      // One PDF page may end one unit and begin the next. Keep both references.
+      const item = byNumber.get(u.bookNumber);
+      if (item?.endPage) end = item.endPage;
       u.pages = start === end ? [start] : [start, end];
-      if (range?.truncate) u.truncateBefore = range.truncate;
+      const cutoff = item?.truncateBefore ?? range?.truncate;
+      if (cutoff && cutoff.page === end) u.truncateBefore = cutoff;
     });
   }
 

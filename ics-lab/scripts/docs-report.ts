@@ -9,7 +9,7 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadAllUnits, manifest, unitsInOrder } from '../src/content';
+import { isStarred, loadAllUnits, manifest, unitsInOrder } from '../src/content';
 import { loadAllPapers } from '../src/content/papers';
 
 const docsDir = fileURLToPath(new URL('../docs/', import.meta.url));
@@ -59,11 +59,14 @@ const coverage: string[] = [];
 coverage.push('# 逐节覆盖表（自动生成）');
 coverage.push('');
 coverage.push(
-  `已发布单元 ${unitsInOrder.length} 个，其中已写内容 ${units.length} 个；` +
+  `共 ${manifest.counts.chapters} 章、${manifest.counts.sections} 节。已完成 ${units.length} / ${unitsInOrder.length} 个单元，含 ${units.filter(isStarred).length} 个星标单元。` +
     `原创练习 ${units.reduce((s, u) => s + u.exercises.length, 0)} 道 · ` +
     `复习卡 ${units.reduce((s, u) => s + u.cards.length, 0)} 张 · ` +
     `互动 ${units.reduce((s, u) => s + u.labs.length, 0)} 个。`,
 );
+coverage.push('');
+
+coverage.push('★ 表示本小节或所属节有教材星标。页码是电子版第一份正文的范围。相邻小节可以共用一页。点击节号打开在线讲义。');
 coverage.push('');
 
 for (const chapter of manifest.chapters) {
@@ -78,7 +81,7 @@ for (const chapter of manifest.chapters) {
       ? unit.content.blocks.reduce((s, b) => (b.kind === 'examFocus' ? s + b.refs.length : s), 0)
       : 0;
     coverage.push(
-      `| \`${meta.unitId}\` | ${meta.bookNumber} | ${meta.title} | p${meta.page} | ` +
+      `| \`${meta.unitId}\` | [${meta.bookNumber}](https://teng78.github.io/ics-lab/#/unit/${meta.unitId}) | ${isStarred(meta)?'★ ':''}${meta.title} | p${meta.pages.join('–')} | ` +
         `${unit ? '已写' : '**未写**'} | ${unit?.exercises.length ?? 0} | ${unit?.cards.length ?? 0} | ` +
         `${unit ? unit.labs.map((l) => `\`${l.kind}\``).join('、') || '—' : '—'} | ${refs} |`,
     );

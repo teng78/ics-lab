@@ -73,6 +73,11 @@ function QuickDemos({ units, section }: { units: Unit[]; section: string }) {
   const shortcuts = new Map<string, { unit:Unit; index:number }>();
   for (const unit of units) {
     if (section && unit.sectionNumber !== section) continue;
+    const custom = unit.labs.findIndex(lab=>lab.kind==='workbench');
+    if (custom>=0) {
+      const name=String(unit.labs[custom].params.shortcut);
+      shortcuts.set(name,{unit,index:visualsFor(unit.bookNumber).length+custom});
+    }
     visualsFor(unit.bookNumber).forEach(([label], index) => {
       // Prefer the unit where this is the main visual, then the earliest related unit.
       const current = shortcuts.get(label);

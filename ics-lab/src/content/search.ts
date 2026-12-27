@@ -2,6 +2,7 @@ import { blockAnchor, blockNames } from './anchors';
 import { featuredExamples } from './examples';
 import { guideId, guideText } from './guides';
 import { sheets, findSheetLines, normalizeSheetText } from './sheets';
+import { appendices, appendixHref, findCommands } from './appendices';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
  * 纯函数，页面只负责展示命中结果。
@@ -110,7 +111,7 @@ function hit(kind: SearchHit['kind'], title: string, href: string, text: string,
 export function searchSheets(needle: string): SearchHit[] {
   const q = normalizeSheetText(needle);
   if (!q) return [];
-  return sheets.flatMap(sheet => {
+  const pdfHits = sheets.flatMap(sheet => {
     const info = [sheet.filename, sheet.title + '速查表', sheet.description, sheet.format].join(' ');
     const [line] = findSheetLines(sheet, needle);
     if (!line && !normalizeSheetText(info).includes(q)) return [];
@@ -118,6 +119,14 @@ export function searchSheets(needle: string): SearchHit[] {
     const text = line ? line.text + ' · ' + sheet.description : sheet.description;
     return [hit('sheet', sheet.title + '速查表', href, text, needle)];
   });
+  return pdfHits.concat(appendices.flatMap(a=>{
+    const [row]=findCommands(a,needle);
+    const name=a.label+' '+a.title+'速查表';
+    const inTitle=normalizeSheetText(name).includes(q);
+    if(!row&&!inTitle)return [];
+    const link=appendixHref(a.id)+(inTitle?'':'?q='+encodeURIComponent(needle.trim()));
+    return [hit('sheet',a.label+' · 命令速查',link,inTitle?a.lead:row.join(' '),needle)];
+  }));
 }
 
 export function searchExamples(needle: string): SearchHit[] {

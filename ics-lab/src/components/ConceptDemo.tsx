@@ -39,7 +39,13 @@ const relatedExamples: Record<string, [number, string, string][]> = {
   '7.3.2': [[4, '', '跟图 7.27 读 short'], [6, 'walk', '比较取指与取数']],
   '7.3.3': [[4, 'lab', '按物理地址查 Cache']],
   '7.4': [[6, 'lab', '试一次越权或越界']],
+  '7.5.1': [[6,'load','谁把选择符装入 DS'], [6,'lab','改描述符，再试着重装 DS'], [6,'walk','沿一道原题看分段与分页']],
+  '7.5.2': [[4,'pages','翻两层页表'], [6,'walk','按题图查页目录与页表']],
+  '7.6.1': [[4,'library','区分地址翻译与数据缓存']],
+  '7.6.2': [[6,'walk','对照 IA-32 的二级查表路径']],
+  '7.6.3': [[6,'answers','缺页异常会回到哪里']],
   '8.2.2': [[6, 'answers', '缺页时 CR2 保存什么']],
+  '8.3.2': [[6,'answers','缺页时怎样保留故障现场']],
 };
 
 export function ExampleLinks({ number }: { number: string }) {
@@ -57,8 +63,8 @@ function chosenConcept(unit: Unit, id?: string) {
   if (id && unit.concepts && Object.hasOwn(unit.concepts, id)) return unit.concepts[id];
 }
 
-function DemoContent({ unit, definition, panel, setActive }: {
-  unit: Unit; definition?: string; panel: number; setActive: (next: number) => void;
+function DemoContent({ unit, definition, panel, setActive, snapshot }: {
+  unit: Unit; definition?: string; panel: number; setActive: (next: number) => void; snapshot?:string;
 }) {
   const concept = chosenConcept(unit, definition);
   const visuals = visualsFor(unit.bookNumber, concept?.sourceId ?? definition);
@@ -72,7 +78,7 @@ function DemoContent({ unit, definition, panel, setActive }: {
       {concept && <RecallQuestion concept={concept}/>}
     </div>}
     <ExampleLinks number={unit.bookNumber}/>
-    <div className="demo-line">
+    {(spec?.kind !== 'workbench' || visuals.length + unit.labs.length > 1) && <div className="demo-line">
       {visuals.length + unit.labs.length === 1 ? <strong>本节实验</strong> : <div role="group" aria-label="切换实验">
         {visuals.map(([label], i) => <button key={label} type="button" aria-pressed={i === active}
           onClick={() => setActive(i)}>{label}</button>)}
@@ -80,9 +86,10 @@ function DemoContent({ unit, definition, panel, setActive }: {
           onClick={() => setActive(i + visuals.length)}>本节实验{unit.labs.length > 1 && ' ' + (i + 1)}</button>)}
       </div>}
       <button type="button" onClick={() => setRun(run + 1)}>恢复初始条件</button>
-    </div>
+    </div>}
     {Panel && <div className="mini-view" key={active + '-' + run}><Panel/></div>}
-    {spec && <LabHost key={spec.id + '-' + run} spec={spec}/>}
+    {spec && <LabHost key={spec.id + '-' + run} spec={spec}
+      replay={spec.kind==='workbench' && snapshot!==undefined ? {init:snapshot}:undefined}/>}
   </div>;
 }
 
@@ -118,7 +125,9 @@ export function DemoButton({ unit, definition, text = '看演示', initialPanel 
   </>;
 }
 
-export function StandaloneDemo({ unitId, definition, panel }: { unitId: string; definition?: string; panel?: string }) {
+export function StandaloneDemo({ unitId, definition, panel, snapshot }: {
+  unitId: string; definition?: string; panel?: string; snapshot?:string;
+}) {
   const { unit, loading, error } = useUnit(unitId);
   const concept = unit && chosenConcept(unit, definition);
   const title = concept?.label ?? unit?.title;
@@ -131,7 +140,7 @@ export function StandaloneDemo({ unitId, definition, panel }: { unitId: string; 
       <a href={'#/chapter/' + unit.chapter + '?a=summary'}>第 {unit.chapter} 章概念速记</a>
     </div>
     <h1>{title} <SourceBadge source={{ tag:'supplement' }}/></h1>
-    <DemoContent unit={unit} definition={definition} panel={Number(panel)}
+    <DemoContent unit={unit} definition={definition} panel={Number(panel)} snapshot={snapshot}
       setActive={next => { window.location.hash = demoHref(unit, definition, next); }}/>
   </main>;
 }

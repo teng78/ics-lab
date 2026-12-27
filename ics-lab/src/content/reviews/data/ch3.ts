@@ -564,6 +564,11 @@ const review: ChapterReview = {
       text: '「复杂度」一列在本章填的是访存次数（不含取指），因为本章最容易丢分的就是「这条指令到底访不访存、访几次」。「做法」一列写的是拿到题目后第一步该写什么。',
     },
     {
+      kind: 'callout', tone: 'tip', title: '★ 一段数组求和，怎样判清浮点数放在哪里？',
+      items: ['先看 x87 是按栈顶相对编号，还是用 XMM、YMM 显式点名。再看做一次算术是一格还是多格，最后核对转换、舍入和尾数。', '17 对 float 用 128 位打包加法处理，四个完整组后剩一对。若 C 函数还要把和转为整数，要在浮点求和之后检查转换指令。'],
+      source: { tag:'supplement', note:'本章星标小节的串讲与自测。' },
+    },
+    {
       kind: 'cheatsheet',
       rows: [
         {
@@ -783,6 +788,21 @@ const review: ChapterReview = {
           condition: '见到以「.」开头的语句',
           algorithm: '不属于指令，判断机器级表示时可直接忽略',
           pitfall: '把 .data / .align 当成指令',
+        },
+        {
+          item: '3.3.5 · x87 栈', condition: 'FLD、FILD、FSTP',
+          algorithm: '画 TOP 和 ST(0)，I 表示整数源或目标，P 表示弹出。',
+          pitfall: '逻辑栈顶随压栈变化，不固定在 0 号物理寄存器。',
+        },
+        {
+          item: '3.3.6 · SIMD 循环', condition: '同一操作逐元素重复',
+          algorithm: '用总位宽除以元素位宽，分别数整组和余下的标量。',
+          pitfall: '计算条数减少不等于整段耗时按相同比例缩短。',
+        },
+        {
+          item: '3.3.7 · 标量与打包', condition: 'vsubsd、vaddps 或 CVTT',
+          algorithm: '先读 s/p，再读 s/d。AT&T 减法按第二源减第一源，CVTT 向零截断。',
+          pitfall: '看到 XMM 就算四个结果，或把负数截断看成向下取整。',
         },
       ],
     },

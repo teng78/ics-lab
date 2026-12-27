@@ -1,3 +1,5 @@
+sup.book-star { font-size:.66em; line-height:0; margin-left:2px }
+.book-star { color:var(--warn); font-weight:600 }
 /* 讲义补充与自测。纸面展示所有推导，包括读者选择暂时遮住的部分。 */
 .focus-toggle, .recall-head button, .recall-reveal {
   color:var(--accent); border:none; background:none; font-size:14px; min-height:32px; padding:3px 6px;

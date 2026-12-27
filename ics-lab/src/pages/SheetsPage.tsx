@@ -1,8 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { sheets, findSheetLines } from '../content/sheets';
+import { appendices, appendixHref } from '../content/appendices';
+import { CommandAppendix } from '../components/CommandAppendix';
+
+function SheetTabs({id}:{id:string}) {
+  return <nav className="sheets__tabs" aria-label="切换速查表">
+    {sheets.map(file => (
+      <a key={file.id} href={file.href} aria-current={file.id === id ? 'page' : undefined}>
+        <Icon name={file.icon} size={19}/>{file.title}
+      </a>
+    ))}
+    {appendices.map(a=><a key={a.id} href={appendixHref(a.id)} aria-current={a.id===id?'page':undefined}>
+      <Icon name="terminal" size={18}/>{a.label}
+    </a>)}
+  </nav>;
+}
 
 export function SheetsPage({ id, query = '' }: { id?: string; query?: string }) {
+  const ref=appendices.find(a=>a.id===id);
+  if (ref) return <div className="sheets">
+    <header className="sheets__head"><h1>速查表</h1>
+      <button type="button" className="cmd-print" onClick={()=>window.print()}>打印附录</button>
+    </header>
+    <div className="sheets__sticky"><SheetTabs id={ref.id}/></div>
+    <CommandAppendix entry={ref} key={ref.id} query={query}/>
+  </div>;
+  return <PdfSheet id={id} query={query}/>;
+}
+
+function PdfSheet({id,query}:{id?:string;query:string}) {
   const sheet = sheets.find(file => file.id === id) ?? sheets[0];
   const { page } = sheet;
   const [zoom, setZoom] = useState(100);
@@ -52,13 +79,7 @@ export function SheetsPage({ id, query = '' }: { id?: string; query?: string }) 
         </div>
       </header>
       <div className="sheets__sticky" ref={toolbar}>
-        <nav className="sheets__tabs" aria-label="切换速查表">
-          {sheets.map(file => (
-            <a key={file.id} href={file.href} aria-current={file.id === sheet.id ? 'page' : undefined}>
-              <Icon name={file.icon} size={19}/>{file.title}
-            </a>
-          ))}
-        </nav>
+        <SheetTabs id={sheet.id}/>
         <div className="sheets__tools">
           <div className="sheets__find" role="search" aria-label="表内搜索">
             <Icon name="search" size={16}/>

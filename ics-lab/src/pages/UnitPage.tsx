@@ -117,6 +117,7 @@ export function UnitPage({ unitId, query }: { unitId: string; query: Record<stri
         <header className="unit__head">
           <p className="unit__crumb">
             <a href={"#/chapter/" + meta.chapter}>第 {meta.chapter} 章 {manifest.chapters[meta.chapter-1]?.title}</a> · 教材 {pages}
+            {(meta.selfStarred || meta.inheritedStarred) && <span className="book-star">　★ {meta.selfStarred?'教材星标':'所属节 '+meta.sectionNumber+' 标星'}</span>}
           </p>
           <h1>
             {meta.bookNumber} {meta.title}

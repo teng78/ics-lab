@@ -21,7 +21,7 @@ import type { Card, Exercise, LabSpec, Term, Unit, UnitContent } from './types';
 const toc = tocJson as unknown as TextbookToc;
 const config = configJson as unknown as PublishConfig;
 
-type UnitModule = { default: UnitContent };
+type UnitModule = { default: UnitContent & Pick<Unit,'guide'|'concepts'> };
 
 /** 按需加载的单元内容；key 形如 `./units/u-3-2-3.ts` */
 const unitLoaders = import.meta.glob('./units/*.ts') as Record<string, () => Promise<UnitModule>>;
@@ -42,6 +42,18 @@ export const PAST_PAPERS_ID = config.pastPapers.id;
 export const UNIT_TOTAL = manifest.counts.units;
 
 export const unitsInOrder = manifest.units;
+
+export function isStarred(unit:Pick<Unit,'selfStarred'|'inheritedStarred'>) {
+  return unit.selfStarred || unit.inheritedStarred;
+}
+
+/** Reading lists are views of one manifest. They never fork a learner's saved records. */
+export const readingLists = [
+  { key:'all',name:'全书', units:unitsInOrder },
+  { key:'core',name:'前九章非星标', units:unitsInOrder.filter(u=>u.chapter<=9 && !isStarred(u)) },
+  { key:'star',name:'星标内容', units:unitsInOrder.filter(isStarred) },
+  { key:'later',name:'第 10–12 章', units:unitsInOrder.filter(u=>u.chapter>=10) },
+];
 
 const cache = new Map<string, Unit>();
 
@@ -81,8 +93,8 @@ export async function loadUnit(unitId: string): Promise<Unit | null> {
     status: 'published',
     hasContent: true,
     content,
-    guide,
-    concepts,
+    guide: content.guide ?? guide,
+    concepts: content.concepts ?? concepts,
     labs,
     exercises,
     cards,

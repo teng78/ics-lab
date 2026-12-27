@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadReview } from '../content/reviews';
-import { loadUnit, manifest, type Unit, UNIT_TOTAL } from '../content';
+import { isStarred, loadUnit, manifest, readingLists, type Unit, UNIT_TOTAL } from '../content';
 import { ChapterGlossary, ChapterIntro } from '../components/ChapterGuide';
 import { BlockRenderer } from '../components/BlockRenderer';
 import { Rail, RailShortcuts } from '../components/Rail';
@@ -11,19 +11,26 @@ import { studyTools, UnitLinks } from '../components/Sidebar';
 import { featuredExamples } from '../content/examples';
 import { sheets } from '../content/sheets';
 import { trails, trailHref } from '../content/guides/trails';
+import { navigate } from '../routes';
 
-const chapterIcons: IconName[] = ['cpu', 'binary', 'terminal', 'code', 'link', 'layers', 'disk', 'flow', 'io'];
+const chapterIcons: IconName[] = ['cpu','binary','terminal','code','link','layers','disk','flow','io','speed','network','parallel'];
 const offlineGuide = import.meta.env.DEV ? 'https://teng78.github.io/ics-lab/ics-guide.html' : './ics-guide.html';
 
-export function HomePage() {
+export function HomePage({scopeKey}:{scopeKey?:string}) {
   useStoreVersion();
   const read = new Set(readUnitIds());
   const readCount = manifest.units.filter(u => read.has(u.unitId)).length;
   const percent = Math.round(readCount / UNIT_TOTAL * 100);
   const lastId = getSettings().lastUnitId;
-  const last = lastId && manifest.unitById[lastId]?.hasContent ? manifest.unitById[lastId] : null;
-  const entry = last ?? manifest.units.find(u => u.hasContent && !read.has(u.unitId)) ?? manifest.units[0];
+  const scope=Math.max(0,readingLists.findIndex(g=>g.key===scopeKey&&g.units.length>0));
+  const selection = readingLists[scope].units;
+  const last = selection.find(u=>u.unitId===lastId&&u.hasContent);
+  const entry = last ?? selection.find(u => u.hasContent && !read.has(u.unitId)) ?? selection[0];
   const [expanded, setExpanded] = useState<number[]>([]);
+  useEffect(()=>{setExpanded(scope>=2 ? [...new Set(selection.map(u=>u.chapter))] : []);},[scope,selection]);
+  const chapters = manifest.chapters.map(ch=>({
+    ...ch,unitIds:selection.filter(u=>u.chapter===ch.number).map(u=>u.unitId),
+  })).filter(ch=>ch.unitIds.length);
   const counts = {
     cards: allCardRecords().filter(r => r.state === 'mastered').length + ' 张已掌握',
     wrong: getWrongBook().filter(r => !r.resolved).length + ' 道待订正',
@@ -36,7 +43,7 @@ export function HomePage() {
     <section className="course-intro">
       <img className="processor" src="./processor.svg" alt="" width="660" height="272"/>
       <h1>计算机系统</h1>
-      <p>基于 x86 + Linux 平台 · 第 1–9 章非星标内容</p>
+      <p>基于 x86 + Linux 平台 · 全书含星标内容</p>
       <div className="metadata">
         <span><Icon name="book"/>{manifest.chapters.length} 章</span>
         <span><Icon name="layers"/>{UNIT_TOTAL} 个单元</span>
@@ -51,13 +58,20 @@ export function HomePage() {
       <section className="chapter-index">
         <div className="section-head">
           <h2>课程目录</h2>
-          <button type="button" onClick={() => setExpanded(expanded.length ? [] : manifest.chapters.map(c => c.number))}>
+          <button type="button" onClick={() => setExpanded(expanded.length ? [] : chapters.map(c => c.number))}>
             {expanded.length ? '全部收起' : '全部展开'}
             <Icon name="right" size={15}/>
           </button>
         </div>
+        <div className="book-scopes" role="group" aria-label="筛选课程目录">
+          {readingLists.map(({key,name,units},i) => <button key={name} type="button" aria-pressed={scope===i}
+            disabled={!units.length} onClick={() => navigate(i?'/?scope='+key:'/')}>
+            {i===2 && <span aria-hidden="true">★ </span>}{name} <small>{units.length}</small>
+          </button>)}
+        </div>
+        {scope>0 && <div className="scope-status" role="status">此范围已读 {selection.filter(u=>read.has(u.unitId)).length} / {selection.length}。点章名看全章，点节号进入讲义。</div>}
         <ol>
-          {manifest.chapters.map(ch => {
+          {chapters.map(ch => {
             const done = ch.unitIds.filter(id => read.has(id)).length;
             const open = expanded.includes(ch.number);
             const toggle = () => setExpanded(open ? expanded.filter(n => n !== ch.number) : [...expanded,ch.number]);
@@ -90,14 +104,14 @@ export function HomePage() {
           <a href={trailHref('hello')}>
             <Icon name="flow" size={19}/>跨章串讲<small>{trails.length} 条路线</small><Icon name="right" size={15}/>
           </a>
-          <a href={offlineGuide} download="ICS-九章互动速记.html">
-            <Icon name="download" size={19}/>九章互动速记<small>离线 HTML</small><Icon name="right" size={15}/>
+          <a href={offlineGuide} download="ICS-全书互动速记.html">
+            <Icon name="download" size={19}/>全书互动速记<small>离线 HTML</small><Icon name="right" size={15}/>
           </a>
           <a href="#/examples">
             <Icon name="layers" size={19}/>例题精选<small>{featuredExamples.length} 道互动例题</small><Icon name="right" size={15}/>
           </a>
           <a href="#/sheets">
-            <Icon name="sheet" size={19}/>速查表<small>{sheets.length} 份 PDF</small><Icon name="right" size={15}/>
+            <Icon name="sheet" size={19}/>速查表<small>{sheets.length} 份 PDF · GCC、GDB 附录</small><Icon name="right" size={15}/>
           </a>
           {studyTools.map(([id, label, icon]) => <a key={id} href={'#/' + id}>
             <Icon name={icon} size={19}/>{label}<small>{counts[id]}</small><Icon name="right" size={15}/>
@@ -176,7 +190,7 @@ export function ChapterPage({ chapterNumber, query }: { chapterNumber: number; q
           {chapter.unitIds.length} 个学习单元
           {chapter.introPage ? ` · 章导言 p${chapter.introPage}` : ''}
           {chapter.summaryPage ? ` · 小结 p${chapter.summaryPage}` : ''}
-          {chapter.exercisePages.length > 0 ? ` · 习题 p${chapter.exercisePages.join('、')}` : ''}
+          {chapter.exercisePages.length > 0 ? ` · 习题 p${chapter.exercisePages.join('–')}` : ''}
         </p>
 
         <nav className="chapter-nav" aria-label="章内跳转">
@@ -184,7 +198,7 @@ export function ChapterPage({ chapterNumber, query }: { chapterNumber: number; q
           {sectionLink('summary', '概念速记')}
           {sectionLink('chapter-units', '章节目录')}
           {sectionLink('rev-' + chapterNumber + '-summary', '章末复习')}
-          <a href={offlineGuide} download="ICS-九章互动速记.html">下载九章离线版</a>
+          <a href={offlineGuide} download="ICS-全书互动速记.html">下载全书离线版</a>
         </nav>
         <ChapterIntro chapter={chapter} units={units}/>
         {examples.length > 0 && <section className="chapter-examples">
@@ -218,7 +232,7 @@ export function ChapterPage({ chapterNumber, query }: { chapterNumber: number; q
                       <li key={unit.unitId}>
                         {unit.hasContent ? (
                           <a href={`#/unit/${unit.unitId}`} className={getProgress(unit.unitId).read ? 'is-read' : ''}>
-                            {unit.bookNumber} {unit.title}
+                            {unit.bookNumber} {unit.title}{isStarred(unit) && <sup className="book-star" aria-label="教材星标">★</sup>}
                           </a>
                         ) : (
                           <span className="sidebar__pending">

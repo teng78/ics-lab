@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test';
  *   - 单元被停用后，旧的学习记录不会在备份恢复时被静默丢弃（重新放行即可继续）。
  */
 
-const EXCLUDED = 'u-5-5-1';
+const EXCLUDED = 'u-13-1-1';
 
 test('被排除的单元没有路由与索引', async ({ page }) => {
   await page.goto(`/#/unit/${EXCLUDED}`);
@@ -26,7 +26,7 @@ test('被排除的单元没有路由与索引', async ({ page }) => {
 
 test('进度分母来自清单解析结果', async ({ page }) => {
   await page.goto('/#/progress');
-  await expect(page.locator('.progress__summary')).toContainText('/ 125');
+  await expect(page.locator('.progress__summary')).toContainText('/ 193');
 });
 
 test('停用单元的记录在备份恢复后仍在', async ({ page }) => {

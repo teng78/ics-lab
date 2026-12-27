@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { manifest } from '../content';
+import { isStarred, manifest } from '../content';
 import { getProgress, getSettings, updateSettings } from '../data/learning';
 import { Icon, type IconName } from './Icon';
 
@@ -19,7 +19,7 @@ export function UnitLinks({ ids, path }: { ids: string[]; path?: string }) {
       const href = '/unit/' + id;
       return <li key={id}>
         <a href={'#' + href} aria-current={path === href ? 'page' : undefined}>
-          <span>{unit.bookNumber}</span> {unit.title}
+          <span>{unit.bookNumber}{isStarred(unit) && <sup className="book-star" aria-label="教材星标">★</sup>}</span> {unit.title}
           {getProgress(id).read && <span aria-label="已读" className="done"><Icon name="check" size={16}/></span>}
         </a>
       </li>;

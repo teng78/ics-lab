@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ICS Lab · 计算机系统实验室（前九章非星标教材 + 八套往年卷）",
+  "description": "ICS Lab · 计算机系统实验室（十二章含星标教材 + 八套往年卷）",
   "scripts": {
     "dev": "vite --port 4173 --strictPort",
     "build": "tsc -b && vite build && npm run build:guide",

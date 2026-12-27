@@ -52,8 +52,8 @@ const css=String(styles[0].type === 'asset' ? styles[0].source : '').replace(/<\
 if (!css || /url\(\s*["']?(?:https?:|\/|\.\/)/i.test(css)) throw Error('样式仍包含外部依赖');
 const html = `<!doctype html><html lang="zh-CN" data-guide="portable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ICS Lab · 九章互动速记</title><style>${css}</style></head>
-<body><div id="root">正在打开九章互动速记，请用支持 JavaScript 的浏览器打开本文件。</div>
+<title>ICS Lab · 全书互动速记</title><style>${css}</style></head>
+<body><div id="root">正在打开全书互动速记，请用支持 JavaScript 的浏览器打开本文件。</div>
 <script>${js}</script></body></html>`;
 await writeFile(resolve('dist/ics-guide.html'),html,'utf8');
 console.log('离线互动速记 · ' + included.size + ' 个单元 · ' + Buffer.byteLength(html) + ' 字节');

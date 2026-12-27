@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "courseId": "ics-x86-linux",
-  "profileId": "core-1-9-papers-v2",
+  "profileId": "full-1-12-papers-v3",
   "pastPapers": {
     "id": "past-papers",
     "title": "往年卷",
@@ -11,26 +11,9 @@
     "separateProgress": true
   },
   "entryUnit": "3.2.3",
-  "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9],
-  "excludeStarredAncestorsAndSelf": true,
-  "excludeSubtrees": [
-    "3.3.5",
-    "3.3.6",
-    "3.3.7",
-    "4.1.7",
-    "5.5",
-    "5.6",
-    "6.3.3",
-    "6.3.4",
-    "6.4.5",
-    "6.4.6",
-    "7.5",
-    "7.6",
-    "7.7",
-    "8.3",
-    "8.4",
-    "8.5"
-  ],
+  "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "excludeStarredAncestorsAndSelf": false,
+  "excludeSubtrees": [],
   "includeOverrides": [],
   "disabled": []
 }

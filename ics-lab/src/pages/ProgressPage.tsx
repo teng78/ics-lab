@@ -62,7 +62,7 @@ export function ProgressPage() {
                       <tr key={unitId}>
                         <td>
                           <a href={`#/unit/${unitId}`}>
-                            {meta.bookNumber} {meta.title}
+                            {meta.bookNumber} {meta.title}{(meta.selfStarred || meta.inheritedStarred) && <sup className="book-star" aria-label="教材星标">★</sup>}
                           </a>
                           {!meta.hasContent && <span className="sidebar__pending">（待补）</span>}
                         </td>

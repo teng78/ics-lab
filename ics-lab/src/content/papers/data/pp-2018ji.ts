@@ -1266,11 +1266,11 @@ const Q9: Question = {
           title: '第 1 次：先做延迟绑定',
           method: '第 1 次执行 printf 需要先执行动态链接的延迟绑定代码，对 printf 进行重定位，把 printf 的首地址填进对应的 GOT 表项，然后才转到 printf 执行。',
           result: 'printf 的入口地址被填入 GOT',
-          basis: '动态链接延迟绑定（PLT/GOT）属教材 5.5 星号节，不在本站已发布单元清单内，此处只作过程说明',
+          basis: '教材 5.5.4 位置无关代码。题设采用 PLT/GOT 经典延迟绑定路径。',
         },
         {
           title: '第 1 次：从用户态陷入内核',
-          method: 'printf 最终要调用 write 系统调用封装函数，其中有一条 int 0x80 指令，执行后陷入内核执行系统调用处理程序 system_call。',
+          method: '按本卷的 IA-32 输出路径，刷新缓冲时由 write 封装中的 int 0x80 转入内核入口 system_call。一般情况下，缓冲的存在使 printf 和 write 的次数不必相等。',
           substitution: '系统调用号 4 → sys_write',
           result: '由 system_call 按系统调用号跳到 sys_write',
         },
@@ -1301,6 +1301,8 @@ const Q9: Question = {
         '把 PLT 桩当成 printf 本体',
       ],
       points: [
+        { unitId: 'u-5-5-4', role: 'primary' },
+        { unitId: 'u-8-3-3', role: 'primary' },
         { unitId: 'u-9-2-4', role: 'primary' },
         { unitId: 'u-9-2-3', role: 'primary' },
         { unitId: 'u-9-3-1', role: 'secondary' },
@@ -1316,7 +1318,7 @@ const Q9: Question = {
     '漏掉设备无关层与设备驱动程序层',
     '字数严重不足（卷面要求 150 字左右）',
   ],
-  unitLinks: ['u-9-2-3', 'u-9-2-4', 'u-9-3-1', 'u-9-3-2'],
+  unitLinks: ['u-5-5-4', 'u-8-3-3', 'u-9-2-3', 'u-9-2-4', 'u-9-3-1', 'u-9-3-2'],
   source: { tag: 'exam', bookRef: '卷面第九大题', note: '2018级试题答案.pdf 第 4 页；题面与随卷参考答案逐字取自转写笔记。' },
 };
 
@@ -1724,7 +1726,7 @@ const paper: Paper = {
     '卷面内部命名不一致：第 1 页共用材料写 test.c 与 test，第 2 页第二大题写 test1.c、第五大题写可执行文件 test1，卷面未作说明。',
     '反汇编第 12~14 行在卷面上以「…」加虚线省略，未印出内容；第 7 行的立即数与后 4 个字节、第 19 行的后 4 个字节是卷面有意隐去（供考生作答），不是扫描不清。',
     '第五大题开头的「可执行文件 test1 的执行结果为：…」四行输出以黑色文字排在题干位置，未见「答：」标记，是否属于答案区未核实；本文件按题干处理。',
-    '第九大题涉及的动态链接延迟绑定（PLT/GOT）属教材 5.5 星号节，不在本站已发布单元清单内；该小问的考点只映射到已发布的 I/O 相关单元。',
+    '第九大题可沿 5.5.4 的 PLT/GOT、8.3.3 的系统调用和 9.3 的设备软件层依次复习。',
     '卷面 4 页均未印页码，pdfPage 按 PDF 页序填写。',
   ],
   overview: {

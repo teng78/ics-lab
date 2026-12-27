@@ -39,21 +39,32 @@
    "number": "1.1.1",
    "title": "冯·诺依曼结构的基本思想",
    "starred": false,
-   "firstPage": 22
+   "firstPage": 22,
+   "endPage": 22,
+   "truncateBefore": {
+    "page": 22,
+    "before": "1.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.1.2",
    "title": "冯·诺依曼机的基本结构",
    "starred": false,
-   "firstPage": 22
+   "firstPage": 22,
+   "endPage": 23,
+   "truncateBefore": {
+    "page": 23,
+    "before": "1.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.1.3",
    "title": "程序和指令的执行过程",
    "starred": false,
-   "firstPage": 23
+   "firstPage": 23,
+   "endPage": 26
   },
   {
    "kind": "section",
@@ -69,21 +80,32 @@
    "number": "1.2.1",
    "title": "程序设计语言和翻译程序",
    "starred": false,
-   "firstPage": 42
+   "firstPage": 42,
+   "endPage": 43,
+   "truncateBefore": {
+    "page": 43,
+    "before": "1.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.2.2",
    "title": "从源程序到可执行文件",
    "starred": false,
-   "firstPage": 43
+   "firstPage": 43,
+   "endPage": 45,
+   "truncateBefore": {
+    "page": 45,
+    "before": "1.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.2.3",
    "title": "可执行文件的启动和执行",
    "starred": false,
-   "firstPage": 45
+   "firstPage": 45,
+   "endPage": 47
   },
   {
    "kind": "section",
@@ -99,21 +121,32 @@
    "number": "1.3.1",
    "title": "计算机系统抽象层的转换",
    "starred": false,
-   "firstPage": 66
+   "firstPage": 66,
+   "endPage": 67,
+   "truncateBefore": {
+    "page": 67,
+    "before": "1.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.3.2",
    "title": "计算机系统核心层之间的关联",
    "starred": false,
-   "firstPage": 67
+   "firstPage": 67,
+   "endPage": 68,
+   "truncateBefore": {
+    "page": 68,
+    "before": "1.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "1.3.3",
    "title": "计算机系统的不同用户",
    "starred": false,
-   "firstPage": 68
+   "firstPage": 68,
+   "endPage": 70
   },
   {
    "kind": "section",
@@ -127,7 +160,7 @@
    "number": "1.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 87
   },
   {
    "kind": "chapter",
@@ -156,28 +189,40 @@
    "number": "2.1.1",
    "title": "信息的二进制编码",
    "starred": false,
-   "firstPage": 90
+   "firstPage": 90,
+   "endPage": 91
   },
   {
    "kind": "subsection",
    "number": "2.1.2",
    "title": "进位计数制",
    "starred": false,
-   "firstPage": 92
+   "firstPage": 92,
+   "endPage": 95,
+   "truncateBefore": {
+    "page": 95,
+    "before": "2.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.1.3",
    "title": "定点数与浮点数",
    "starred": false,
-   "firstPage": 95
+   "firstPage": 95,
+   "endPage": 96,
+   "truncateBefore": {
+    "page": 96,
+    "before": "2.1.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.1.4",
    "title": "定点数的编码表示",
    "starred": false,
-   "firstPage": 96
+   "firstPage": 96,
+   "endPage": 101
   },
   {
    "kind": "section",
@@ -193,14 +238,20 @@
    "number": "2.2.1",
    "title": "无符号整数和带符号整数",
    "starred": false,
-   "firstPage": 150
+   "firstPage": 150,
+   "endPage": 150,
+   "truncateBefore": {
+    "page": 150,
+    "before": "2.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.2.2",
    "title": "C语言中的整数及其相互转换",
    "starred": false,
-   "firstPage": 150
+   "firstPage": 150,
+   "endPage": 152
   },
   {
    "kind": "section",
@@ -216,28 +267,44 @@
    "number": "2.3.1",
    "title": "浮点数的表示范围",
    "starred": false,
-   "firstPage": 159
+   "firstPage": 159,
+   "endPage": 160,
+   "truncateBefore": {
+    "page": 160,
+    "before": "2.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.3.2",
    "title": "浮点数的规格化",
    "starred": false,
-   "firstPage": 160
+   "firstPage": 160,
+   "endPage": 160,
+   "truncateBefore": {
+    "page": 160,
+    "before": "2.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.3.3",
    "title": "IEEE 754浮点数标准",
    "starred": false,
-   "firstPage": 160
+   "firstPage": 160,
+   "endPage": 164,
+   "truncateBefore": {
+    "page": 164,
+    "before": "2.3.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.3.4",
    "title": "C语言中的浮点数类型",
    "starred": false,
-   "firstPage": 164
+   "firstPage": 164,
+   "endPage": 165
   },
   {
    "kind": "section",
@@ -253,21 +320,32 @@
    "number": "2.4.1",
    "title": "逻辑值",
    "starred": false,
-   "firstPage": 194
+   "firstPage": 194,
+   "endPage": 194,
+   "truncateBefore": {
+    "page": 194,
+    "before": "2.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.4.2",
    "title": "西文字符",
    "starred": false,
-   "firstPage": 194
+   "firstPage": 194,
+   "endPage": 195,
+   "truncateBefore": {
+    "page": 195,
+    "before": "2.4.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.4.3",
    "title": "汉字字符",
    "starred": false,
-   "firstPage": 195
+   "firstPage": 195,
+   "endPage": 196
   },
   {
    "kind": "section",
@@ -283,14 +361,16 @@
    "number": "2.5.1",
    "title": "数据的宽度和单位",
    "starred": false,
-   "firstPage": 206
+   "firstPage": 206,
+   "endPage": 207
   },
   {
    "kind": "subsection",
    "number": "2.5.2",
    "title": "数据的存储和排列顺序",
    "starred": false,
-   "firstPage": 208
+   "firstPage": 208,
+   "endPage": 211
   },
   {
    "kind": "section",
@@ -306,49 +386,80 @@
    "number": "2.6.1",
    "title": "按位运算和逻辑运算",
    "starred": false,
-   "firstPage": 224
+   "firstPage": 224,
+   "endPage": 224,
+   "truncateBefore": {
+    "page": 224,
+    "before": "2.6.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.2",
    "title": "左移和右移运算",
    "starred": false,
-   "firstPage": 224
+   "firstPage": 224,
+   "endPage": 224,
+   "truncateBefore": {
+    "page": 224,
+    "before": "2.6.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.3",
    "title": "位扩展和位截断运算",
    "starred": false,
-   "firstPage": 224
+   "firstPage": 224,
+   "endPage": 225,
+   "truncateBefore": {
+    "page": 225,
+    "before": "2.6.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.4",
    "title": "整数加减运算",
    "starred": false,
-   "firstPage": 225
+   "firstPage": 225,
+   "endPage": 229,
+   "truncateBefore": {
+    "page": 229,
+    "before": "2.6.5"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.5",
    "title": "整数乘除运算",
    "starred": false,
-   "firstPage": 229
+   "firstPage": 229,
+   "endPage": 232,
+   "truncateBefore": {
+    "page": 232,
+    "before": "2.6.6"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.6",
    "title": "常量的乘除运算",
    "starred": false,
-   "firstPage": 232
+   "firstPage": 232,
+   "endPage": 233,
+   "truncateBefore": {
+    "page": 233,
+    "before": "2.6.7"
+   }
   },
   {
    "kind": "subsection",
    "number": "2.6.7",
    "title": "浮点数运算",
    "starred": false,
-   "firstPage": 233
+   "firstPage": 233,
+   "endPage": 238
   },
   {
    "kind": "section",
@@ -362,7 +473,7 @@
    "number": "2.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 345
   },
   {
    "kind": "chapter",
@@ -391,28 +502,44 @@
    "number": "3.1.1",
    "title": "机器指令和汇编指令",
    "starred": false,
-   "firstPage": 357
+   "firstPage": 357,
+   "endPage": 358,
+   "truncateBefore": {
+    "page": 358,
+    "before": "3.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.1.2",
    "title": "指令集体系结构概述",
    "starred": false,
-   "firstPage": 358
+   "firstPage": 358,
+   "endPage": 359,
+   "truncateBefore": {
+    "page": 359,
+    "before": "3.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.1.3",
    "title": "指令系统设计风格",
    "starred": false,
-   "firstPage": 359
+   "firstPage": 359,
+   "endPage": 360,
+   "truncateBefore": {
+    "page": 360,
+    "before": "3.1.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.1.4",
    "title": "机器代码的生成过程",
    "starred": false,
-   "firstPage": 360
+   "firstPage": 360,
+   "endPage": 365
   },
   {
    "kind": "section",
@@ -428,28 +555,36 @@
    "number": "3.2.1",
    "title": "操作数类型",
    "starred": false,
-   "firstPage": 402
+   "firstPage": 402,
+   "endPage": 403
   },
   {
    "kind": "subsection",
    "number": "3.2.2",
    "title": "寄存器组织",
    "starred": false,
-   "firstPage": 404
+   "firstPage": 404,
+   "endPage": 407
   },
   {
    "kind": "subsection",
    "number": "3.2.3",
    "title": "寻址方式",
    "starred": false,
-   "firstPage": 408
+   "firstPage": 408,
+   "endPage": 412,
+   "truncateBefore": {
+    "page": 412,
+    "before": "3.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.2.4",
    "title": "机器指令格式",
    "starred": false,
-   "firstPage": 412
+   "firstPage": 412,
+   "endPage": 415
   },
   {
    "kind": "section",
@@ -458,6 +593,46 @@
    "starred": false,
    "firstPage": 472,
    "startPage": 472,
+   "endPage": 492
+  },
+  {
+   "kind": "subsection",
+   "number": "3.3.1",
+   "title": "传送指令",
+   "starred": false,
+   "firstPage": 472,
+   "endPage": 476,
+   "truncateBefore": {
+    "page": 476,
+    "before": "3.3.2"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "3.3.2",
+   "title": "定点算术运算指令",
+   "starred": false,
+   "firstPage": 476,
+   "endPage": 479,
+   "truncateBefore": {
+    "page": 479,
+    "before": "3.3.3"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "3.3.3",
+   "title": "按位运算指令",
+   "starred": false,
+   "firstPage": 479,
+   "endPage": 480
+  },
+  {
+   "kind": "subsection",
+   "number": "3.3.4",
+   "title": "程序执行流控制指令",
+   "starred": false,
+   "firstPage": 481,
    "endPage": 485,
    "truncateBefore": {
     "page": 485,
@@ -466,52 +641,35 @@
   },
   {
    "kind": "subsection",
-   "number": "3.3.1",
-   "title": "传送指令",
-   "starred": false,
-   "firstPage": 472
-  },
-  {
-   "kind": "subsection",
-   "number": "3.3.2",
-   "title": "定点算术运算指令",
-   "starred": false,
-   "firstPage": 476
-  },
-  {
-   "kind": "subsection",
-   "number": "3.3.3",
-   "title": "按位运算指令",
-   "starred": false,
-   "firstPage": 479
-  },
-  {
-   "kind": "subsection",
-   "number": "3.3.4",
-   "title": "程序执行流控制指令",
-   "starred": false,
-   "firstPage": 481
-  },
-  {
-   "kind": "subsection",
    "number": "3.3.5",
    "title": "x87浮点处理指令",
    "starred": true,
-   "firstPage": 485
+   "firstPage": 485,
+   "endPage": 488,
+   "truncateBefore": {
+    "page": 488,
+    "before": "3.3.6"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.3.6",
    "title": "MMX/SSE/AVX指令",
    "starred": true,
-   "firstPage": 488
+   "firstPage": 488,
+   "endPage": 490,
+   "truncateBefore": {
+    "page": 490,
+    "before": "3.3.7"
+   }
   },
   {
    "kind": "subsection",
    "number": "3.3.7",
    "title": "x86-64中的浮点处理指令",
    "starred": true,
-   "firstPage": 490
+   "firstPage": 490,
+   "endPage": 492
   },
   {
    "kind": "section",
@@ -525,7 +683,7 @@
    "number": "3.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 641
   },
   {
    "kind": "chapter",
@@ -547,6 +705,74 @@
    "starred": false,
    "firstPage": 647,
    "startPage": 647,
+   "endPage": 669
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.1",
+   "title": "IA-32的过程调用约定",
+   "starred": false,
+   "firstPage": 647,
+   "endPage": 649,
+   "truncateBefore": {
+    "page": 649,
+    "before": "4.1.2"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.2",
+   "title": "变量的作用域和生存期",
+   "starred": false,
+   "firstPage": 649,
+   "endPage": 652,
+   "truncateBefore": {
+    "page": 652,
+    "before": "4.1.3"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.3",
+   "title": "按值传递参数和按地址传递参数",
+   "starred": false,
+   "firstPage": 652,
+   "endPage": 656,
+   "truncateBefore": {
+    "page": 656,
+    "before": "4.1.4"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.4",
+   "title": "递归过程调用",
+   "starred": false,
+   "firstPage": 656,
+   "endPage": 659,
+   "truncateBefore": {
+    "page": 659,
+    "before": "4.1.5"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.5",
+   "title": "非静态局部变量的存储分配",
+   "starred": false,
+   "firstPage": 659,
+   "endPage": 662,
+   "truncateBefore": {
+    "page": 662,
+    "before": "4.1.6"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "4.1.6",
+   "title": "x86-64的过程调用",
+   "starred": false,
+   "firstPage": 662,
    "endPage": 669,
    "truncateBefore": {
     "page": 669,
@@ -555,52 +781,11 @@
   },
   {
    "kind": "subsection",
-   "number": "4.1.1",
-   "title": "IA-32的过程调用约定",
-   "starred": false,
-   "firstPage": 647
-  },
-  {
-   "kind": "subsection",
-   "number": "4.1.2",
-   "title": "变量的作用域和生存期",
-   "starred": false,
-   "firstPage": 649
-  },
-  {
-   "kind": "subsection",
-   "number": "4.1.3",
-   "title": "按值传递参数和按地址传递参数",
-   "starred": false,
-   "firstPage": 652
-  },
-  {
-   "kind": "subsection",
-   "number": "4.1.4",
-   "title": "递归过程调用",
-   "starred": false,
-   "firstPage": 656
-  },
-  {
-   "kind": "subsection",
-   "number": "4.1.5",
-   "title": "非静态局部变量的存储分配",
-   "starred": false,
-   "firstPage": 659
-  },
-  {
-   "kind": "subsection",
-   "number": "4.1.6",
-   "title": "x86-64的过程调用",
-   "starred": false,
-   "firstPage": 662
-  },
-  {
-   "kind": "subsection",
    "number": "4.1.7",
    "title": "x86-64过程的浮点参数传递",
    "starred": true,
-   "firstPage": 669
+   "firstPage": 669,
+   "endPage": 669
   },
   {
    "kind": "section",
@@ -616,14 +801,20 @@
    "number": "4.2.1",
    "title": "选择语句的机器级表示",
    "starred": false,
-   "firstPage": 831
+   "firstPage": 831,
+   "endPage": 835,
+   "truncateBefore": {
+    "page": 835,
+    "before": "4.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.2.2",
    "title": "循环语句的机器级表示",
    "starred": false,
-   "firstPage": 835
+   "firstPage": 835,
+   "endPage": 838
   },
   {
    "kind": "section",
@@ -639,28 +830,44 @@
    "number": "4.3.1",
    "title": "数组的分配和访问",
    "starred": false,
-   "firstPage": 855
+   "firstPage": 855,
+   "endPage": 860,
+   "truncateBefore": {
+    "page": 860,
+    "before": "4.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.3.2",
    "title": "结构体数据的分配和访问",
    "starred": false,
-   "firstPage": 860
+   "firstPage": 860,
+   "endPage": 862,
+   "truncateBefore": {
+    "page": 862,
+    "before": "4.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.3.3",
    "title": "联合体数据的分配和访问",
    "starred": false,
-   "firstPage": 862
+   "firstPage": 862,
+   "endPage": 865,
+   "truncateBefore": {
+    "page": 865,
+    "before": "4.3.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.3.4",
    "title": "数据的对齐",
    "starred": false,
-   "firstPage": 865
+   "firstPage": 865,
+   "endPage": 868
   },
   {
    "kind": "section",
@@ -676,21 +883,32 @@
    "number": "4.4.1",
    "title": "数组的越界访问",
    "starred": false,
-   "firstPage": 925
+   "firstPage": 925,
+   "endPage": 926,
+   "truncateBefore": {
+    "page": 926,
+    "before": "4.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.4.2",
    "title": "缓冲区溢出攻击",
    "starred": false,
-   "firstPage": 926
+   "firstPage": 926,
+   "endPage": 929,
+   "truncateBefore": {
+    "page": 929,
+    "before": "4.4.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "4.4.3",
    "title": "对缓冲区溢出攻击的防范",
    "starred": false,
-   "firstPage": 929
+   "firstPage": 929,
+   "endPage": 932
   },
   {
    "kind": "section",
@@ -704,7 +922,7 @@
    "number": "4.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 958
   },
   {
    "kind": "chapter",
@@ -733,14 +951,20 @@
    "number": "5.1.1",
    "title": "编译和汇编",
    "starred": false,
-   "firstPage": 975
+   "firstPage": 975,
+   "endPage": 976,
+   "truncateBefore": {
+    "page": 976,
+    "before": "5.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.1.2",
    "title": "可执行文件的生成",
    "starred": false,
-   "firstPage": 976
+   "firstPage": 976,
+   "endPage": 978
   },
   {
    "kind": "section",
@@ -756,28 +980,44 @@
    "number": "5.2.1",
    "title": "ELF目标文件格式",
    "starred": false,
-   "firstPage": 987
+   "firstPage": 987,
+   "endPage": 988,
+   "truncateBefore": {
+    "page": 988,
+    "before": "5.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.2.2",
    "title": "可重定位文件格式",
    "starred": false,
-   "firstPage": 988
+   "firstPage": 988,
+   "endPage": 994,
+   "truncateBefore": {
+    "page": 994,
+    "before": "5.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.2.3",
    "title": "可执行文件格式",
    "starred": false,
-   "firstPage": 994
+   "firstPage": 994,
+   "endPage": 997,
+   "truncateBefore": {
+    "page": 997,
+    "before": "5.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.2.4",
    "title": "可执行文件的存储器映像",
    "starred": false,
-   "firstPage": 997
+   "firstPage": 997,
+   "endPage": 998
   },
   {
    "kind": "section",
@@ -793,21 +1033,28 @@
    "number": "5.3.1",
    "title": "符号和符号表",
    "starred": false,
-   "firstPage": 1047
+   "firstPage": 1047,
+   "endPage": 1049
   },
   {
    "kind": "subsection",
    "number": "5.3.2",
    "title": "符号解析",
    "starred": false,
-   "firstPage": 1050
+   "firstPage": 1050,
+   "endPage": 1053,
+   "truncateBefore": {
+    "page": 1053,
+    "before": "5.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.3.3",
    "title": "与静态库的链接",
    "starred": false,
-   "firstPage": 1053
+   "firstPage": 1053,
+   "endPage": 1055
   },
   {
    "kind": "section",
@@ -823,77 +1070,110 @@
    "number": "5.4.1",
    "title": "重定位信息",
    "starred": false,
-   "firstPage": 1083
+   "firstPage": 1083,
+   "endPage": 1083,
+   "truncateBefore": {
+    "page": 1083,
+    "before": "5.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.4.2",
    "title": "重定位过程",
    "starred": false,
-   "firstPage": 1083
+   "firstPage": 1083,
+   "endPage": 1088
   },
   {
    "kind": "section",
    "number": "5.5",
    "title": "动态链接",
    "starred": true,
-   "firstPage": 1101
+   "firstPage": 1101,
+   "startPage": 1101,
+   "endPage": 1112
   },
   {
    "kind": "subsection",
    "number": "5.5.1",
    "title": "动态链接的特性",
    "starred": true,
-   "firstPage": 1101
+   "firstPage": 1101,
+   "endPage": 1101,
+   "truncateBefore": {
+    "page": 1101,
+    "before": "5.5.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.5.2",
    "title": "程序加载时的动态链接",
    "starred": true,
-   "firstPage": 1101
+   "firstPage": 1101,
+   "endPage": 1103
   },
   {
    "kind": "subsection",
    "number": "5.5.3",
    "title": "程序运行时的动态链接",
    "starred": true,
-   "firstPage": 1104
+   "firstPage": 1104,
+   "endPage": 1106,
+   "truncateBefore": {
+    "page": 1106,
+    "before": "5.5.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.5.4",
    "title": "位置无关代码",
    "starred": true,
-   "firstPage": 1106
+   "firstPage": 1106,
+   "endPage": 1112
   },
   {
    "kind": "section",
    "number": "5.6",
    "title": "库打桩机制",
    "starred": true,
-   "firstPage": 1161
+   "firstPage": 1161,
+   "startPage": 1161,
+   "endPage": 1164
   },
   {
    "kind": "subsection",
    "number": "5.6.1",
    "title": "编译时打桩",
    "starred": true,
-   "firstPage": 1161
+   "firstPage": 1161,
+   "endPage": 1162,
+   "truncateBefore": {
+    "page": 1162,
+    "before": "5.6.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.6.2",
    "title": "链接时打桩",
    "starred": true,
-   "firstPage": 1162
+   "firstPage": 1162,
+   "endPage": 1163,
+   "truncateBefore": {
+    "page": 1163,
+    "before": "5.6.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.6.3",
    "title": "运行时打桩",
    "starred": true,
-   "firstPage": 1163
+   "firstPage": 1163,
+   "endPage": 1164
   },
   {
    "kind": "section",
@@ -909,28 +1189,44 @@
    "number": "5.7.1",
    "title": "可执行文件的加载",
    "starred": false,
-   "firstPage": 1177
+   "firstPage": 1177,
+   "endPage": 1177,
+   "truncateBefore": {
+    "page": 1177,
+    "before": "5.7.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.7.2",
    "title": "程序和指令的执行过程",
    "starred": false,
-   "firstPage": 1177
+   "firstPage": 1177,
+   "endPage": 1179,
+   "truncateBefore": {
+    "page": 1179,
+    "before": "5.7.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.7.3",
    "title": "CPU的基本功能和基本组成",
    "starred": false,
-   "firstPage": 1179
+   "firstPage": 1179,
+   "endPage": 1181,
+   "truncateBefore": {
+    "page": 1181,
+    "before": "5.7.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "5.7.4",
    "title": "打断程序正常执行的事件",
    "starred": false,
-   "firstPage": 1181
+   "firstPage": 1181,
+   "endPage": 1181
   },
   {
    "kind": "section",
@@ -944,7 +1240,7 @@
    "number": "5.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 1203
   },
   {
    "kind": "chapter",
@@ -973,28 +1269,40 @@
    "number": "6.1.1",
    "title": "存储器的分类",
    "starred": false,
-   "firstPage": 1211
+   "firstPage": 1211,
+   "endPage": 1211,
+   "truncateBefore": {
+    "page": 1211,
+    "before": "6.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.1.2",
    "title": "主存储器的组成和基本操作",
    "starred": false,
-   "firstPage": 1211
+   "firstPage": 1211,
+   "endPage": 1212
   },
   {
    "kind": "subsection",
    "number": "6.1.3",
    "title": "层次化存储结构",
    "starred": false,
-   "firstPage": 1213
+   "firstPage": 1213,
+   "endPage": 1213,
+   "truncateBefore": {
+    "page": 1213,
+    "before": "6.1.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.1.4",
    "title": "程序访问的局部性",
    "starred": false,
-   "firstPage": 1213
+   "firstPage": 1213,
+   "endPage": 1218
   },
   {
    "kind": "section",
@@ -1010,42 +1318,68 @@
    "number": "6.2.1",
    "title": "基本存储元件",
    "starred": false,
-   "firstPage": 1251
+   "firstPage": 1251,
+   "endPage": 1253,
+   "truncateBefore": {
+    "page": 1253,
+    "before": "6.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.2.2",
    "title": "DRAM芯片",
    "starred": false,
-   "firstPage": 1253
+   "firstPage": 1253,
+   "endPage": 1256,
+   "truncateBefore": {
+    "page": 1256,
+    "before": "6.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.2.3",
    "title": "SDRAM芯片技术",
    "starred": false,
-   "firstPage": 1256
+   "firstPage": 1256,
+   "endPage": 1258,
+   "truncateBefore": {
+    "page": 1258,
+    "before": "6.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.2.4",
    "title": "内存条及其与CPU的连接",
    "starred": false,
-   "firstPage": 1258
+   "firstPage": 1258,
+   "endPage": 1259,
+   "truncateBefore": {
+    "page": 1259,
+    "before": "6.2.5"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.2.5",
    "title": "存储器芯片的扩展",
    "starred": false,
-   "firstPage": 1259
+   "firstPage": 1259,
+   "endPage": 1261,
+   "truncateBefore": {
+    "page": 1261,
+    "before": "6.2.6"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.2.6",
    "title": "主存控制器",
    "starred": false,
-   "firstPage": 1261
+   "firstPage": 1261,
+   "endPage": 1262
   },
   {
    "kind": "section",
@@ -1054,6 +1388,26 @@
    "starred": false,
    "firstPage": 1335,
    "startPage": 1335,
+   "endPage": 1342
+  },
+  {
+   "kind": "subsection",
+   "number": "6.3.1",
+   "title": "磁盘存储器的结构",
+   "starred": false,
+   "firstPage": 1335,
+   "endPage": 1337,
+   "truncateBefore": {
+    "page": 1337,
+    "before": "6.3.2"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "6.3.2",
+   "title": "磁盘存储器的性能指标",
+   "starred": false,
+   "firstPage": 1337,
    "endPage": 1338,
    "truncateBefore": {
     "page": 1338,
@@ -1062,31 +1416,23 @@
   },
   {
    "kind": "subsection",
-   "number": "6.3.1",
-   "title": "磁盘存储器的结构",
-   "starred": false,
-   "firstPage": 1335
-  },
-  {
-   "kind": "subsection",
-   "number": "6.3.2",
-   "title": "磁盘存储器的性能指标",
-   "starred": false,
-   "firstPage": 1337
-  },
-  {
-   "kind": "subsection",
    "number": "6.3.3",
    "title": "闪速存储器和U盘",
    "starred": true,
-   "firstPage": 1338
+   "firstPage": 1338,
+   "endPage": 1341,
+   "truncateBefore": {
+    "page": 1341,
+    "before": "6.3.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.3.4",
    "title": "固态硬盘",
    "starred": true,
-   "firstPage": 1341
+   "firstPage": 1341,
+   "endPage": 1342
   },
   {
    "kind": "section",
@@ -1095,6 +1441,50 @@
    "starred": false,
    "firstPage": 1375,
    "startPage": 1375,
+   "endPage": 1396
+  },
+  {
+   "kind": "subsection",
+   "number": "6.4.1",
+   "title": "cache的基本工作原理",
+   "starred": false,
+   "firstPage": 1375,
+   "endPage": 1376,
+   "truncateBefore": {
+    "page": 1376,
+    "before": "6.4.2"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "6.4.2",
+   "title": "cache的映射方式",
+   "starred": false,
+   "firstPage": 1376,
+   "endPage": 1383,
+   "truncateBefore": {
+    "page": 1383,
+    "before": "6.4.3"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "6.4.3",
+   "title": "cache的替换算法",
+   "starred": false,
+   "firstPage": 1383,
+   "endPage": 1387,
+   "truncateBefore": {
+    "page": 1387,
+    "before": "6.4.4"
+   }
+  },
+  {
+   "kind": "subsection",
+   "number": "6.4.4",
+   "title": "cache的写策略",
+   "starred": false,
+   "firstPage": 1387,
    "endPage": 1387,
    "truncateBefore": {
     "page": 1387,
@@ -1103,45 +1493,23 @@
   },
   {
    "kind": "subsection",
-   "number": "6.4.1",
-   "title": "cache的基本工作原理",
-   "starred": false,
-   "firstPage": 1375
-  },
-  {
-   "kind": "subsection",
-   "number": "6.4.2",
-   "title": "cache的映射方式",
-   "starred": false,
-   "firstPage": 1376
-  },
-  {
-   "kind": "subsection",
-   "number": "6.4.3",
-   "title": "cache的替换算法",
-   "starred": false,
-   "firstPage": 1383
-  },
-  {
-   "kind": "subsection",
-   "number": "6.4.4",
-   "title": "cache的写策略",
-   "starred": false,
-   "firstPage": 1387
-  },
-  {
-   "kind": "subsection",
    "number": "6.4.5",
    "title": "cache的设计",
    "starred": true,
-   "firstPage": 1387
+   "firstPage": 1387,
+   "endPage": 1392,
+   "truncateBefore": {
+    "page": 1392,
+    "before": "6.4.6"
+   }
   },
   {
    "kind": "subsection",
    "number": "6.4.6",
    "title": "cache和程序性能",
    "starred": true,
-   "firstPage": 1392
+   "firstPage": 1392,
+   "endPage": 1396
   },
   {
    "kind": "section",
@@ -1155,7 +1523,7 @@
    "number": "6.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 1530
   },
   {
    "kind": "chapter",
@@ -1184,21 +1552,32 @@
    "number": "7.1.1",
    "title": "虚拟存储器的基本概念",
    "starred": false,
-   "firstPage": 1537
+   "firstPage": 1537,
+   "endPage": 1537,
+   "truncateBefore": {
+    "page": 1537,
+    "before": "7.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.1.2",
    "title": "进程的虚拟地址空间",
    "starred": false,
-   "firstPage": 1537
+   "firstPage": 1537,
+   "endPage": 1541,
+   "truncateBefore": {
+    "page": 1541,
+    "before": "7.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.1.3",
    "title": "虚拟存储器的基本类型",
    "starred": false,
-   "firstPage": 1541
+   "firstPage": 1541,
+   "endPage": 1541
   },
   {
    "kind": "section",
@@ -1214,28 +1593,44 @@
    "number": "7.2.1",
    "title": "页表和页表项的结构",
    "starred": false,
-   "firstPage": 1557
+   "firstPage": 1557,
+   "endPage": 1558,
+   "truncateBefore": {
+    "page": 1558,
+    "before": "7.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.2.2",
    "title": "页式存储管理总体结构",
    "starred": false,
-   "firstPage": 1558
+   "firstPage": 1558,
+   "endPage": 1559,
+   "truncateBefore": {
+    "page": 1559,
+    "before": "7.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.2.3",
    "title": "页式虚拟存储地址转换",
    "starred": false,
-   "firstPage": 1559
+   "firstPage": 1559,
+   "endPage": 1560,
+   "truncateBefore": {
+    "page": 1560,
+    "before": "7.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.2.4",
    "title": "快表",
    "starred": false,
-   "firstPage": 1560
+   "firstPage": 1560,
+   "endPage": 1562
   },
   {
    "kind": "section",
@@ -1251,21 +1646,28 @@
    "number": "7.3.1",
    "title": "层次化存储系统结构",
    "starred": false,
-   "firstPage": 1587
+   "firstPage": 1587,
+   "endPage": 1588,
+   "truncateBefore": {
+    "page": 1588,
+    "before": "7.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.3.2",
    "title": "CPU访存过程",
    "starred": false,
-   "firstPage": 1588
+   "firstPage": 1588,
+   "endPage": 1589
   },
   {
    "kind": "subsection",
    "number": "7.3.3",
    "title": "cache的4种查找方式",
    "starred": false,
-   "firstPage": 1590
+   "firstPage": 1590,
+   "endPage": 1590
   },
   {
    "kind": "section",
@@ -1281,84 +1683,123 @@
    "number": "7.5",
    "title": "IA-32+Linux中的地址转换",
    "starred": true,
-   "firstPage": 1605
+   "firstPage": 1605,
+   "startPage": 1605,
+   "endPage": 1612
   },
   {
    "kind": "subsection",
    "number": "7.5.1",
    "title": "逻辑地址到线性地址的转换",
    "starred": false,
-   "firstPage": 1605
+   "firstPage": 1605,
+   "endPage": 1610,
+   "truncateBefore": {
+    "page": 1610,
+    "before": "7.5.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.5.2",
    "title": "线性地址到物理地址的转换",
    "starred": false,
-   "firstPage": 1610
+   "firstPage": 1610,
+   "endPage": 1612
   },
   {
    "kind": "section",
    "number": "7.6",
    "title": "实例：Intel Core i7+Linux存储系统",
    "starred": true,
-   "firstPage": 1629
+   "firstPage": 1629,
+   "startPage": 1629,
+   "endPage": 1635
   },
   {
    "kind": "subsection",
    "number": "7.6.1",
    "title": "Core i7的层次化存储器结构",
    "starred": false,
-   "firstPage": 1629
+   "firstPage": 1629,
+   "endPage": 1629,
+   "truncateBefore": {
+    "page": 1629,
+    "before": "7.6.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.6.2",
    "title": "Core i7的地址转换机制",
    "starred": false,
-   "firstPage": 1629
+   "firstPage": 1629,
+   "endPage": 1632,
+   "truncateBefore": {
+    "page": 1632,
+    "before": "7.6.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.6.3",
    "title": "Linux系统的虚拟存储管理",
    "starred": false,
-   "firstPage": 1632
+   "firstPage": 1632,
+   "endPage": 1635
   },
   {
    "kind": "section",
    "number": "7.7",
    "title": "堆区动态分配",
    "starred": true,
-   "firstPage": 1657
+   "firstPage": 1657,
+   "startPage": 1657,
+   "endPage": 1668
   },
   {
    "kind": "subsection",
    "number": "7.7.1",
    "title": "动态存储分配",
    "starred": false,
-   "firstPage": 1657
+   "firstPage": 1657,
+   "endPage": 1660,
+   "truncateBefore": {
+    "page": 1660,
+    "before": "7.7.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.7.2",
    "title": "显式动态分配",
    "starred": false,
-   "firstPage": 1660
+   "firstPage": 1660,
+   "endPage": 1664,
+   "truncateBefore": {
+    "page": 1664,
+    "before": "7.7.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.7.3",
    "title": "隐式动态分配",
    "starred": false,
-   "firstPage": 1664
+   "firstPage": 1664,
+   "endPage": 1665,
+   "truncateBefore": {
+    "page": 1665,
+    "before": "7.7.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "7.7.4",
    "title": "与存储访问相关的常见错误",
    "starred": false,
-   "firstPage": 1665
+   "firstPage": 1665,
+   "endPage": 1668
   },
   {
    "kind": "section",
@@ -1372,7 +1813,7 @@
    "number": "7.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 1718
   },
   {
    "kind": "chapter",
@@ -1401,21 +1842,32 @@
    "number": "8.1.1",
    "title": "程序和进程的概念",
    "starred": false,
-   "firstPage": 1724
+   "firstPage": 1724,
+   "endPage": 1724,
+   "truncateBefore": {
+    "page": 1724,
+    "before": "8.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.1.2",
    "title": "进程的逻辑控制流",
    "starred": false,
-   "firstPage": 1724
+   "firstPage": 1724,
+   "endPage": 1725,
+   "truncateBefore": {
+    "page": 1725,
+    "before": "8.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.1.3",
    "title": "进程的上下文切换",
    "starred": false,
-   "firstPage": 1725
+   "firstPage": 1725,
+   "endPage": 1728
   },
   {
    "kind": "section",
@@ -1431,119 +1883,179 @@
    "number": "8.2.1",
    "title": "异常和中断的基本概念",
    "starred": false,
-   "firstPage": 1744
+   "firstPage": 1744,
+   "endPage": 1745,
+   "truncateBefore": {
+    "page": 1745,
+    "before": "8.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.2.2",
    "title": "异常的分类",
    "starred": false,
-   "firstPage": 1745
+   "firstPage": 1745,
+   "endPage": 1748,
+   "truncateBefore": {
+    "page": 1748,
+    "before": "8.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.2.3",
    "title": "中断的分类",
    "starred": false,
-   "firstPage": 1748
+   "firstPage": 1748,
+   "endPage": 1749,
+   "truncateBefore": {
+    "page": 1749,
+    "before": "8.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.2.4",
    "title": "异常和中断的响应",
    "starred": false,
-   "firstPage": 1749
+   "firstPage": 1749,
+   "endPage": 1750
   },
   {
    "kind": "section",
    "number": "8.3",
    "title": "IA-32/x86-64+Linux的异常和中断机制",
    "starred": true,
-   "firstPage": 1779
+   "firstPage": 1779,
+   "startPage": 1779,
+   "endPage": 1787
   },
   {
    "kind": "subsection",
    "number": "8.3.1",
    "title": "中断向量表和中断描述符表",
    "starred": false,
-   "firstPage": 1779
+   "firstPage": 1779,
+   "endPage": 1781,
+   "truncateBefore": {
+    "page": 1781,
+    "before": "8.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.3.2",
    "title": "异常和中断的处理",
    "starred": false,
-   "firstPage": 1781
+   "firstPage": 1781,
+   "endPage": 1785,
+   "truncateBefore": {
+    "page": 1785,
+    "before": "8.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.3.3",
    "title": "系统调用机制",
    "starred": false,
-   "firstPage": 1785
+   "firstPage": 1785,
+   "endPage": 1787
   },
   {
    "kind": "section",
    "number": "8.4",
    "title": "Linux中的进程控制",
    "starred": true,
-   "firstPage": 1815
+   "firstPage": 1815,
+   "startPage": 1815,
+   "endPage": 1824
   },
   {
    "kind": "subsection",
    "number": "8.4.1",
    "title": "进程的创建、休眠和终止",
    "starred": false,
-   "firstPage": 1815
+   "firstPage": 1815,
+   "endPage": 1818,
+   "truncateBefore": {
+    "page": 1818,
+    "before": "8.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.4.2",
    "title": "进程ID的获取和子进程的回收",
    "starred": false,
-   "firstPage": 1818
+   "firstPage": 1818,
+   "endPage": 1820,
+   "truncateBefore": {
+    "page": 1820,
+    "before": "8.4.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.4.3",
    "title": "程序的加载运行",
    "starred": false,
-   "firstPage": 1820
+   "firstPage": 1820,
+   "endPage": 1824
   },
   {
    "kind": "section",
    "number": "8.5",
    "title": "Linux中的信号与非本地跳转",
    "starred": true,
-   "firstPage": 1855
+   "firstPage": 1855,
+   "startPage": 1855,
+   "endPage": 1861
   },
   {
    "kind": "subsection",
    "number": "8.5.1",
    "title": "Linux中的信号处理机制",
    "starred": false,
-   "firstPage": 1855
+   "firstPage": 1855,
+   "endPage": 1856,
+   "truncateBefore": {
+    "page": 1856,
+    "before": "8.5.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.5.2",
    "title": "信号的发送",
    "starred": false,
-   "firstPage": 1856
+   "firstPage": 1856,
+   "endPage": 1858,
+   "truncateBefore": {
+    "page": 1858,
+    "before": "8.5.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.5.3",
    "title": "信号捕获和信号处理",
    "starred": false,
-   "firstPage": 1858
+   "firstPage": 1858,
+   "endPage": 1859,
+   "truncateBefore": {
+    "page": 1859,
+    "before": "8.5.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "8.5.4",
    "title": "非本地跳转处理",
    "starred": false,
-   "firstPage": 1859
+   "firstPage": 1859,
+   "endPage": 1861
   },
   {
    "kind": "section",
@@ -1557,7 +2069,7 @@
    "number": "8.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 1891
   },
   {
    "kind": "chapter",
@@ -1595,28 +2107,44 @@
    "number": "9.2.1",
    "title": "用户程序中的I/O函数",
    "starred": false,
-   "firstPage": 1903
+   "firstPage": 1903,
+   "endPage": 1906,
+   "truncateBefore": {
+    "page": 1906,
+    "before": "9.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.2.2",
    "title": "文件的基本概念",
    "starred": false,
-   "firstPage": 1906
+   "firstPage": 1906,
+   "endPage": 1907,
+   "truncateBefore": {
+    "page": 1907,
+    "before": "9.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.2.3",
    "title": "系统级I/O函数",
    "starred": false,
-   "firstPage": 1907
+   "firstPage": 1907,
+   "endPage": 1910,
+   "truncateBefore": {
+    "page": 1910,
+    "before": "9.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.2.4",
    "title": "C标准I/O库函数",
    "starred": false,
-   "firstPage": 1910
+   "firstPage": 1910,
+   "endPage": 1915
   },
   {
    "kind": "section",
@@ -1632,21 +2160,32 @@
    "number": "9.3.1",
    "title": "设备无关的I/O软件层",
    "starred": false,
-   "firstPage": 1968
+   "firstPage": 1968,
+   "endPage": 1971,
+   "truncateBefore": {
+    "page": 1971,
+    "before": "9.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.3.2",
    "title": "设备驱动程序",
    "starred": false,
-   "firstPage": 1971
+   "firstPage": 1971,
+   "endPage": 1977,
+   "truncateBefore": {
+    "page": 1977,
+    "before": "9.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.3.3",
    "title": "中断服务程序",
    "starred": false,
-   "firstPage": 1977
+   "firstPage": 1977,
+   "endPage": 1980
   },
   {
    "kind": "section",
@@ -1662,35 +2201,56 @@
    "number": "9.4.1",
    "title": "I/O设备",
    "starred": false,
-   "firstPage": 2020
+   "firstPage": 2020,
+   "endPage": 2020,
+   "truncateBefore": {
+    "page": 2020,
+    "before": "9.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.4.2",
    "title": "基于总线的互连结构",
    "starred": false,
-   "firstPage": 2020
+   "firstPage": 2020,
+   "endPage": 2023,
+   "truncateBefore": {
+    "page": 2023,
+    "before": "9.4.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.4.3",
    "title": "I/O接口的功能和结构",
    "starred": false,
-   "firstPage": 2023
+   "firstPage": 2023,
+   "endPage": 2025,
+   "truncateBefore": {
+    "page": 2025,
+    "before": "9.4.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.4.4",
    "title": "I/O端口及其编址",
    "starred": false,
-   "firstPage": 2025
+   "firstPage": 2025,
+   "endPage": 2029,
+   "truncateBefore": {
+    "page": 2029,
+    "before": "9.4.5"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.4.5",
    "title": "中断系统",
    "starred": false,
-   "firstPage": 2029
+   "firstPage": 2029,
+   "endPage": 2031
   },
   {
    "kind": "section",
@@ -1706,35 +2266,52 @@
    "number": "9.5.1",
    "title": "shell进程等待用户键盘输入",
    "starred": false,
-   "firstPage": 2092
+   "firstPage": 2092,
+   "endPage": 2092
   },
   {
    "kind": "subsection",
    "number": "9.5.2",
    "title": "用户从键盘输入命令行",
    "starred": false,
-   "firstPage": 2093
+   "firstPage": 2093,
+   "endPage": 2093,
+   "truncateBefore": {
+    "page": 2093,
+    "before": "9.5.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.5.3",
    "title": "唤醒并切换至shell进程",
    "starred": false,
-   "firstPage": 2093
+   "firstPage": 2093,
+   "endPage": 2094,
+   "truncateBefore": {
+    "page": 2094,
+    "before": "9.5.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.5.4",
    "title": "使用fork()函数创建子进程",
    "starred": false,
-   "firstPage": 2094
+   "firstPage": 2094,
+   "endPage": 2095,
+   "truncateBefore": {
+    "page": 2095,
+    "before": "9.5.5"
+   }
   },
   {
    "kind": "subsection",
    "number": "9.5.5",
    "title": "hello进程的加载和执行",
    "starred": false,
-   "firstPage": 2095
+   "firstPage": 2095,
+   "endPage": 2099
   },
   {
    "kind": "section",
@@ -1748,119 +2325,172 @@
    "number": "9.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 2141
   },
   {
    "kind": "chapter",
    "number": "10",
    "title": "程序性能的优化",
    "starred": false,
-   "firstPage": null
+   "firstPage": null,
+   "introPage": 2147,
+   "summaryPage": 2241,
+   "exercisePages": [
+    2242,
+    2244
+   ]
   },
   {
    "kind": "section",
    "number": "10.1",
    "title": "计算机系统性能评估",
    "starred": false,
-   "firstPage": 2148
+   "firstPage": 2148,
+   "startPage": 2148,
+   "endPage": 2153
   },
   {
    "kind": "subsection",
    "number": "10.1.1",
    "title": "计算机性能的定义",
    "starred": false,
-   "firstPage": 2148
+   "firstPage": 2148,
+   "endPage": 2148,
+   "truncateBefore": {
+    "page": 2148,
+    "before": "10.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.1.2",
    "title": "计算机性能的测试",
    "starred": false,
-   "firstPage": 2148
+   "firstPage": 2148,
+   "endPage": 2150,
+   "truncateBefore": {
+    "page": 2150,
+    "before": "10.1.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.1.3",
    "title": "用指令执行速度进行性能评估",
    "starred": false,
-   "firstPage": 2150
+   "firstPage": 2150,
+   "endPage": 2151,
+   "truncateBefore": {
+    "page": 2151,
+    "before": "10.1.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.1.4",
    "title": "用基准程序进行性能评估",
    "starred": false,
-   "firstPage": 2151
+   "firstPage": 2151,
+   "endPage": 2152,
+   "truncateBefore": {
+    "page": 2152,
+    "before": "10.1.5"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.1.5",
    "title": "阿姆达尔定律",
    "starred": false,
-   "firstPage": 2152
+   "firstPage": 2152,
+   "endPage": 2153
   },
   {
    "kind": "section",
    "number": "10.2",
    "title": "程序性能瓶颈分析",
    "starred": false,
-   "firstPage": 2184
+   "firstPage": 2184,
+   "startPage": 2184,
+   "endPage": 2189
   },
   {
    "kind": "subsection",
    "number": "10.2.1",
    "title": "基于事件统计报告的性能瓶颈分析",
    "starred": false,
-   "firstPage": 2184
+   "firstPage": 2184,
+   "endPage": 2187,
+   "truncateBefore": {
+    "page": 2187,
+    "before": "10.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.2.2",
    "title": "基于踪迹的性能瓶颈分析",
    "starred": false,
-   "firstPage": 2187
+   "firstPage": 2187,
+   "endPage": 2189
   },
   {
    "kind": "section",
    "number": "10.3",
    "title": "基于分层的性能优化技术分类",
    "starred": false,
-   "firstPage": 2202
+   "firstPage": 2202,
+   "startPage": 2202,
+   "endPage": 2206
   },
   {
    "kind": "subsection",
    "number": "10.3.1",
    "title": "软件层次",
    "starred": false,
-   "firstPage": 2202
+   "firstPage": 2202,
+   "endPage": 2205,
+   "truncateBefore": {
+    "page": 2205,
+    "before": "10.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.3.2",
    "title": "指令集和硬件层次",
    "starred": false,
-   "firstPage": 2205
+   "firstPage": 2205,
+   "endPage": 2206
   },
   {
    "kind": "section",
    "number": "10.4",
    "title": "编写适合编译优化的源代码",
    "starred": false,
-   "firstPage": 2217
+   "firstPage": 2217,
+   "startPage": 2217,
+   "endPage": 2224
   },
   {
    "kind": "subsection",
    "number": "10.4.1",
    "title": "优化函数调用",
    "starred": false,
-   "firstPage": 2217
+   "firstPage": 2217,
+   "endPage": 2220,
+   "truncateBefore": {
+    "page": 2220,
+    "before": "10.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "10.4.2",
    "title": "优化指针别名",
    "starred": false,
-   "firstPage": 2220
+   "firstPage": 2220,
+   "endPage": 2224
   },
   {
    "kind": "section",
@@ -1874,126 +2504,184 @@
    "number": "10.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 2242
   },
   {
    "kind": "chapter",
    "number": "11",
    "title": "网络编程",
    "starred": false,
-   "firstPage": null
+   "firstPage": null,
+   "introPage": 2245,
+   "summaryPage": 2344,
+   "exercisePages": [
+    2345,
+    2347
+   ]
   },
   {
    "kind": "section",
    "number": "11.1",
    "title": "客户端-服务器模型和网络I/O",
    "starred": false,
-   "firstPage": 2246
+   "firstPage": 2246,
+   "startPage": 2246,
+   "endPage": 2249
   },
   {
    "kind": "subsection",
    "number": "11.1.1",
    "title": "案例：远程函数调用",
    "starred": false,
-   "firstPage": 2246
+   "firstPage": 2246,
+   "endPage": 2248,
+   "truncateBefore": {
+    "page": 2248,
+    "before": "11.1.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.1.2",
    "title": "网络I/O",
    "starred": false,
-   "firstPage": 2248
+   "firstPage": 2248,
+   "endPage": 2249
   },
   {
    "kind": "section",
    "number": "11.2",
    "title": "局域网和广域网",
    "starred": false,
-   "firstPage": 2258
+   "firstPage": 2258,
+   "startPage": 2258,
+   "endPage": 2262
   },
   {
    "kind": "subsection",
    "number": "11.2.1",
    "title": "局域网",
    "starred": false,
-   "firstPage": 2258
+   "firstPage": 2258,
+   "endPage": 2259,
+   "truncateBefore": {
+    "page": 2259,
+    "before": "11.2.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.2.2",
    "title": "交换机",
    "starred": false,
-   "firstPage": 2259
+   "firstPage": 2259,
+   "endPage": 2262,
+   "truncateBefore": {
+    "page": 2262,
+    "before": "11.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.2.3",
    "title": "广域网与互联网",
    "starred": false,
-   "firstPage": 2262
+   "firstPage": 2262,
+   "endPage": 2262
   },
   {
    "kind": "section",
    "number": "11.3",
    "title": "IP网络通信协议",
    "starred": false,
-   "firstPage": 2278
+   "firstPage": 2278,
+   "startPage": 2278,
+   "endPage": 2283
   },
   {
    "kind": "subsection",
    "number": "11.3.1",
    "title": "IP地址",
    "starred": false,
-   "firstPage": 2278
+   "firstPage": 2278,
+   "endPage": 2278,
+   "truncateBefore": {
+    "page": 2278,
+    "before": "11.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.3.2",
    "title": "子网掩码与子网划分",
    "starred": false,
-   "firstPage": 2278
+   "firstPage": 2278,
+   "endPage": 2280,
+   "truncateBefore": {
+    "page": 2280,
+    "before": "11.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.3.3",
    "title": "路由与转发",
    "starred": false,
-   "firstPage": 2280
+   "firstPage": 2280,
+   "endPage": 2282,
+   "truncateBefore": {
+    "page": 2282,
+    "before": "11.3.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.3.4",
    "title": "TCP/IP",
    "starred": false,
-   "firstPage": 2282
+   "firstPage": 2282,
+   "endPage": 2283
   },
   {
    "kind": "section",
    "number": "11.4",
    "title": "套接字编程",
    "starred": false,
-   "firstPage": 2308
+   "firstPage": 2308,
+   "startPage": 2308,
+   "endPage": 2316
   },
   {
    "kind": "subsection",
    "number": "11.4.1",
    "title": "套接字接口",
    "starred": false,
-   "firstPage": 2308
+   "firstPage": 2308,
+   "endPage": 2309,
+   "truncateBefore": {
+    "page": 2309,
+    "before": "11.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.4.2",
    "title": "套接字地址与接口函数",
    "starred": false,
-   "firstPage": 2309
+   "firstPage": 2309,
+   "endPage": 2312,
+   "truncateBefore": {
+    "page": 2312,
+    "before": "11.4.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "11.4.3",
    "title": "套接字编程实例",
    "starred": false,
-   "firstPage": 2312
+   "firstPage": 2312,
+   "endPage": 2316
   },
   {
    "kind": "section",
@@ -2007,112 +2695,160 @@
    "number": "11.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 2345
   },
   {
    "kind": "chapter",
    "number": "12",
    "title": "并发编程",
    "starred": false,
-   "firstPage": null
+   "firstPage": null,
+   "introPage": 2348,
+   "summaryPage": 2457,
+   "exercisePages": [
+    2458,
+    2460
+   ]
   },
   {
    "kind": "section",
    "number": "12.1",
    "title": "并发编程概述",
    "starred": false,
-   "firstPage": 2349
+   "firstPage": 2349,
+   "startPage": 2349,
+   "endPage": 2349
   },
   {
    "kind": "section",
    "number": "12.2",
    "title": "多进程与多线程",
    "starred": false,
-   "firstPage": 2350
+   "firstPage": 2350,
+   "startPage": 2350,
+   "endPage": 2358
   },
   {
    "kind": "subsection",
    "number": "12.2.1",
    "title": "多进程并发编程",
    "starred": false,
-   "firstPage": 2350
+   "firstPage": 2350,
+   "endPage": 2352
   },
   {
    "kind": "subsection",
    "number": "12.2.2",
    "title": "线程与线程的上下文切换",
    "starred": false,
-   "firstPage": 2353
+   "firstPage": 2353,
+   "endPage": 2354,
+   "truncateBefore": {
+    "page": 2354,
+    "before": "12.2.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.2.3",
    "title": "POSIX线程库函数",
    "starred": false,
-   "firstPage": 2354
+   "firstPage": 2354,
+   "endPage": 2356,
+   "truncateBefore": {
+    "page": 2356,
+    "before": "12.2.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.2.4",
    "title": "多线程编程实例",
    "starred": false,
-   "firstPage": 2356
+   "firstPage": 2356,
+   "endPage": 2358
   },
   {
    "kind": "section",
    "number": "12.3",
    "title": "同步与互斥",
    "starred": false,
-   "firstPage": 2395
+   "firstPage": 2395,
+   "startPage": 2395,
+   "endPage": 2404
   },
   {
    "kind": "subsection",
    "number": "12.3.1",
    "title": "互斥锁",
    "starred": false,
-   "firstPage": 2395
+   "firstPage": 2395,
+   "endPage": 2399,
+   "truncateBefore": {
+    "page": 2399,
+    "before": "12.3.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.3.2",
    "title": "信号量",
    "starred": false,
-   "firstPage": 2399
+   "firstPage": 2399,
+   "endPage": 2402,
+   "truncateBefore": {
+    "page": 2402,
+    "before": "12.3.3"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.3.3",
    "title": "线程安全和可重入性",
    "starred": false,
-   "firstPage": 2402
+   "firstPage": 2402,
+   "endPage": 2403,
+   "truncateBefore": {
+    "page": 2403,
+    "before": "12.3.4"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.3.4",
    "title": "死锁",
    "starred": false,
-   "firstPage": 2403
+   "firstPage": 2403,
+   "endPage": 2404
   },
   {
    "kind": "section",
    "number": "12.4",
    "title": "并行编程",
    "starred": false,
-   "firstPage": 2445
+   "firstPage": 2445,
+   "startPage": 2445,
+   "endPage": 2448
   },
   {
    "kind": "subsection",
    "number": "12.4.1",
    "title": "并行程序设计思想",
    "starred": false,
-   "firstPage": 2445
+   "firstPage": 2445,
+   "endPage": 2447,
+   "truncateBefore": {
+    "page": 2447,
+    "before": "12.4.2"
+   }
   },
   {
    "kind": "subsection",
    "number": "12.4.2",
    "title": "并行程序性能评估",
    "starred": false,
-   "firstPage": 2447
+   "firstPage": 2447,
+   "endPage": 2448
   },
   {
    "kind": "section",
@@ -2126,7 +2862,7 @@
    "number": "12.习题",
    "title": "习题",
    "starred": false,
-   "firstPage": null
+   "firstPage": 2458
   }
  ]
 }

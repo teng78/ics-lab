@@ -1,16 +1,16 @@
-.mini-view {
+:is(.mini-view,.bench-pad) {
   --mini-green:color-mix(in srgb,var(--ok) 9%,var(--bg));
   --mini-orange:color-mix(in srgb,#dc8500 12%,var(--bg));
   --mini-stroke:color-mix(in srgb,var(--ok) 44%,var(--bg));
   border:1px solid var(--border); border-radius:12px; margin:12px 0 0; padding:17px 20px;
   font-size:15px; line-height:1.7; container-type:inline-size; overflow-wrap:anywhere;
 }
-.mini-view h3 { font-size:1.1rem; margin:0 0 7px; line-height:1.55; padding:0 }
-.mini-view p { text-indent:2em; margin:6px 0 13px }
-.mini-view p:last-child { margin-bottom:0 }
-.mini-view button { padding:5px 11px; border-radius:7px; font-size:14px; line-height:1.55; min-width:0 }
-.mini-view button[aria-pressed=true], .mini-view button.mini-action { color:var(--bg); background:var(--accent); border-color:var(--accent) }
-.mini-view button:hover { border-color:var(--accent) }
+:is(.mini-view,.bench-pad) h3 { font-size:1.1rem; margin:0 0 7px; line-height:1.55; padding:0 }
+:is(.mini-view,.bench-pad) p { text-indent:2em; margin:6px 0 13px }
+:is(.mini-view,.bench-pad) p:last-child { margin-bottom:0 }
+:is(.mini-view,.bench-pad) button { padding:5px 11px; border-radius:7px; font-size:14px; line-height:1.55; min-width:0 }
+:is(.mini-view,.bench-pad) button[aria-pressed=true], :is(.mini-view,.bench-pad) button.mini-action { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+:is(.mini-view,.bench-pad) button:hover { border-color:var(--accent) }
 .mini-options, .mini-slider, .mini-sliders { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:9px 0 }
 .mini-options b,.mini-slider b { font-size:14px; color:var(--fg-soft); margin-right:2px }
 .mini-options strong, .mini-slider output { color:var(--accent); font:650 15px/1.5 var(--mono); padding:2px 5px }
@@ -35,12 +35,12 @@
 .mini-flow li.mini-skipped { background:var(--bg-soft); border:1px dashed var(--border) }
 .mini-flow li.mini-skipped b { color:var(--fg-soft) }
 .mini-flow li small, .mini-tiles small { display:block; color:var(--fg-soft); font:500 13px/1.6 var(--sans,sans-serif) }
-.mini-view .mini-feedback {
+:is(.mini-view,.bench-pad) .mini-feedback {
   margin:12px 0; padding:9px 14px; line-height:1.8; background:var(--mini-green);
   border-left:3px solid var(--ok); border-radius:0 8px 8px 0;
 }
 .mini-tiles { display:flex; gap:4px; margin:9px 0 13px }
-.mini-view p.mini-caution { background:var(--warn-bg); border-color:var(--warn) }
+:is(.mini-view,.bench-pad) p.mini-caution { background:var(--warn-bg); border-color:var(--warn) }
 .mini-tiles>div { flex:1; min-width:0; text-align:center; border-radius:6px; border:1px solid var(--border); background:var(--bg-soft); padding:6px 2px; font:600 16px/1.55 var(--mono) }
 .mini-tiles>div.mini-off { background:repeating-linear-gradient(135deg,transparent,transparent 4px,var(--rule) 4px,var(--rule) 5px); color:var(--fg-soft) }
 .mini-tiles>div.mini-on { border-color:var(--accent); background:var(--tint); color:var(--accent) }
@@ -48,8 +48,8 @@
 .mini-bit-group { flex:auto; max-width:100% }
 .mini-bit-group>span { display:block; margin:4px 0; color:var(--fg-soft); font-size:13px; font-weight:600 }
 .mini-bits { display:flex; gap:2px; flex-wrap:wrap }
-.mini-view .mini-bits button { min-width:18px; flex:1; padding:5px 0; border-radius:5px; font:600 16px/1.5 var(--mono) }
-.mini-view .mini-bit-group button[aria-pressed=false] { color:var(--fg-soft); background:var(--bg-soft) }
+:is(.mini-view,.bench-pad) .mini-bits button { min-width:18px; flex:1; padding:5px 0; border-radius:5px; font:600 16px/1.5 var(--mono) }
+:is(.mini-view,.bench-pad) .mini-bit-group button[aria-pressed=false] { color:var(--fg-soft); background:var(--bg-soft) }
 .mini-bit-line>.mini-bit-group:last-child button[aria-pressed=true] { background:var(--ok); border-color:var(--ok) }
 .mini-table { border-spacing:0; width:100%; font-size:14px; text-align:center; margin:10px 0; table-layout:fixed; border:1px solid var(--rule); border-radius:8px; overflow:hidden }
 .mini-table th,.mini-table td { padding:6px; border-right:1px solid var(--rule); font-variant-numeric:tabular-nums }

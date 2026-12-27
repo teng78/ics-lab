@@ -10,7 +10,11 @@ import {
 } from '../src/content/manifest/resolve';
 
 const toc = tocJson as unknown as TextbookToc;
-const config = configJson as unknown as PublishConfig;
+const complete = configJson as unknown as PublishConfig;
+// Continue testing the earlier teaching scope in isolation.
+const config: PublishConfig = {
+  ...complete, chapters:[1,2,3,4,5,6,7,8,9], excludeStarredAncestorsAndSelf:true,
+};
 
 function withConfig(patch: Partial<PublishConfig>): PublishConfig {
   return { ...config, ...patch };
@@ -118,13 +122,15 @@ describe('星标沿祖先链传播', () => {
     expect(m.unitByNumber['1.3.2']).toBeDefined();
   });
 
-  it('关闭祖先传播时只排除自身标星节点', () => {
+  it('全书范围保留自身及继承星标，非叶父节仅用于导航', () => {
     const m = resolveManifest(
       synthetic,
       withConfig({ excludeSubtrees: [], chapters: [1], excludeStarredAncestorsAndSelf: false }),
     );
     expect(m.unitByNumber['1.1.1']).toBeDefined();
     expect(m.unitByNumber['1.3.1']).toBeUndefined();
+    expect(m.unitByNumber['1.3.1.1'].inheritedStarred).toBe(true);
+    expect(m.excluded).toHaveLength(0);
   });
 });
 
@@ -163,7 +169,7 @@ describe('精确覆盖规则（隔离测试配置）', () => {
 
   it('进度分母来自清单解析结果，不是写死的数字', () => {
     expect(UNIT_TOTAL).toBe(appManifest.counts.units);
-    expect(UNIT_TOTAL).toBe(125);
+    expect(UNIT_TOTAL).toBe(193);
   });
 
   it('unitId 由原书编号决定，改标题或重排不影响', () => {
@@ -210,6 +216,48 @@ describe('目录结构自洽', () => {
     const ch5 = m.chapters.find((c) => c.number === 5)!;
     const numbers = ch5.sections.map((s) => s.number);
     expect(numbers).toEqual(['5.1', '5.2', '5.3', '5.4', '5.7']);
+  });
+});
+
+describe('全书按教材目录开放', () => {
+  it('含 12 章、56 节、193 个真实单元，旧范围的 ID 均保持不变', () => {
+    expect(appManifest.counts).toEqual({
+      chapters:12, sections:56, units:193,
+      perChapter:{1:9,2:22,3:15,4:16,5:22,6:20,7:20,8:17,9:18,10:11,11:12,12:11},
+    });
+    expect(appManifest.excluded).toEqual([]);
+    expect(appManifest.units.filter(u=>u.selfStarred||u.inheritedStarred)).toHaveLength(34);
+    expect(appManifest.units.filter(u=>!u.hasContent)).toEqual([]);
+    for(const unit of resolveManifest(toc,config).units) {
+      expect(appManifest.unitByNumber[unit.bookNumber].unitId).toBe(unit.unitId);
+    }
+  });
+  it('星标页面、末章导言、共享边界、复习和习题页都可定位', () => {
+    const m=appManifest.unitByNumber;
+    expect(m['7.5.1'].inheritedStarred).toBe(true);
+    expect(m['3.3.5'].selfStarred).toBe(true);
+    expect(m['3.3.4'].pages).toEqual([481,485]);
+    expect(m['3.3.5'].pages).toEqual([485,488]);
+    expect(m['10.1.1'].pages).toEqual([2148]);
+    expect(m['11.3.4'].pages).toEqual([2282,2283]);
+    expect(m['12.1'].pages).toEqual([2349]);
+    expect(m['12.4.2'].pages).toEqual([2447,2448]);
+    for (const chapter of appManifest.chapters) {
+      expect(chapter.introPage!).toBeGreaterThan(0);
+      expect(chapter.summaryPage!).toBeGreaterThan(chapter.introPage!);
+      expect(chapter.exercisePages[0]).toBe(chapter.summaryPage!+1);
+    }
+  });
+  it('相邻小节没有页码空洞，共用一页时明确标记下一小节的位置',()=>{
+    const units=appManifest.units;
+    expect(units.filter(u=>u.truncateBefore)).toHaveLength(126);
+    for(const [i,u] of units.entries()) {
+      const next=units[i+1];
+      if(!next||next.sectionNumber!==u.sectionNumber)continue;
+      const end=u.pages[u.pages.length-1];
+      expect(end,u.bookNumber).toBe(next.page-(u.truncateBefore?0:1));
+      if(u.truncateBefore)expect(u.truncateBefore).toEqual({page:next.page,before:next.bookNumber});
+    }
   });
 });
 

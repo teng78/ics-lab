@@ -8,8 +8,8 @@
 
 1. 确认目标小节在 `src/content/manifest/textbook-toc.json` 里（没有就先补目录）。
 2. 确认它在 `src/content/manifest/publish-config.json` 的发布范围内：
-   - 默认发布第 1–9 章里**自身和所有祖先都不带星号**的节点；
-   - 星标子树用 `excludeSubtrees` 排除；
+   - 当前发布第 1–12 章的全部教材单元，含自身或所属节带星号的单元。首页的 `core`、`star`、`later` 只筛选目录。
+   - 在独立配置中可用 `excludeStarredAncestorsAndSelf` 排除星标，或用 `excludeSubtrees` 指定子树。
    - 需要额外开放时用 `includeOverrides`（写祖先或自身的教材节号，后代自动跟随）；
    - 需要下线时用 `disabled`（节点及其后代一起移除）。
 3. 生成骨架：
@@ -23,6 +23,13 @@
 5. 跑 `npm run validate`。
 
 `unitId` 由原书编号决定（`3.2.3` → `u-3-2-3`），改标题或重排目录都不会变；已发布的 `unitId` 不要改，否则会打断学习记录与真题回链。
+
+### 新增讲义与实验
+
+- 全书版的新增单元采用 `src/content/lesson.ts` 的 `defineLesson`。参照 `u-7-5-2.ts` 将定义、教材页、易错点、速记和变式一起维护。已有定义编号用于站内锚点，新增定义放到末尾。例子、条件和答案需亲自核算，勿将原创练习当作教材或试卷原题。
+- 在 `src/core/algorithms/workbench/chN.ts` 按节号登记模型，写明假设、输入范围、推导、结果和下一次建议调整的条件。图示通过 `Result.diagram` 接收同一批中间量。附带对照表、步骤及依据，保证不用看颜色也能判断状态。
+- 「复制演示链接」生成形如 `#/unit/u-7-5-2?view=demo&v=1,3,122,0` 的公开网址。数值顺序由模型的 `inputs` 决定，调整时保留已分享链接的语义。`restoreValues` 按控件个数、范围、步长和选项数整组检查，非法值回到初始条件。链接不含本地笔记、对照记录或历史。
+- 全书实验检查见 `tests/workbench-*.test.ts` 和 `tests/e2e/full-book.spec.ts`。新增单元后检查原发布范围兼容性，重跑 `npm run docs:report`。
 
 ### 每节必须有的东西（覆盖闸门逐条查）
 
@@ -42,7 +49,7 @@
 
 ### 章节提要、单元讲解和互动速记
 
-每次扩充课程时，同步补充以下文件。补充例子写明前提，题表和教学假设分开标注。
+整章导读和跨章路径统一维护。拆分到独立文件的旧单元按下列路径维护，使用 `defineLesson` 的单元直接提供 `guide` 和 `points`。补充例子写明前提，题表和教学假设分开标注。
 
 1. `src/content/guides/overview.ts` 以章为单位，写出一个统领问题、概述和一句话速记。每节在 `stops` 中选一个已发布的单元作为入口，按教材目录排序。
 2. `src/content/guides/chN.ts` 按教材编号提供 `UnitGuide`。用一个场景解释难点，再给出条件和推理、变式和答案，最后用 `near` 和 `far` 各连接一个同章单元与另一个章节的单元。链接旁要写明为什么接着看它。
@@ -50,7 +57,7 @@
 4. 原有实验由 `LabHost` 加载。在 `src/components/visuals/` 可补充专门的交互图解，把名称和组件注册到 `index.ts` 的单元映射。`visualsFor` 可按定义指定打开哪一幅图，章节快捷入口自动去重。站内的「单独打开」链接记录单元、概念和面板，临时输入不会写入网址。
 5. `src/content/guides/trails.ts` 的每步指向一个已有单元，写明操作、结果、原因和引出下一步的问题。当前示例可从 `#/graph?path=read&step=4` 进入。
 
-`npm run validate` 会执行 `tests/guides.test.ts` 并生成 `dist/ics-guide.html`。单独重建离线版用 `npm run build:guide`。离线版内嵌提要、速记、定义、实验及图解，完整讲义和两道独立例题通过联网链接打开。浏览器回归位于 `tests/e2e/guides.spec.ts` 和 `tests/e2e/visuals.spec.ts`。
+`npm run validate` 会执行 `tests/guides.test.ts` 并生成 `dist/ics-guide.html`。单独重建离线版用 `npm run build:guide`。离线版内嵌提要、速记、定义、实验及图解，互动附录也可离线使用。完整讲义和两道独立例题通过联网链接打开。浏览器回归位于 `tests/e2e/guides.spec.ts` 和 `tests/e2e/visuals.spec.ts`。
 
 ## 2. 加一套往年卷
 
@@ -87,6 +94,10 @@
 - `src/content/sheets.ts` 登记标题、下载文件名、纸张规格和索引词。更新 PDF 后，在本目录使用安装了 PyMuPDF 的 Python 运行 `python scripts/prepare-sheets.py`。如果新增一份文件，先将对应文件名去掉扩展名后加入脚本的 `PAGES`。
 - 脚本只生成 SVG 预览和 `src/content/sheet-pages.json` 文字坐标。C 类型表按上半页预览，下载保留整张 A4。日常前端构建无需 Python。
 - 使用 `tests/sheets.test.ts` 和 `tests/e2e/sheets.spec.ts` 检查资源、搜索和下载。发布后用 `#/sheets` 和 `#/sheets/assembly?q=movl` 检查两种入口。
+
+### 教材附录
+
+附录 A 和 B 在 `src/content/appendices.ts` 中登记。命令生成和调试步骤由 `src/core/algorithms/appendix.ts` 计算，演示在浏览器内完成。更新时同步检查主站、离线版、命令搜索和 `tests/appendix.test.ts`。附录与三份 PDF 都不计入单元进度。
 
 ## 5. 校验命令
 

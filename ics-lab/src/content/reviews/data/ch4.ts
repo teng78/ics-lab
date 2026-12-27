@@ -728,6 +728,11 @@ const review: ChapterReview = {
       text: '速查表按「条目 / 条件 / 做法 / 开销 / 易错」列出本章最容易混的记号与判定条件。「做法」一列写第一步该写什么；「开销」一列在 4.1、4.3 记的是栈空间或访存次数，在 4.2 记的是跳转条数，在 4.4 记的是被覆盖的相邻数据。标了「未核实」的地方不要当成定论。',
     },
     {
+      kind: 'callout', tone: 'tip', title: '★ 带浮点参数的函数怎样还原？',
+      items: ['固定原型的普通标量按 System V AMD64 分整数和浮点两队。先标位置，再从读写宽度确认 float 和 double。', 'long、double、double *、float 这四个形参，入场顺序分别是 RDI、XMM0、RSI、XMM1。取到指针后再从内存读出的 double 才参与浮点计算。'],
+      source: { tag:'supplement', note:'本章星标小节的串讲与自测。' },
+    },
+    {
       kind: 'cheatsheet',
       rows: [
         {
@@ -1275,6 +1280,16 @@ const review: ChapterReview = {
           algorithm: 'ASLR 可能被多次试探性攻击攻破；金丝雀只检测不阻止；栈的不可执行保护对植入堆或静态数据段的攻击无效，通过引用一个驻留程序的指针就可以跳过',
           complexity: '—',
           pitfall: '只答机制的优点、不答局限',
+        },
+        {
+          item: '4.1.7 · 混合传参', condition: '整数、指针和浮点交替出现',
+          algorithm: '普通整数与指针排六个通用寄存器，float、double 排 XMM0 至 XMM7。',
+          pitfall: '按参数总序号给 XMM 编号，或把 double 指针归进浮点队。',
+        },
+        {
+          item: '4.1.7 · 跨调用保留', condition: '调用后还要用原浮点实参',
+          algorithm: '普通浮点结果看 XMM0，仍需使用的旧值由调用方提前保护。',
+          pitfall: '默认被调过程会原样恢复所有 XMM。',
         },
       ],
     },

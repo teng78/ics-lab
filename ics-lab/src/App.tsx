@@ -92,9 +92,10 @@ export function App() {
   }, [ready, route.path, unitId, standalone]);
   let page: JSX.Element;
   if (first === 'unit' && second && manifest.unitById[second]?.hasContent && route.query.view === 'demo') {
-    return <StandaloneDemo key={second + (route.query.d ?? '')} unitId={second} definition={route.query.d} panel={route.query.panel}/>;
+    return <StandaloneDemo key={second + (route.query.d ?? '')} unitId={second} definition={route.query.d}
+      panel={route.query.panel} snapshot={route.query.v}/>;
   }
-  if (route.segments.length === 0) page = <HomePage />;
+  if (route.segments.length === 0) page = <HomePage scopeKey={route.query.scope} />;
   else if (first === 'chapter' && second) page = <ChapterPage key={second}
     chapterNumber={Number.parseInt(second, 10)} query={route.query}/>;
   else if (first === 'unit' && second) page = <UnitPage key={second + ':' + (route.query.replay || '')} unitId={second} query={route.query} />;

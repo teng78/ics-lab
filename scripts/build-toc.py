@@ -5,11 +5,11 @@
 
 输入：
     materials/textbook.pdf           教材（仅本地，不上传）
-    materials/textbook-text/pNNNN.txt  逐页文字层（由 extract_textbook_text.py 生成）
-    materials/brief-units.json       任务书明细表（125 个单元 + 起始页 + 节阅读页序）
+    materials/textbook-text/pNNNN.txt  逐页文字层（可选，用本机 PyMuPDF 补齐）
+    materials/brief-units.json       初版范围的核对清单（可选）
 
 输出：
-    materials/textbook-toc.json      原始目录全量节点（含被排除的星标子树）
+    materials/textbook-toc.json      原始目录全量节点（保留教材星标）
     materials/toc-verify.txt         与任务书明细表的逐项比对结果
 """
 import json
@@ -18,7 +18,10 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEXT_DIR = os.path.join(ROOT, 'materials', 'textbook-text')
+MATERIALS = os.path.join(ROOT, 'materials')
+if not os.path.isfile(os.path.join(MATERIALS, 'textbook.pdf')):
+    MATERIALS = os.path.join(ROOT, 'ics-lab', 'materials')
+TEXT_DIR = os.path.join(MATERIALS, 'textbook-text')
 TOC_PAGES = range(2, 11)  # PDF 第 2–10 页为印刷目录
 BODY_START = 11           # PDF 第 11 页起为正文
 
@@ -29,8 +32,6 @@ PLAIN_RE = re.compile(r'^(?P<title>习题|本章小结|附录[A-Z]\s*.*|参考�
 
 def read_page(p: int) -> str:
     path = os.path.join(TEXT_DIR, f'p{p:04d}.txt')
-    if not os.path.exists(path):
-        return ''
     with open(path, encoding='utf-8') as f:
         return f.read()
 
@@ -80,43 +81,43 @@ def parse_printed_toc():
 
 
 def build_line_index():
-    """页码 -> 该页所有行（去首尾空白）。"""
+    """只扫描一遍正文，保存每个标题所在的最早一页。"""
     index = {}
     for p in range(BODY_START, 2469):
-        text = read_page(p)
-        index[p] = [ln.strip() for ln in text.splitlines()]
+        for line in read_page(p).splitlines():
+            key = re.sub(r'\s+', '', line.lstrip('*★ '))
+            if key and key[0].isdigit():
+                index.setdefault(key, p)
     return index
-
-
-def find_first_page(number: str, title: str, lines_by_page):
-    """返回正文里第一次出现该标题的 PDF 页（1 基）；找不到返回 None。"""
-    needle = re.sub(r'\s+', '', f'{number}{title}')
-    for p in sorted(lines_by_page):
-        for ln in lines_by_page[p]:
-            if re.sub(r'\s+', '', ln.lstrip('*★ ')) == needle:
-                return p
-    return None
 
 
 def main() -> int:
     sys.stdout.reconfigure(encoding='utf-8')
+    if any(not os.path.isfile(os.path.join(TEXT_DIR, f'p{p:04d}.txt')) for p in range(2, 2469)):
+        import fitz
+        os.makedirs(TEXT_DIR, exist_ok=True)
+        with fitz.open(os.path.join(MATERIALS, 'textbook.pdf')) as doc:
+            if len(doc) != 2468:
+                raise ValueError('教材版本与页码基准不同')
+            for page in doc:
+                path = os.path.join(TEXT_DIR, f'p{page.number + 1:04d}.txt')
+                if not os.path.exists(path):
+                    with open(path, 'w', encoding='utf-8') as f:
+                        f.write(page.get_text())
     nodes = parse_printed_toc()
-    lines_by_page = build_line_index()
+    first = build_line_index()
 
     for n in nodes:
-        if n['kind'] in ('section', 'subsection'):
-            n['firstPage'] = find_first_page(n['number'], n['title'], lines_by_page)
-        elif n['kind'] == 'chapter':
-            n['firstPage'] = None
-        else:
-            n['firstPage'] = None
+        key = re.sub(r'\s+', '', n['number'] + n['title'])
+        n['firstPage'] = first.get(key) if n['kind'] in ('section', 'subsection') else None
 
-    os.makedirs(os.path.join(ROOT, 'materials'), exist_ok=True)
-    out = os.path.join(ROOT, 'materials', 'textbook-toc.json')
+    if len(nodes) != 282 or any(not n['firstPage'] for n in nodes if n['kind'] in ('section', 'subsection')):
+        raise ValueError('章节未匹配到教材正文，请核对 PDF 版本和文字层')
+    out = os.path.join(MATERIALS, 'textbook-toc.json')
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(nodes, f, ensure_ascii=False, indent=1)
 
-    brief_path = os.path.join(ROOT, 'materials', 'brief-units.json')
+    brief_path = os.path.join(MATERIALS, 'brief-units.json')
     report = []
     if os.path.exists(brief_path):
         brief = json.load(open(brief_path, encoding='utf-8'))
@@ -142,11 +143,11 @@ def main() -> int:
                 report.append(f'SECTION-MISSING {s["number"]}')
             elif n['firstPage'] != s['start']:
                 report.append(f'SECTION-PAGEDIFF {s["number"]} 任务书={s["start"]} 扫描={n["firstPage"]}')
-        # 被排除节点必须存在于原始目录且带星（含祖先）
+        # 保留初版范围的核验，发布由 publish-config.json 决定
         for ex in brief.get('excluded', []):
             n = by_number.get(ex)
             report.append(f'EXCLUDED {ex} present={"yes" if n else "no"} starred={"yes" if n and n["starred"] else "no"}')
-    with open(os.path.join(ROOT, 'materials', 'toc-verify.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(MATERIALS, 'toc-verify.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(report) + '\n')
 
     print(f'节点 {len(nodes)}（章 {sum(1 for n in nodes if n["kind"]=="chapter")}，'

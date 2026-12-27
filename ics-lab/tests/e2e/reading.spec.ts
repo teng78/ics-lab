@@ -8,7 +8,7 @@ test('打开目录中的单元后，首页能续读并显示真实进度', async
   await expect(page.locator('.sidebar details[open]')).toHaveCount(1);
   await page.getByRole('link', {name: 'ICS Lab'}).click();
   await expect(page.getByRole('link', {name: '继续学习'})).toHaveAttribute('href', '#/unit/u-3-2-3');
-  await expect(page.locator('.study-summary')).toContainText('1 / 125');
+  await expect(page.locator('.study-summary')).toContainText('1 / 193');
 });
 
 test('手机上先读讲义，可用目录切换、关闭和跳转实验', async ({ page }) => {
@@ -69,7 +69,7 @@ test('在关系图中选择章节，只显示该章的前后关系', async ({pag
   await expect(page.locator('.graph__links')).toContainText('第 4 章');
   await expect(page.locator('.map-chooser path[marker-end]')).toHaveCount(await page.locator('.graph__links p').count());
   await page.getByRole('button',{name:'查看全部章节'}).click();
-  await expect(page.locator('.graph__chapter-block')).toHaveCount(9);
+  await expect(page.locator('.graph__chapter-block')).toHaveCount(12);
 });
 
 test('手机上的汇编长选项可完整折行并勾选', async ({page})=>{
