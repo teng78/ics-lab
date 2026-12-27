@@ -1,5 +1,14 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-27 例题精选 · 第 7 章习题 6 和分段机制
+
+[CPU 的门禁卡](https://teng78.github.io/ics-lab/examples/segment-pass.html)排在「内存图书馆」之后。可从[例题精选](https://teng78.github.io/ics-lab/#/examples)、第 7 章概览和站内搜索打开。例题本身、插图、样式和计算逻辑都在 `ics-lab/public/examples/segment-pass.html` 中，列表另用同名 WebP 封面。
+
+- 先读第 7 章习题 6 的题干、八问与题表，再看校园卡类比。六步演示区分操作系统建表、程序请求装入、CPU 检查、段寄存器隐藏信息的更新和复用。分段实验的 GDT、LDT 数值是独立示例。
+- 原题的推演使用表 7.2 的平坦段。可分别跟踪取指与读数组，检查两级页表、指令 TLB、指令 Cache 和跨页下标。另有 12 道自测、概念速查和六页 A4 打印版。
+- 例题索引 `src/content/examples.ts` 使用 `coverAlt` 和可选的 `sections[].aliases`。站内搜索可以直达不同演示，也修复了同一搜索页连续打开不同关键词时结果不更新的问题。
+- 应用提交 `7983566`，Pages 提交 `693582a`。维护时请同步检查在线版和单文件下载版，见[测试记录](./ics-lab/docs/test-results.md)。
+
 ## 2026-12-27 例题精选 · 第 7 章习题 4 的原题
 
 [第 7 章习题 4](https://teng78.github.io/ics-lab/examples/memory-library.html)默认先展示教材原题、四个小问和未标注的图 7.27。可放大图表、收起原题、查看第（4）问的六步推演或核对所有答案。在线页面和下载的 HTML 共用同一个文件。
