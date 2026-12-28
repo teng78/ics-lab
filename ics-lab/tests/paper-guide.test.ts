@@ -4,11 +4,22 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { buildGuide } from '../src/components/PaperGuideDocument';
 import { loadAllPapers, paperGuideHref } from '../src/content/papers';
+import paper2013 from '../src/content/papers/data/pp-2013ji';
 import paper2015 from '../src/content/papers/data/pp-2015ji';
 import paper2018 from '../src/content/papers/data/pp-2018ji';
 import { searchPapers } from '../src/content/search';
 
 const cases = [
+  {
+    year: '2013', paper: paper2013, term: '2014—2015 学年第 1 学期', topic: 'sum=-96',
+    tables: 24, code: 25, anchors: 23, sections: [
+      'top', 'source', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'book',
+    ],
+    subLinks: [
+      ['Q4-1', 'stack'], ['Q6-5', 'answer6'], ['Q7-1', 'layout'],
+      ['Q8-2', 'groups'], ['Q9-1', 'symtab'], ['Q12-1', 'answer12'],
+    ],
+  },
   {
     year: '2015', paper: paper2015, term: '2016—2017 学年第 1 学期', topic: 'i_max',
     tables: 24, code: 31, anchors: 20, sections: [
@@ -33,8 +44,9 @@ describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic,
   it('学期、卷别与原题匹配，检索年级和文件名只得到对应的精讲', async () => {
     const papers = await loadAllPapers();
     expect(paper.title).toContain('A 卷');
-    expect(paper.subtitle).toContain(term + ' · 年级 ' + year);
-    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题精讲.md');
+    expect(paper.subtitle).toContain(term);
+    expect(paper.subtitle).toContain('年级 ' + year);
+    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题' + (year === '2013' ? '详解' : '精讲') + '.md');
     expect(guide.file).toBe('./papers/' + paperId + '-guide.md');
     expect(source).toContain(term);
     expect(source).toContain(topic);
@@ -70,6 +82,26 @@ describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic,
     expect(html).toContain('&lt;stdio.h&gt;');
     expect(html).not.toContain('&lt;a id=');
   });
+});
+
+it('2013 级保留答案表、两道长答和图表的原始顺序，详解与精讲都可检索', async () => {
+  const { paperId, guide } = paper2013;
+  const source = readFileSync(resolve('public', guide!.file), 'utf8');
+  const doc = buildGuide(source, paperId, guide!);
+  const html = renderToStaticMarkup(doc.content);
+  expect(html).not.toContain('&lt;span');
+  expect(html).toMatch(/>题号<\/th>.*>分值<\/th>.*>最终答案<\/th>/);
+  expect(html).toContain('id="pg-stack"');
+  expect(html).toMatch(/id="pg-stack"[^]*?<\/div><pre /);
+  expect(html).toMatch(/id="pg-symtab"[^]*?<\/div><div class="table-scroll">/);
+  const front = html.split('id="pg-source"')[0];
+  for (let i = 1; i <= 13; i++) expect(front).toContain('href="' + paperGuideHref(paperId, 'q' + i) + '"');
+  for (const n of [6, 12]) expect(front).toContain('id="pg-answer' + n + '"');
+  const papers = await loadAllPapers();
+  for (const term of ['2013级详解', 'sum 精讲', 'sum=-96', '2015年1月A卷']) {
+    const hits = searchPapers(papers, term).filter(hit => hit.href.endsWith('/guide'));
+    expect(hits.map(hit => hit.href)).toEqual([paperGuideHref(paperId)]);
+  }
 });
 
 it('拒绝错误的试卷内容，不把 HTML 或不安全的链接当成可执行代码', () => {

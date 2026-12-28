@@ -39,6 +39,8 @@
 .pg-body pre code { display:block; width:max-content; font:inherit; padding:0; background:none }
 .pg-body .table { font-size:14.5px; line-height:1.7 }
 .pg-body .table :is(th,td) { padding:7px 10px; min-width:76px; overflow-wrap:normal; word-break:normal }
+.pg-body .table .pg-nowrap { width:1%; min-width:0; white-space:nowrap; padding-inline:8px }
+.pg-body .pg-nowrap a { font-weight:600; text-decoration:underline; text-underline-offset:3px }
 .pg-body .table td code { overflow-wrap:anywhere }
 .pg-body .table tr:nth-child(even) { background:color-mix(in srgb,var(--bg-soft) 55%,var(--bg)) }
 .pg-body .pg-compact :is(th,td) { min-width:42px; padding-inline:6px }

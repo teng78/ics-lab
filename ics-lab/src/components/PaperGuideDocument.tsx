@@ -6,8 +6,7 @@ import { GuideJump } from './PaperGuideNav';
 export interface GuideSection { id: string; label: string }
 export interface GuideDocument { content: ReactNode; sections: GuideSection[] }
 
-// The only raw HTML used in the handout is a series of named destinations.
-// Convert them to heading IDs and render the remaining tokens as React text/elements.
+// Interpret named destinations and a fixed table-header hint. Never inject raw HTML.
 export function buildGuide(source: string, paperId: string, guide: PaperGuide): GuideDocument {
   const targets = new Map(Object.entries(guide.anchors).map(([id, anchor]) => [anchor, id]));
   const sections: GuideSection[] = [];
@@ -41,10 +40,13 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
         return token.ordered ? <ol start={token.start || 1}>{items}</ol> : <ul>{items}</ul>;
       }
       case 'table': {
+        // Keep the short columns requested by the handout. Only the label becomes text.
+        const nowrap = token.header.map(cell => /^<span style="white-space:nowrap">([^<>]+)<\/span>$/.exec(cell.text)?.[1]);
         const cells = (row: Tokens.TableCell[]) => row.map((cell, i) => {
           const style = { textAlign: cell.align ?? 'left' } as const;
-          return cell.header ? <th key={i} scope="col" style={style}>{nodes(cell.tokens)}</th>
-            : <td key={i} style={style}>{nodes(cell.tokens)}</td>;
+          const className = nowrap[i] ? 'pg-nowrap' : undefined;
+          return cell.header ? <th key={i} className={className} scope="col" style={style}>{nowrap[i] ?? nodes(cell.tokens)}</th>
+            : <td key={i} className={className} style={style}>{nodes(cell.tokens)}</td>;
         });
         return <div className="table-scroll">
           <table className={token.header.length > 8 ? 'table pg-compact' : 'table'}>
@@ -65,6 +67,17 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
     }
   }
 
+  function addHeading(primary: string, depth: number, title: ReactNode) {
+    const question = targets.get(primary);
+    const Heading = depth === 2 ? 'h2' : 'h3';
+    content.push(<div key={content.length} className={'pg-heading pg-heading--' + depth} id={'pg-' + primary}>
+      {anchors.slice(1).map(id => <span key={id} id={'pg-' + id} className="pg-alias"/>)}
+      <Heading>{title}</Heading>
+      {question && <a className="pg-origin" href={'#/papers/' + paperId + '?q=' + encodeURIComponent(question)}>查看原题</a>}
+    </div>);
+    anchors = [];
+  }
+
   for (const block of blocks.slice(1) as MarkedToken[]) {
     if (block.type === 'space') continue;
     // Adjacent destinations such as q8 and cache share one paragraph in Markdown.
@@ -73,24 +86,20 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
       for (const match of raw.matchAll(/id="([\w-]+)"/g)) anchors.push(match[1]);
       continue;
     }
-    const key = content.length;
     if (block.type !== 'heading') {
-      content.push(<Fragment key={key}>{render(block)}</Fragment>);
+      // A diagram or answer table may have its own destination without a Markdown heading.
+      if (anchors.length && (block.type === 'code' || block.type === 'table')) {
+        addHeading(anchors[0], 3, guide.anchorLabels?.[anchors[0]] ?? (block.type === 'code' ? '图解' : '表格'));
+      }
+      content.push(<Fragment key={content.length}>{render(block)}</Fragment>);
       continue;
     }
-    const primary = anchors[0] ?? (block.text === '答案速查与跳转' ? 'answers' : 'section-' + key);
+    const primary = anchors[0] ?? (block.text === '答案速查与跳转' ? 'answers' : 'section-' + content.length);
     if (block.depth === 2) {
-      const label = block.text.split('　').slice(0, 2).join(' · ');
+      const label = block.text.split('　').slice(0, 2).join(' · ').replace(/ \d+ 分(?:另有附加 \d+ 分)?$/, '');
       sections.push({ id: primary, label });
     }
-    const question = targets.get(primary);
-    const Heading = block.depth === 2 ? 'h2' : 'h3';
-    content.push(<div key={key} className={'pg-heading pg-heading--' + block.depth} id={'pg-' + primary}>
-      {anchors.slice(1).map(id => <span key={id} id={'pg-' + id} className="pg-alias"/>)}
-      <Heading>{nodes(block.tokens)}</Heading>
-      {question && <a className="pg-origin" href={'#/papers/' + paperId + '?q=' + encodeURIComponent(question)}>查看原题</a>}
-    </div>);
-    anchors = [];
+    addHeading(primary, block.depth, nodes(block.tokens));
   }
   return { content, sections };
 }

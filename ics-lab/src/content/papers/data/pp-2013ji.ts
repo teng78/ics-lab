@@ -111,6 +111,28 @@ const paper: Paper = {
   title: '计算机系统基础（A 卷）',
   subtitle:
     '2014—2015 学年第 1 学期 · 2015 年 1 月期末考试试卷 · 年级 2013 · 开卷 · 教师：袁春风 路通 苏丰 唐杰 汪亮',
+  guide: {
+    title: '2013 级计算机系统基础 A 卷逐题详解',
+    file: './papers/pp-2013ji-guide.md',
+    filename: '2013级计算机系统基础A卷逐题详解.md',
+    aliases: [
+      '2013级A卷', '2013级逐题精讲', '2013级精讲', '2013精讲', '2013级逐题详解', '2013级详解', '2013详解',
+      'sum 精讲', 'sum 详解', 'sum=-96', '2015年1月A卷',
+    ],
+    anchors: {
+      ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ['pp-2013ji-Q' + (i + 1), 'q' + (i + 1)])),
+      'pp-2013ji-Q4-1': 'stack',
+      'pp-2013ji-Q6-5': 'answer6',
+      'pp-2013ji-Q7-1': 'layout',
+      'pp-2013ji-Q8-2': 'groups',
+      'pp-2013ji-Q9-1': 'symtab',
+      'pp-2013ji-Q12-1': 'answer12',
+    },
+    anchorLabels: {
+      stack: 'sum 的栈帧图', answer6: '访存过程完整作答', layout: '虚拟地址空间图',
+      groups: 'Cache 分组表', symtab: 'test.o 符号表', answer12: '输出过程完整作答',
+    },
+  },
   sourceFile: '2013级试题答案.pdf',
   pages: 5,
   totalScore: 100,

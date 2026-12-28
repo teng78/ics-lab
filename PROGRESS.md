@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-29 2013 级计算机系统基础 A 卷逐题详解
+
+[2013 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2013ji)对应 2015 年 1 月的求和程序。[详解](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide)开头汇总 13 题答案，可按题号跳转。第四、六、七、八、九、十二题另有图表或完整作答入口。站内可搜「2013 级详解」「2013 级精讲」或「sum=-96」。
+
+阅读和下载共用[原始 Markdown](ics-lab/public/papers/pp-2013ji-guide.md)。[栈帧图](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide?at=stack)和[符号表](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide?at=symtab)在文稿中没有单独的标题，阅读器用小问链接的文字为图表加标题并回链原题。原卷、旧卷详解与学习记录保持不变。验证见[测试记录](ics-lab/docs/test-results.md)。
+
 ## 2026-12-28 2015 级计算机系统基础 A 卷逐题精讲
 
 2017 年 1 月的 [2015 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2015ji)已关联[逐题精讲](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide)。12 道大题都能往返原题与精讲。第六题、九题和十题的小问可直接打开[栈帧图](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=stack)、[页表加分步骤](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=bonus)和 [Cache 块图](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=blocks)。

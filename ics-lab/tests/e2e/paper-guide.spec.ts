@@ -5,11 +5,15 @@ import { expect, test, type Page } from '@playwright/test';
 const paper = '#/papers/pp-2018ji';
 const guide = paper + '/guide';
 
+function titleFor(year: string) {
+  return year + ' 级计算机系统基础 A 卷逐题' + (year === '2013' ? '详解' : '精讲');
+}
+
 async function verifyDownload(page: Page, year: string) {
   const [download] = await Promise.all([
     page.waitForEvent('download'), page.getByRole('link', { name: '下载 MD · ' + year }).click(),
   ]);
-  expect(download.suggestedFilename()).toBe(year + '级计算机系统基础A卷逐题精讲.md');
+  expect(download.suggestedFilename()).toBe(titleFor(year).replaceAll(' ', '') + '.md');
   const original = await readFile(resolve('public/papers/pp-' + year + 'ji-guide.md'));
   expect((await readFile(await download.path())).equals(original)).toBe(true);
 }
@@ -22,17 +26,17 @@ async function headingInView(page: Page, id: string) {
   )).toBe(true);
 }
 
-for (const { year, tables } of [{ year: '2015', tables: 24 }, { year: '2018', tables: 26 }]) {
+for (const { year, tables } of [{ year: '2013', tables: 24 }, { year: '2015', tables: 24 }, { year: '2018', tables: 26 }]) {
   test(year + ' 级原卷、列表和精讲均能下载同一份 Markdown', async ({ page }) => {
     const href = '#/papers/pp-' + year + 'ji';
     await page.goto('/#/papers');
     const row = page.locator('.papers__list tr').filter({ has: page.locator('a[href="' + href + '"]') });
     await expect(row).toContainText('年级 ' + year);
     await expect(row.locator('.pg-read')).toHaveAttribute('href', href + '/guide');
-    await expect(row.locator('.pg-download')).toHaveAttribute('download', year + '级计算机系统基础A卷逐题精讲.md');
+    await expect(row.locator('.pg-download')).toHaveAttribute('download', titleFor(year).replaceAll(' ', '') + '.md');
     await verifyDownload(page, year);
     await row.locator('.pg-read').click();
-    await expect(page.locator('.pg-reader h1')).toContainText(year + ' 级计算机系统基础 A 卷逐题精讲');
+    await expect(page.locator('.pg-reader h1')).toHaveText(titleFor(year));
     await expect(page.locator('.pg-body table')).toHaveCount(tables);
     await verifyDownload(page, year);
     await page.getByRole('link', { name: '返回试卷' }).click();
@@ -40,6 +44,46 @@ for (const { year, tables } of [{ year: '2015', tables: 24 }, { year: '2018', ta
     await verifyDownload(page, year);
   });
 }
+
+test('2013 级十三题和六处图表、长答可往返原题，首表能直达题目', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/#/papers/pp-2013ji');
+  await expect(page.locator('.paper__question h3 .pg-jump')).toHaveCount(13);
+  for (const [id, anchor] of [
+    ...Array.from({ length: 13 }, (_, i) => ['Q' + (i + 1), 'q' + (i + 1)]),
+    ['Q4-1', 'stack'], ['Q6-5', 'answer6'], ['Q7-1', 'layout'],
+    ['Q8-2', 'groups'], ['Q9-1', 'symtab'], ['Q12-1', 'answer12'],
+  ]) {
+    const question = 'pp-2013ji-' + id;
+    await page.locator('#' + question + ' > :is(h3,h4) .pg-jump').click();
+    await headingInView(page, 'pg-' + anchor);
+    if (anchor === 'stack') await expect(page.locator('#pg-stack + pre')).toContainText('EBP - 0x04');
+    if (anchor === 'symtab') await expect(page.locator('#pg-symtab + .table-scroll tbody tr')).toHaveCount(5);
+    await page.locator('#pg-' + anchor + ' .pg-origin').click();
+    await headingInView(page, question);
+  }
+  await page.locator('.pg-read').click();
+  const table = page.locator('#pg-top + .table-scroll');
+  await expect(table.locator('th')).toHaveText(['题号', '分值', '最终答案']);
+  await expect(table.locator('tbody tr')).toHaveCount(13);
+  await table.getByRole('link', { name: '13', exact: true }).click();
+  await headingInView(page, 'pg-q13');
+  await expect(page.locator('.pg-outline [aria-current]')).toContainText('第十三题');
+});
+
+test('手机搜索 2013 级详解，跳到第六题完整作答、刷新并返回答案表', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/search?scope=papers&q=' + encodeURIComponent('2013级详解'));
+  await page.locator('.search__hits a[href="#/papers/pp-2013ji/guide"]').click();
+  const table = page.locator('#pg-top + .table-scroll');
+  await table.locator('a[href$="?at=answer6"]').click();
+  await headingInView(page, 'pg-answer6');
+  await page.reload();
+  await headingInView(page, 'pg-answer6');
+  await page.locator('.pg-body a[href$="?at=top"]').first().click();
+  await headingInView(page, 'pg-top');
+  expect(await table.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+});
 
 test('2015 级十二道大题及栈帧图、页表加分步骤、Cache 块图分别定位到本卷原题', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
