@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-28 2015 级计算机系统基础 A 卷逐题精讲
+
+2017 年 1 月的 [2015 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2015ji)已关联[逐题精讲](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide)。12 道大题都能往返原题与精讲。第六题、九题和十题的小问可直接打开[栈帧图](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=stack)、[页表加分步骤](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=bonus)和 [Cache 块图](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide?at=blocks)。
+
+往年卷列表、试卷页和精讲页共用[同一份 Markdown](ics-lab/public/papers/pp-2015ji-guide.md)。站内可检索「2015 级精讲」和「i_max 精讲」。原有的 2018 级 A 卷继续使用自己的精讲文件。
+
 ## 2026-12-28 2018 级计算机系统基础 A 卷逐题精讲
 
 [往年卷列表](https://teng78.github.io/ics-lab/#/papers)和 [2018 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2018ji)都可打开[在线精讲](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide)或下载原始 Markdown。可搜索「2018 级精讲」，也可分享[第四题栈帧图](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide?at=stack)等具体位置。十道大题和第十题的十道选择小题都能往返原题和精讲。

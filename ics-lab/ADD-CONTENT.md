@@ -76,6 +76,8 @@
 
 在二级或三级标题前写 `<a id="q4"></a>`，与标题之间留一行空白。`anchors` 把原题的 `questionId` 或 `subId` 映射到 `q4` 等锚点。多个锚点共用同一标题时，把对应原题的锚点放在最前。正文内部使用 `[第四题](#q4)`，分享链接可用 `#/papers/pp-2018ji/guide?at=q4`。运行 `npm test -- tests/paper-guide.test.ts` 和 `npm run e2e -- paper-guide.spec.ts` 检查题号、原题跳转和下载文件。
 
+小问可直接指向图表或某个答题步骤。将 `subId` 加入 `anchors`，再用 `anchorLabels` 为该锚点设置具体的链接文字。例如 [2015 级 A 卷](src/content/papers/data/pp-2015ji.ts)用 `bonus` 把第九题第 3 问连到「页表加分步骤」。同一锚点只对应一个题号，以便精讲页准确跳回原题。
+
 ## 3. 加一章章末复习
 
 新建 `src/content/reviews/data/ch<N>.ts`，默认导出 `ChapterReview`，必须包含一个 `cheatsheet` block。自动发现。

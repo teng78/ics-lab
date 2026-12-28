@@ -422,6 +422,8 @@ export interface PaperGuide {
   aliases?: string[];
   /** Map the original question or subquestion IDs to anchors in the Markdown. */
   anchors: Record<string, string>;
+  /** Optional labels for links to a specific diagram or worked step. */
+  anchorLabels?: Record<string, string>;
 }
 
 export interface Paper {

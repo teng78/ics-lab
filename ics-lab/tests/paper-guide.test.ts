@@ -4,37 +4,58 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { buildGuide } from '../src/components/PaperGuideDocument';
 import { loadAllPapers, paperGuideHref } from '../src/content/papers';
-import paper from '../src/content/papers/data/pp-2018ji';
+import paper2015 from '../src/content/papers/data/pp-2015ji';
+import paper2018 from '../src/content/papers/data/pp-2018ji';
 import { searchPapers } from '../src/content/search';
 
-const { paperId } = paper;
-const guide = paper.guide!;
-const source = readFileSync(resolve('public', guide.file), 'utf8');
+const cases = [
+  {
+    year: '2015', paper: paper2015, term: '2016—2017 学年第 1 学期', topic: 'i_max',
+    tables: 24, code: 31, anchors: 20, sections: [
+      'top', 'source', 'asm', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'practice', 'book',
+    ],
+    subLinks: [['Q6-1', 'stack'], ['Q9-3', 'bonus'], ['Q10-4', 'blocks']],
+  },
+  {
+    year: '2018', paper: paper2018, term: '2019—2020 学年第 1 学期', topic: 'IA-32 + Linux',
+    tables: 26, code: 30, anchors: 24, sections: [
+      'answers', 'program', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'choices', 'review',
+    ],
+    subLinks: paper2018.questions[9].subQuestions.map((_, i) => ['Q10-' + (i + 1), 'm' + (i + 1)]),
+  },
+];
 
-describe('2018 级 A 卷逐题精讲', () => {
-  it('与 2019—2020 学年第 1 学期原题匹配，检索年级和文件名都能打开精讲', async () => {
+describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic, ...expected }) => {
+  const { paperId } = paper;
+  const guide = paper.guide!;
+  const source = readFileSync(resolve('public', guide.file), 'utf8');
+
+  it('学期、卷别与原题匹配，检索年级和文件名只得到对应的精讲', async () => {
     const papers = await loadAllPapers();
     expect(paper.title).toContain('A 卷');
-    expect(paper.subtitle).toContain('2019—2020 学年第 1 学期 · 年级 2018');
-    expect(guide.filename).toBe('2018级计算机系统基础A卷逐题精讲.md');
-    expect(source).toContain('2019—2020 学年第 1 学期 · IA-32 + Linux');
-    for (const term of ['2018 级精讲', '2018级A卷', '逐题精讲', guide.filename]) {
-      const results = searchPapers(papers, term).filter(hit => hit.href === paperGuideHref(paperId));
-      expect(results.map(hit => hit.title)).toEqual([guide.title]);
+    expect(paper.subtitle).toContain(term + ' · 年级 ' + year);
+    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题精讲.md');
+    expect(guide.file).toBe('./papers/' + paperId + '-guide.md');
+    expect(source).toContain(term);
+    expect(source).toContain(topic);
+    for (const query of [year + ' 级精讲', year + '级A卷', guide.filename]) {
+      const results = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
+      expect(results.map(hit => [hit.href, hit.title])).toEqual([[paperGuideHref(paperId), guide.title]]);
     }
+    expect(searchPapers(papers, '逐题精讲').some(hit => hit.href === paperGuideHref(paperId))).toBe(true);
   });
 
-  it('十道大题和十道选择小题的链接双向对应，保留原文全部锚点和表格', () => {
+  it('按原卷题号双向定位，保留原文全部锚点、表格和代码', () => {
     const doc = buildGuide(source, paperId, guide);
     const html = renderToStaticMarkup(doc.content);
-    const ids = paper.questions.map(q => q.questionId).concat(paper.questions[9].subQuestions.map(s => s.subId));
-    expect(Object.keys(guide.anchors)).toEqual(ids);
-    expect(ids).toHaveLength(20);
-    expect(doc.sections.map(s => s.id)).toEqual([
-      'answers', 'program', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'choices', 'review',
-    ]);
+    expect(doc.sections.map(s => s.id)).toEqual(expected.sections);
+    const main = paper.questions.map((q, i) => [q.questionId, year === '2018' && i === 9 ? 'choices' : 'q' + (i + 1)]);
+    const subs = expected.subLinks.map(([id, anchor]) => [paperId + '-' + id, anchor]);
+    const subIds = paper.questions.flatMap(q => q.subQuestions.map(s => s.subId));
+    for (const [id] of subs) expect(subIds).toContain(id);
+    expect(guide.anchors).toEqual(Object.fromEntries([...main, ...subs]));
     const anchors = Array.from(source.matchAll(/<a id="([\w-]+)"><\/a>/g), m => m[1]);
-    expect(anchors).toHaveLength(24);
+    expect(anchors).toHaveLength(expected.anchors);
     for (const anchor of anchors) expect(html.split('id="pg-' + anchor + '"')).toHaveLength(2);
     for (const link of source.matchAll(/\]\(#([\w-]+)\)/g)) {
       expect(anchors).toContain(link[1]);
@@ -44,19 +65,21 @@ describe('2018 级 A 卷逐题精讲', () => {
       const heading = html.split('id="pg-' + anchor + '"')[1].split('</div>')[0];
       expect(heading).toContain('href="#/papers/' + paperId + '?q=' + id + '"');
     }
-    expect(html.match(/<table /g)).toHaveLength(26);
-    expect(html.match(/<pre /g)).toHaveLength(30);
+    expect(html.match(/<table /g)).toHaveLength(expected.tables);
+    expect(html.match(/<pre /g)).toHaveLength(expected.code);
     expect(html).toContain('&lt;stdio.h&gt;');
     expect(html).not.toContain('&lt;a id=');
   });
+});
 
-  it('拒绝错误的试卷内容，不把 HTML 或不安全的链接当成可执行代码', () => {
-    expect(() => buildGuide('# 其他试卷', paperId, guide)).toThrow('精讲标题与试卷不符');
-    const doc = buildGuide('# ' + guide.title + '\n\n<script>bad()</script>\n\n[文字](javascript:bad)\n\n[引用](https://example.org)', paperId, guide);
-    const html = renderToStaticMarkup(doc.content);
-    expect(html).not.toContain('<script');
-    expect(html).not.toContain('javascript:');
-    expect(html).toContain('文字');
-    expect(html).toContain('rel="noopener noreferrer"');
-  });
+it('拒绝错误的试卷内容，不把 HTML 或不安全的链接当成可执行代码', () => {
+  const { paperId } = paper2018;
+  const guide = paper2018.guide!;
+  expect(() => buildGuide('# 其他试卷', paperId, guide)).toThrow('精讲标题与试卷不符');
+  const doc = buildGuide('# ' + guide.title + '\n\n<script>bad()</script>\n\n[文字](javascript:bad)\n\n[引用](https://example.org)', paperId, guide);
+  const html = renderToStaticMarkup(doc.content);
+  expect(html).not.toContain('<script');
+  expect(html).not.toContain('javascript:');
+  expect(html).toContain('文字');
+  expect(html).toContain('rel="noopener noreferrer"');
 });

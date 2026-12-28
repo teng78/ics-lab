@@ -43,9 +43,9 @@
 .pg-body .table tr:nth-child(even) { background:color-mix(in srgb,var(--bg-soft) 55%,var(--bg)) }
 .pg-body .pg-compact :is(th,td) { min-width:42px; padding-inline:6px }
 .pg-body table a:only-child { display:block }
-#pg-answers + p { text-indent:0 }
+#pg-answers + p, #pg-top + p { text-indent:0 }
 .pg-outline { display:grid; gap:3px }
-.pg-outline a { padding:7px 9px; line-height:1.45; color:var(--fg-soft); border-radius:6px; text-wrap:balance }
+.pg-outline a { padding:5px 9px; line-height:1.45; color:var(--fg-soft); border-radius:6px; text-wrap:balance }
 .pg-outline a:hover, .pg-outline a[aria-current] { background:var(--tint); color:var(--accent); text-decoration:none }
 @media print {
   .pg-toolbar, .pg-origin, .pg-links, .pg-jump { display:none!important }
