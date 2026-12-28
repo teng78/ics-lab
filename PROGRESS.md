@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-28 2018 级计算机系统基础 A 卷逐题精讲
+
+[往年卷列表](https://teng78.github.io/ics-lab/#/papers)和 [2018 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2018ji)都可打开[在线精讲](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide)或下载原始 Markdown。可搜索「2018 级精讲」，也可分享[第四题栈帧图](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide?at=stack)等具体位置。十道大题和第十题的十道选择小题都能往返原题和精讲。
+
+阅读和下载共用[同一份文件](ics-lab/public/papers/pp-2018ji-guide.md)。原有八套试卷的题文、校勘和学习记录保持不变。维护说明见[内容指南](ics-lab/ADD-CONTENT.md)。
+
 ## 2026-12-27 例题 03 · main 调用 func
 
 [例题精选](https://teng78.github.io/ics-lab/#/examples)的第三题是第 4 章原创例题 [main 调用 func](https://teng78.github.io/ics-lab/examples/stack-frame.html)。封面中的蓝色 main 有四格，橙色 func 有一格，分别对应两个函数的局部变量。第 4 章、全站搜索和例题列表都能进入，离线 HTML 自带 C++、Intel 和 AT&T 两份汇编及复现用的入口文件。

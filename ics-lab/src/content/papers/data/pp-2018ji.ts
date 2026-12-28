@@ -1715,6 +1715,17 @@ const paper: Paper = {
   paperId: 'pp-2018ji',
   title: '计算机系统基础（A 卷）',
   subtitle: '2019—2020 学年第 1 学期 · 年级 2018 · 计算机科学与技术 · 开卷',
+  guide: {
+    title: '2018 级计算机系统基础 A 卷逐题精讲',
+    file: './papers/pp-2018ji-guide.md',
+    filename: '2018级计算机系统基础A卷逐题精讲.md',
+    aliases: ['2018级A卷', '2018级逐题精讲', '2018精讲', '2018级精讲'],
+    anchors: {
+      ...Object.fromEntries([Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9].map((q,i)=>[q.questionId,'q'+(i+1)])),
+      [Q10.questionId]: 'choices',
+      ...Object.fromEntries(Q10.subQuestions.map(sub=>[sub.subId,'m'+sub.originalNumber])),
+    },
+  },
   sourceFile: '2018级试题答案.pdf',
   pages: 4,
   totalScore: null,

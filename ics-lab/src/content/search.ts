@@ -3,6 +3,7 @@ import { featuredExamples } from './examples';
 import { guideId, guideText } from './guides';
 import { sheets, findSheetLines, normalizeSheetText } from './sheets';
 import { appendices, appendixHref, findCommands } from './appendices';
+import { paperGuideHref } from './papers';
 /**
  * 全文搜索：把 block / 题目 / 卡片 / 试卷题干拍平成可检索文本。
  * 纯函数，页面只负责展示命中结果。
@@ -210,9 +211,17 @@ export function searchPapers(papers: Paper[], needle: string): SearchHit[] {
   const q = needle.trim();
   if (!q) return [];
   const lower = q.toLowerCase();
+  const normalized = normalizeSheetText(q);
   const hits: SearchHit[] = [];
   for (const paper of papers) {
     const href = `#/papers/${paper.paperId}`;
+    if (paper.guide) {
+      const { title, filename, aliases = [] } = paper.guide;
+      if (normalized && [title, filename, ...aliases, 'Markdown'].some(term => normalizeSheetText(term).includes(normalized))) {
+        hits.push(hit('paper', title, paperGuideHref(paper.paperId),
+          '在线阅读逐题精讲，按题号查看推导和答案，或下载 Markdown 原文。', q));
+      }
+    }
     if (paper.title.toLowerCase().includes(lower)) {
       hits.push(hit('paper', paper.title, href, paper.overview.structure, q));
     }

@@ -102,7 +102,8 @@ export function App() {
   else if (first === 'examples' && !second) page = <ExamplesPage />;
   else if (first === 'sheets') page = <SheetsPage key={second + ':' + (route.query.q ?? '')} id={second} query={route.query.q} />;
   else if (first === 'papers' && !second) page = <PapersPage />;
-  else if (first === 'papers' && second) page = <PaperDetailPage key={second} paperId={second} query={route.query} />;
+  else if (first === 'papers' && second) page = <PaperDetailPage key={route.path} paperId={second}
+    reader={route.segments[2] === 'guide'} query={route.query} />;
   else if (first === 'progress') page = <ProgressPage />;
   else if (first === 'cards') page = <CardsPage />;
   else if (first === 'wrong') page = <WrongBookPage />;

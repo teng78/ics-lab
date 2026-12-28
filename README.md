@@ -21,6 +21,7 @@
 - **按章学**　全书共 678 条概念速记。可以从[第 7 章速记](https://teng78.github.io/ics-lab/#/chapter/7?a=summary)开始，遮住答案自测，点定义旁的「看演示」打开实验。全站共 196 个互动实验。新增的 68 个实验可以保留一份结果作对照，也能用「复制演示链接」分享当前题设。
 - **顺着问题学**　[8 条跨章串讲](https://teng78.github.io/ics-lab/#/graph)把一条指令、[一次网络请求](https://teng78.github.io/ics-lab/#/graph?path=service&step=1)或[一次缺页重试](https://teng78.github.io/ics-lab/#/graph?path=exception&step=1)串成一条路径。每一步都可以回看讲义。
 - **做题查漏**　[例题精选](https://teng78.github.io/ics-lab/#/examples)、726 道原创练习、811 张复习卡与 [8 套往年卷](https://teng78.github.io/ics-lab/#/papers)分别组织。[试卷清单](ics-lab/docs/papers-checklist.md)共 72 题、209 个小问，保留资料缺失与回忆版标注。
+- **对照原题**　打开 [2018 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2018ji)，点「本题精讲」查看推导。也可以直接读[整卷精讲](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide)，按题号跳转或下载 [Markdown 原文](ics-lab/public/papers/pp-2018ji-guide.md)。
 - **查表和调试**　[速查表](https://teng78.github.io/ics-lab/#/sheets)收录 IA-32 寄存器、汇编指令和 C 类型三份 PDF。[附录 A](https://teng78.github.io/ics-lab/#/sheets/gcc)可以组合 GCC 命令，[附录 B](https://teng78.github.io/ics-lab/#/sheets/gdb)用同一个小程序对照 GDB 的 `step` 和 `next`。
 - **离线和分享**　从首页下载「全书互动速记」，双击单个 HTML 就能断网使用提要、速记、串讲、实验和互动附录。完整讲义、练习、试卷和 PDF 在主站，三个独立例题可按需另存。第 3 题 [main 调用 func](https://teng78.github.io/ics-lab/examples/stack-frame.html) 联动展示 C++、IA-32 汇编、寄存器和两层栈帧。分享链接仅带实验编号和输入参数。
 
@@ -102,7 +103,7 @@ PROGRESS.md          跨会话账本
 
 ## 发布
 
-在应用目录执行 `npm run validate`，核对 `dist/` 中的首页、懒加载资源、三道例题、三份速查表和 `ics-guide.html`。源码提交到 `main`。以远端 `gh-pages` 当前提交为父提交，将核验过的静态文件放到该分支根目录，保留空的 `.nojekyll`，按快进方式推送，保留发布历史。
+在应用目录执行 `npm run validate`，核对 `dist/` 中的首页、懒加载资源、三道例题、三份速查表、往年卷精讲和 `ics-guide.html`。源码提交到 `main`。以远端 `gh-pages` 当前提交为父提交，将核验过的静态文件放到该分支根目录，保留空的 `.nojekyll`，按快进方式推送，保留发布历史。
 
 GitHub Pages 显示新版本已构建后，在应用目录运行线上检查。以下为 PowerShell 示例。
 

@@ -16,7 +16,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { loadAllUnits, manifest } from '../src/content';
-import { loadAllPapers } from '../src/content/papers';
+import { loadAllPapers, paperGuideHref } from '../src/content/papers';
 
 const BASE = (process.env.LIVE_BASE ?? 'http://localhost:4173').replace(/\/$/, '');
 const DIST_DIR = process.env.DIST_DIR;
@@ -28,7 +28,10 @@ async function routes(): Promise<string[]> {
     '#/progress', '#/cards', '#/wrong', '#/notes', '#/bookmarks', '#/graph', '#/search', '#/backup', '#/mock', '#/papers'];
   for (const chapter of manifest.chapters) out.push(`#/chapter/${chapter.number}`);
   for (const unit of units) out.push(`#/unit/${unit.unitId}`);
-  for (const paper of papers) out.push(`#/papers/${paper.paperId}`);
+  for (const paper of papers) {
+    out.push(`#/papers/${paper.paperId}`);
+    if (paper.guide) out.push(paperGuideHref(paper.paperId));
+  }
   return out;
 }
 
@@ -67,7 +70,13 @@ async function main(): Promise<void> {
       problems.push(`${route}：HTTP ${response.status()}`);
       continue;
     }
-    await page.waitForSelector('h1', { timeout: 10000 }).catch(() => undefined);
+    if (route.endsWith('/guide')) {
+      await page.waitForSelector('.pg-body .pg-heading', { timeout: 10000 }).catch(() => {
+        problems.push(`${route}：未能加载逐题精讲正文`);
+      });
+    } else {
+      await page.waitForSelector('h1', { timeout: 10000 }).catch(() => undefined);
+    }
 
     const result = await page.evaluate(() => {
       const doc = document.documentElement;

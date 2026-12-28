@@ -414,11 +414,22 @@ export interface PaperOverview {
   reviewRoute: string[];
 }
 
+/** An optional, separately downloadable commentary on an existing paper. */
+export interface PaperGuide {
+  title: string;
+  file: string;
+  filename: string;
+  aliases?: string[];
+  /** Map the original question or subquestion IDs to anchors in the Markdown. */
+  anchors: Record<string, string>;
+}
+
 export interface Paper {
   paperId: string;
   /** 原卷名称（以卷面为准） */
   title: string;
   subtitle?: string;
+  guide?: PaperGuide;
   sourceFile: string;
   pages: number;
   /** 可核实总分；无法核实时为 null */

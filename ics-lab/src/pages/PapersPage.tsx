@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { manifest } from '../content';
 import { expectedPaperCount, paperIds } from '../content/papers';
 import { usePapers } from '../components/usePapers';
+import { PaperGuideLinks } from '../components/PaperGuideLinks';
 import { Rail, RailShortcuts } from '../components/Rail';
 import { getPaperProgress, useStoreVersion } from '../data/learning';
 import type { Paper } from '../content/types';
@@ -87,6 +88,7 @@ export function PapersPage() {
                       <td>
                         <a href={`#/papers/${paper.paperId}`}>{paper.title}</a>
                         {paper.subtitle && <span className="papers__sub">{paper.subtitle}</span>}
+                        <PaperGuideLinks paper={paper} />
                       </td>
                       <td>{paper.pages > 0 ? paper.pages : '无'}</td>
                       <td>{paper.totalScore === null ? '未核实' : paper.totalScore}</td>

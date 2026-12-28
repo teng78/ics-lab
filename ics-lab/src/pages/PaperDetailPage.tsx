@@ -6,7 +6,9 @@ import { Rail, RailShortcuts } from '../components/Rail';
 import { SourceBadge } from '../components/SourceBadge';
 import { usePaper } from '../components/usePapers';
 import { getPaperProgress, markPaperRead, useStoreVersion } from '../data/learning';
-import type { Question, SubQuestion, TableBlock } from '../content/types';
+import type { Paper, Question, SubQuestion, TableBlock } from '../content/types';
+import { PaperGuideLinks, QuestionGuideLink } from '../components/PaperGuideLinks';
+import { PaperGuidePage } from './PaperGuidePage';
 
 /** 题面用空行分段。段内换行属于代码、程序输出或选项，按原卷排列。 */
 function PaperText({ text, className }: { text: string; className: string }) {
@@ -56,7 +58,7 @@ function UnitLink({ unitId }: { unitId: string }) {
   );
 }
 
-function SubQuestionView({ sub }: { sub: SubQuestion }) {
+function SubQuestionView({ paper, sub }: { paper: Paper; sub: SubQuestion }) {
   const answers = sub.answer.value.split(/(?:\r?\n)+/);
   return (
     <section className="paper__sub" id={sub.subId}>
@@ -64,6 +66,7 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
         {sub.originalNumber}
         {sub.score !== undefined && <span className="paper__score">（{sub.score} 分）</span>}
         {sub.outOfScope && <span className="paper__flag">超出当前教材范围</span>}
+        <QuestionGuideLink paper={paper} id={sub.subId}/>
       </h4>
       <PaperText className="paper__prompt" text={sub.prompt} />
       {sub.dependsOn && <p className="paper__depends">共用中间结果来自：{sub.dependsOn}</p>}
@@ -131,7 +134,7 @@ function SubQuestionView({ sub }: { sub: SubQuestion }) {
   );
 }
 
-function QuestionView({ question }: { question: Question }) {
+function QuestionView({ paper, question }: { paper: Paper; question: Question }) {
   return (
     <section className="paper__question" id={question.questionId}>
       <h3>
@@ -143,6 +146,7 @@ function QuestionView({ question }: { question: Question }) {
         ) : (
           <span className="paper__page">卷面页码未核实</span>
         )}
+        <QuestionGuideLink paper={paper} id={question.questionId}/>
       </h3>
 
       <div className="paper__part">
@@ -193,7 +197,7 @@ function QuestionView({ question }: { question: Question }) {
       <div className="paper__part">
         <p className="paper__part-title">三、逐小问推导 / 四、答案与核验</p>
         {question.subQuestions.map((sub) => (
-          <SubQuestionView key={sub.subId} sub={sub} />
+          <SubQuestionView key={sub.subId} paper={paper} sub={sub} />
         ))}
       </div>
 
@@ -217,17 +221,20 @@ function QuestionView({ question }: { question: Question }) {
   );
 }
 
-export function PaperDetailPage({ paperId, query }: { paperId: string; query: Record<string, string> }) {
+export function PaperDetailPage({ paperId, query, reader }: {
+  paperId: string; query: Record<string, string>; reader?: boolean;
+}) {
   useStoreVersion();
   const { paper, loading, error } = usePaper(paperId);
 
   useEffect(() => {
-    if (paper) document.title = paper.title + ' · ICS Lab';
+    if (paper) document.title = (reader && paper.guide ? paper.guide.title : paper.title) + ' · ICS Lab';
+    if (reader) return;
     const target = query.q;
     if (!target || !paper) return;
     const el = document.getElementById(target);
     if (el) el.scrollIntoView({ block: 'start' });
-  }, [query.q, paper]);
+  }, [query.q, paper, reader]);
 
   if (error) {
     return (
@@ -263,6 +270,10 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
     );
   }
 
+  if (reader && paper.guide) {
+    return <PaperGuidePage paperId={paperId} guide={paper.guide} anchor={query.at}/>;
+  }
+
   const progress = getPaperProgress(paper.paperId);
 
   return (
@@ -280,6 +291,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
             </button>
             <a href="#/papers">返回往年卷</a>
           </div>
+          <PaperGuideLinks paper={paper} detailed/>
         </header>
 
         {paper.limitations.length > 0 && (
@@ -348,7 +360,7 @@ export function PaperDetailPage({ paperId, query }: { paperId: string; query: Re
         <section className="paper__questions">
           <h2>每题精讲</h2>
           {paper.questions.map((question) => (
-            <QuestionView key={question.questionId} question={question} />
+            <QuestionView key={question.questionId} paper={paper} question={question} />
           ))}
         </section>
 

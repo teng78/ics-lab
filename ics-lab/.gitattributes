@@ -1,1 +1,2 @@
 public/sheets/*.pdf binary
+public/papers/*.md -text whitespace=cr-at-eol

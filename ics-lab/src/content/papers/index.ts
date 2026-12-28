@@ -18,6 +18,10 @@ export const paperIds: string[] = Object.keys(loaders).map(idFromPath).sort();
 
 export const expectedPaperCount = publishConfig.pastPapers.expectedPaperCount;
 
+export function paperGuideHref(paperId: string, anchor?: string) {
+  return '#/papers/' + paperId + '/guide' + (anchor ? '?at=' + encodeURIComponent(anchor) : '');
+}
+
 const cache = new Map<string, Paper>();
 
 export async function loadPaper(paperId: string): Promise<Paper | null> {

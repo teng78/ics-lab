@@ -8,7 +8,7 @@
 
 import { chromium } from '@playwright/test';
 import { loadAllUnits, manifest } from '../src/content';
-import { loadAllPapers } from '../src/content/papers';
+import { loadAllPapers, paperGuideHref } from '../src/content/papers';
 
 const BASE = process.env.SCAN_BASE ?? 'http://localhost:4173';
 const VIEWPORTS = [
@@ -24,7 +24,10 @@ async function routes(): Promise<string[]> {
     '#/progress', '#/cards', '#/wrong', '#/notes', '#/bookmarks', '#/graph', '#/search', '#/backup', '#/mock', '#/papers'];
   for (const chapter of manifest.chapters) out.push(`#/chapter/${chapter.number}`);
   for (const unit of units) out.push(`#/unit/${unit.unitId}`);
-  for (const paper of papers) out.push(`#/papers/${paper.paperId}`);
+  for (const paper of papers) {
+    out.push(`#/papers/${paper.paperId}`);
+    if (paper.guide) out.push(paperGuideHref(paper.paperId));
+  }
   return out;
 }
 
@@ -50,7 +53,13 @@ async function main(): Promise<void> {
 
     for (const route of allRoutes) {
       consoleErrors.length = 0;
+      const tag = `${viewport.width}×${viewport.height}`;
       await page.goto(`${BASE}/${route}`, { waitUntil: 'load' });
+      if (route.endsWith('/guide')) {
+        await page.waitForSelector('.pg-body .pg-heading', { timeout: 10000 }).catch(() => {
+          findings.push({ route, viewport: tag, message: '未能加载逐题精讲正文' });
+        });
+      }
       await page.waitForTimeout(120);
 
       const result = await page.evaluate(() => {
@@ -74,7 +83,6 @@ async function main(): Promise<void> {
         };
       });
 
-      const tag = `${viewport.width}×${viewport.height}`;
       if (result.overflow > 1) findings.push({ route, viewport: tag, message: `整页横向溢出 ${result.overflow}px` });
       if (!result.hasH1) findings.push({ route, viewport: tag, message: '页面没有 h1' });
       for (const cell of result.squeezed.slice(0, 5)) {

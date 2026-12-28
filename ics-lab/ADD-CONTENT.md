@@ -70,6 +70,12 @@
 
 试卷文件自动发现，不需要登记。
 
+### 为已收录的试卷添加逐题精讲
+
+把可公开的 Markdown 成稿放在 `public/papers/`，在对应的试卷数据里填写 `guide`。参考 [2018 级 A 卷](src/content/papers/data/pp-2018ji.ts) 和[精讲原文](public/papers/pp-2018ji-guide.md)。`title` 要与一级标题相同，`file` 填站内相对路径，`filename` 保留下载文件名。`aliases` 可补充检索词。
+
+在二级或三级标题前写 `<a id="q4"></a>`，与标题之间留一行空白。`anchors` 把原题的 `questionId` 或 `subId` 映射到 `q4` 等锚点。多个锚点共用同一标题时，把对应原题的锚点放在最前。正文内部使用 `[第四题](#q4)`，分享链接可用 `#/papers/pp-2018ji/guide?at=q4`。运行 `npm test -- tests/paper-guide.test.ts` 和 `npm run e2e -- paper-guide.spec.ts` 检查题号、原题跳转和下载文件。
+
 ## 3. 加一章章末复习
 
 新建 `src/content/reviews/data/ch<N>.ts`，默认导出 `ChapterReview`，必须包含一个 `cheatsheet` block。自动发现。
