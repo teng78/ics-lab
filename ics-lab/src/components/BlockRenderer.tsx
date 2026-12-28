@@ -6,7 +6,7 @@ import { CardsView } from './CardsView';
 import { ExerciseView } from './ExerciseView';
 import { MathBlock, RichText } from './Math';
 import { SourceBadge } from './SourceBadge';
-import { DemoButton } from './ConceptDemo';
+import { DemoButton, ExampleLinks } from './ConceptDemo';
 import type { Unit } from '../content';
 
 export interface BlockRendererProps {
@@ -315,6 +315,7 @@ export function BlockRenderer({ blocks, unitId, replay, afterFocus, demoUnit, ex
                   </ul>
                 )}
                 {block.figure && <Figure figure={block.figure} />}
+                {block.id && <ExampleLinks number={block.id}/>}
               </section>
             );
           case 'errata':

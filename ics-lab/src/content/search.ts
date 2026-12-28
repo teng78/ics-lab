@@ -134,15 +134,15 @@ export function searchExamples(needle: string): SearchHit[] {
   const q = needle.trim().toLowerCase().replace(/\s+/g, '');
   if (!q) return [];
   return featuredExamples.flatMap(example => {
-    const title = example.exercise === null
-      ? `第 ${example.chapter} 章原创例题 · ${example.title}`
-      : `第 ${example.chapter} 章第 ${example.exercise} 题 · ${example.title}`;
+    const source = example.textbook?.label ?? (example.exercise === null ? '原创例题' : `第 ${example.exercise} 题`);
+    const title = `第 ${example.chapter} 章${source} · ${example.title}`;
     const summary = example.question + (/[？。]$/.test(example.question) ? '' : '。') + example.description;
-    const entries = example.sections.map(s => s.title + ' ' + s.hint);
-    const aliases = example.sections.flatMap(s => s.aliases ?? []);
+    const sections = example.sections.concat(example.shortcuts ?? []);
+    const entries = sections.map(s => s.title + ' ' + s.hint);
+    const aliases = sections.flatMap(s => s.aliases ?? []);
     const fields = ['例题精选', title, summary, ...example.keywords, ...entries, ...aliases];
     if (!fields.some(text => text.toLowerCase().replace(/\s+/g, '').includes(q))) return [];
-    const section = example.sections.find(s => s.title.toLowerCase().replace(/\s+/g, '').includes(q)
+    const section = sections.find(s => s.title.toLowerCase().replace(/\s+/g, '').includes(q)
       || s.aliases?.some(alias => alias.toLowerCase().replace(/\s+/g, '') === q));
     const detail = section ? `${section.title} · ${section.hint}` : summary;
     return [hit('example', title, example.href + (section ? '#' + section.id : ''), detail, q)];

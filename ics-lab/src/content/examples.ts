@@ -1,9 +1,17 @@
+interface ExampleSection {
+  id: string;
+  title: string;
+  hint: string;
+  aliases?: string[];
+}
+
 /** 独立的互动例题。顺序即展示顺序，不纳入教材单元、真题和卡片的统计。 */
 export interface FeaturedExample {
   title: string;
   chapter: number;
-  /** null 表示本站自编示例，避免误用列表序号作为教材习题号。 */
+  /** 章末习题号。正文例题或自编示例填 null。 */
   exercise: number | null;
+  textbook?: { unitId: string; label: string };
   question: string;
   description: string;
   keywords: string[];
@@ -11,7 +19,8 @@ export interface FeaturedExample {
   coverAlt: string;
   href: string;
   filename: string;
-  sections: { id: string; title: string; hint: string; aliases?: string[] }[];
+  sections: ExampleSection[];
+  shortcuts?: ExampleSection[];
   related: string[];
 }
 
@@ -91,5 +100,36 @@ export const featuredExamples: FeaturedExample[] = [
         aliases: ['cdecl', '调用者清栈', '函数返回'] },
     ],
     related: ['u-4-1-1', 'u-4-1-2', 'u-4-1-3', 'u-4-1-5'],
+  },
+  {
+    title: 'IEEE 754 浮点数双向转换',
+    chapter: 2,
+    exercise: null,
+    textbook: { unitId: 'u-2-3-3', label: '例 2.22、2.23' },
+    question: '−0.75 怎样存进 32 位？尾数全 0 就一定是零吗？',
+    description: '跟着教材两道单精度例题和两道双精度配套题，移动小数点、加减偏置、补回隐藏位。再翻转一位，看看无穷怎样变成 NaN。',
+    keywords: ['例题04', '例题4', '第四题', '第4题', '第2章', '2.3.3', 'IEEE754', '浮点数标准', '浮点数转换', '浮点数编码', '浮点数解码', '机器数', '真值', '偏置', '隐藏位', '规格化'],
+    cover: './examples/float-bits.webp',
+    coverAlt: '小机器人在教室里用蓝绿色积木拼出二进制小数 10.11。',
+    href: './examples/float-bits.html',
+    filename: 'IEEE754浮点数双向转换-例题04.html',
+    sections: [
+      { id: 'f32-encode', title: 'float 编码', hint: '例 2.22 · 把 −0.75 写成 32 位机器数。',
+        aliases: ['例2.22', '-0.75', '−0.75', 'BF400000H', 'float', 'binary32', '单精度', '单精度编码', '十进制转二进制', '小数转二进制', '乘2取整'] },
+      { id: 'f32-decode', title: 'float 解码', hint: '例 2.23 · 还原 C0A0 0000H。',
+        aliases: ['例2.23', 'C0A00000', 'C0A00000H', '单精度解码', '二进制转十进制', '二进制转小数'] },
+      { id: 'f64-encode', title: 'double 编码', hint: '配套 A · 分开算 13 和 0.625。',
+        aliases: ['13.625', 'double', 'binary64', '双精度', '双精度编码', '402B400000000000H', '除2取余'] },
+      { id: 'f64-decode', title: 'double 解码', hint: '配套 B · 拆开 64 位，按位权求和。',
+        aliases: ['-9.625', '−9.625', 'C023400000000000', 'C023400000000000H', '双精度解码', '按位权求和'] },
+    ],
+    shortcuts: [
+      { id: 'special', title: '特殊值实验', hint: '对照阶码和尾数，区分正负零、非规格化数、无穷和 NaN。',
+        aliases: ['特殊情况', '阶码全1', '阶码全0', '尾数为0', '尾数全0', '正负零', '非规格化数', '非正规数', '无穷大', '无穷', 'NaN', 'qNaN', 'sNaN', '7F800000H'] },
+      { id: 'round', title: '精度与舍入', hint: '比较 0.1 在两种精度下的实际存储值，观察相邻浮点数的间距。',
+        aliases: ['0.1', '16777217', '33554431', 'f_max', 'GRS', '保护位', '舍入位', '粘位', '就近舍入', '舍入到偶数', '逐级下溢', '上溢', '下溢'] },
+      { id: 'quiz', title: '随堂自测', hint: '用 10 道题检查双向转换和特殊值判断。', aliases: ['浮点数自测'] },
+    ],
+    related: ['u-2-3-2', 'u-2-3-3', 'u-2-3-4', 'u-2-6-7'],
   },
 ];

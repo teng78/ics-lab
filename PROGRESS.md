@@ -1,5 +1,13 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-29 例题 04 · IEEE 754 浮点数双向转换
+
+[例题精选](https://teng78.github.io/ics-lab/#/examples)的第四项关联[教材 2.3.3](https://teng78.github.io/ics-lab/#/unit/u-2-3-3)。教材例 2.22 和 2.23 分别演示 [−0.75 编码](https://teng78.github.io/ics-lab/examples/float-bits.html#f32-encode)和 [C0A0 0000H 解码](https://teng78.github.io/ics-lab/examples/float-bits.html#f32-decode)。两道配套题展示 [13.625 的双精度编码](https://teng78.github.io/ics-lab/examples/float-bits.html#f64-encode)和 [64 位机器数还原为 −9.625](https://teng78.github.io/ics-lab/examples/float-bits.html#f64-decode)。
+
+[特殊值实验](https://teng78.github.io/ics-lab/examples/float-bits.html#special)可独立改动符号、阶码和尾数。[精度与舍入](https://teng78.github.io/ics-lab/examples/float-bits.html#round)可比较 0.1 的两份精确展开，也能复算 [2015 级 A 卷第四题](https://teng78.github.io/ics-lab/examples/float-bits.html#round?x=33554431)的中点取偶和溢出。10 道[随堂自测](https://teng78.github.io/ics-lab/examples/float-bits.html#quiz)支持重做错题。整页可另存为独立 HTML，在线链接保留输入、格式和当前推演步骤。
+
+2.3.3 讲义同步修正了 −0.75 规格化的移位方向、十六进制和二进制位数关系、非规格化数的隐藏位与相邻间距。例 2.22、2.23 下方都可直达对应推演。
+
 ## 2026-12-29 2013 级计算机系统基础 A 卷逐题详解
 
 [2013 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2013ji)对应 2015 年 1 月的求和程序。[详解](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide)开头汇总 13 题答案，可按题号跳转。第四、六、七、八、九、十二题另有图表或完整作答入口。站内可搜「2013 级详解」「2013 级精讲」或「sum=-96」。

@@ -17,7 +17,9 @@ export function ExamplesPage() {
                 <div className="example__description">
                   <div className="example__source">
                     <span>例题 {String(index + 1).padStart(2, '0')}</span>
-                    <a href={'#/chapter/' + example.chapter}>第 {example.chapter} 章 · {example.exercise === null ? '本站原创' : `习题 ${example.exercise}`}</a>
+                    {example.textbook
+                      ? <a href={'#/unit/' + example.textbook.unitId}>教材 {manifest.unitById[example.textbook.unitId].bookNumber} · {example.textbook.label}</a>
+                      : <a href={'#/chapter/' + example.chapter}>第 {example.chapter} 章 · {example.exercise === null ? '本站原创' : `习题 ${example.exercise}`}</a>}
                   </div>
                   <h2><a href={example.href}>{example.title}</a></h2>
                   <p className="example__question">{example.question}</p>
@@ -36,6 +38,12 @@ export function ExamplesPage() {
                   </a>
                 ))}
               </div>
+              {example.shortcuts && <div className="example__related">
+                <strong>继续练习</strong>
+                {example.shortcuts.map(section => (
+                  <a key={section.id} href={example.href + '#' + section.id} title={section.hint}>{section.title}</a>
+                ))}
+              </div>}
               <div className="example__related">
                 <strong>相关讲义</strong>
                 {example.related.map(id => {

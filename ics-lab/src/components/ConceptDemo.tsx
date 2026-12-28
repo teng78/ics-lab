@@ -22,7 +22,14 @@ export function RecallQuestion({ concept, open = false }: { concept: Concept; op
   </details>;
 }
 
-const relatedExamples: Record<string, [number, string, string][]> = {
+// 数字指第 7 章的章末习题，字符串用正文例题所属的单元 ID。
+const relatedExamples: Record<string, [number | string, string, string][]> = {
+  '2.3.2': [['u-2-3-3', 'f32-encode?step=2', '移动小数点，观察真阶']],
+  '2.3.3': [['u-2-3-3', 'f32-encode', '例题 04 · 四种浮点转换'], ['u-2-3-3', 'special', '翻转一位判断特殊值']],
+  'ex-2-3-3-1': [['u-2-3-3', 'f32-encode', '逐步编码 −0.75'], ['u-2-3-3', 'f64-encode', '练习双精度编码']],
+  'ex-2-3-3-2': [['u-2-3-3', 'f32-decode', '按位解码 C0A0 0000H'], ['u-2-3-3', 'f64-decode', '练习双精度解码']],
+  '2.3.4': [['u-2-3-3', 'round', '比较 float 和 double 存下的 0.1']],
+  '2.6.7': [['u-2-3-3', 'round?x=16777217', '用 16777217 试一次就近舍入']],
   '2.5.2': [[4, 'lab', '从两个字节读出 short']],
   '3.2.3': [[6, 'walk', '跟着 addl 计算数组地址']],
   '4.3.1': [[6, 'walk', '拖动下标看数组跨页']],
@@ -52,7 +59,9 @@ export function ExampleLinks({ number }: { number: string }) {
   const links = relatedExamples[number];
   if (!links) return null;
   return <div className="see-example">{links.map(([exercise, section, title]) => {
-    const example = featuredExamples.find(e => e.chapter === 7 && e.exercise === exercise);
+    const example = featuredExamples.find(e => typeof exercise === 'number'
+      ? e.chapter === 7 && e.exercise === exercise
+      : e.textbook?.unitId === exercise);
     const prefix = document.documentElement.dataset.guide === 'portable' ? 'https://teng78.github.io/ics-lab/' : '';
     return example && <a key={exercise + section} href={prefix + example.href + (section ? '#' + section : '')}
       target="_blank" rel="noopener noreferrer"><Icon name="external" size={15}/>{title}</a>;

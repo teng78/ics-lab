@@ -57,7 +57,7 @@
 4. 原有实验由 `LabHost` 加载。在 `src/components/visuals/` 可补充专门的交互图解，把名称和组件注册到 `index.ts` 的单元映射。`visualsFor` 可按定义指定打开哪一幅图，章节快捷入口自动去重。站内的「单独打开」链接记录单元、概念和面板，临时输入不会写入网址。
 5. `src/content/guides/trails.ts` 的每步指向一个已有单元，写明操作、结果、原因和引出下一步的问题。当前示例可从 `#/graph?path=read&step=4` 进入。
 
-`npm run validate` 会执行 `tests/guides.test.ts` 并生成 `dist/ics-guide.html`。单独重建离线版用 `npm run build:guide`。离线版内嵌提要、速记、定义、实验及图解，互动附录也可离线使用。完整讲义和两道独立例题通过联网链接打开。浏览器回归位于 `tests/e2e/guides.spec.ts` 和 `tests/e2e/visuals.spec.ts`。
+`npm run validate` 会执行 `tests/guides.test.ts` 并生成 `dist/ics-guide.html`。单独重建离线版用 `npm run build:guide`。离线版内嵌提要、速记、定义、实验及图解，互动附录也可离线使用。完整讲义和独立例题通过联网链接打开。浏览器回归位于 `tests/e2e/guides.spec.ts` 和 `tests/e2e/visuals.spec.ts`。
 
 ## 2. 加一套往年卷
 
@@ -96,7 +96,8 @@
 
 1. 在 `public/examples/` 放一个可离线打开的 HTML 和对应的小尺寸封面。页内的代码、图片和样式随 HTML 一同下载。在线页面用 `../#/examples` 返回列表，本地文件隐藏返回链接。
 2. 在 `src/content/examples.ts` 的 `featuredExamples` 里按展示顺序登记。填写章节和题号、检索词、封面说明 `coverAlt`、下载文件名、分步入口和相关讲义。分步入口可用 `aliases` 登记直达术语，如 `段选择符`。课程导航、章节概览和全站搜索共用这份列表。
-3. 沿用课程站的公开范围，按数据重绘教材图表，保持来源标注。独立例题不计入教材单元进度和往年卷。运行 `npm test` 和 `npm run e2e -- examples.spec.ts segment-pass.spec.ts`，并从列表下载测试离线交互。
+3. 取自正文的例题填写 `textbook.unitId` 和 `textbook.label`，把 `exercise` 留为 `null`。`sections` 提供卡片上的四个主要入口，`shortcuts` 可补充练习或实验。在 `src/components/ConceptDemo.tsx` 的 `relatedExamples` 中按单元编号或例题块 ID 关联演示。
+4. 沿用课程站的公开范围，按数据重绘教材图表，保持来源标注。独立例题不计入教材单元进度和往年卷。运行 `npm test` 和 `npm run e2e -- examples.spec.ts segment-pass.spec.ts stack-frame.spec.ts float-bits.spec.ts`，并从列表下载测试离线交互。
 
 ### 速查表
 
