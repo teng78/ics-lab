@@ -6,9 +6,13 @@ import { GuideJump } from './PaperGuideNav';
 export interface GuideSection { id: string; label: string }
 export interface GuideDocument { content: ReactNode; sections: GuideSection[] }
 
+// Keep shared links stable for section headings without an explicit Markdown anchor.
+const sectionIds = new Map([['答案速查与跳转', 'answers'], ['逐题详解', 'solutions']]);
+
 // Interpret named destinations and a fixed table-header hint. Never inject raw HTML.
 export function buildGuide(source: string, paperId: string, guide: PaperGuide): GuideDocument {
-  const targets = new Map(Object.entries(guide.anchors).map(([id, anchor]) => [anchor, id]));
+  const targets = new Map(Object.entries(guide.additionalOrigins ?? {}));
+  for (const [id, anchor] of Object.entries(guide.anchors)) targets.set(anchor, id);
   const sections: GuideSection[] = [];
   const content: ReactNode[] = [];
   let anchors: string[] = [];
@@ -94,7 +98,7 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
       content.push(<Fragment key={content.length}>{render(block)}</Fragment>);
       continue;
     }
-    const primary = anchors[0] ?? (block.text === '答案速查与跳转' ? 'answers' : 'section-' + content.length);
+    const primary = anchors[0] ?? sectionIds.get(block.text) ?? 'section-' + content.length;
     if (block.depth === 2) {
       const label = block.text.split('　').slice(0, 2).join(' · ').replace(/ \d+ 分(?:另有附加 \d+ 分)?$/, '');
       sections.push({ id: primary, label });

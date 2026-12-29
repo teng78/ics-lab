@@ -10,7 +10,36 @@ import type { Paper } from '../../types';
 const paper: Paper = {
   paperId: 'pp-2014ji',
   title: '计算机系统基础（A 卷）',
-  subtitle: '2015—2016 学年第 1 学期期末考试 · 考试方式：开卷',
+  subtitle: '2014 级资料（按文件名）· 2015—2016 学年第 1 学期期末考试 · 开卷',
+  guide: {
+    title: '2014 级计算机系统基础 A 卷逐题详解',
+    file: './papers/pp-2014ji-guide.md',
+    filename: '2014级计算机系统基础A卷逐题详解.md',
+    aliases: [
+      '2014级A卷', '2014级逐题精讲', '2014级精讲', '2014精讲', '2014级逐题详解', '2014级详解', '2014详解',
+      'add 栈帧', 'add 反汇编', 'guess 重定位', 'sum1_matrix', 'sum2_matrix', '067AH 查表', '2015—2016学年第1学期A卷',
+    ],
+    // 第 2 题按卷面出现顺序区分两个「3」。第 7 题的三段程序分别对应 A、B、C。
+    anchors: Object.fromEntries([
+      ['q11', 'q12', 'q13', 'q14', 'q15'],
+      ['q21', 'q22', 'q23', 'q24', 'q25'],
+      ['q31', 'q32'],
+      ['q41', 'q42'],
+      ['q51', 'q52', 'q53'],
+      ['q61', 'q62', 'q63'],
+      ['q7a', 'q7b', 'q7c'],
+    ].flatMap((parts, index) => {
+      const id = 'pp-2014ji-Q' + (index + 1);
+      return [[id, 'q' + (index + 1)], ...parts.map((anchor, i) => [id + '-' + (i + 1), anchor])];
+    })),
+    anchorLabels: {
+      q23: '栈帧与变量 i', q24: '标志位与 jle', q32: '六处重定位', q63: '067AH 查表过程',
+      q7a: '程序 A 详解', q7b: '程序 B 详解', q7c: '程序 C 详解',
+    },
+    additionalOrigins: {
+      addasm: 'pp-2014ji-Q2', stack: 'pp-2014ji-Q2-3', relfields: 'pp-2014ji-Q3-2',
+    },
+  },
   sourceFile: '2014级试题答案.pdf',
   pages: 6,
   totalScore: null,

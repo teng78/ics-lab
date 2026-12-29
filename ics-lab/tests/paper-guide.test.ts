@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { buildGuide } from '../src/components/PaperGuideDocument';
 import { loadAllPapers, paperGuideHref } from '../src/content/papers';
 import paper2013 from '../src/content/papers/data/pp-2013ji';
+import paper2014 from '../src/content/papers/data/pp-2014ji';
 import paper2015 from '../src/content/papers/data/pp-2015ji';
 import paper2018 from '../src/content/papers/data/pp-2018ji';
 import { searchPapers } from '../src/content/search';
@@ -19,6 +20,15 @@ const cases = [
       ['Q4-1', 'stack'], ['Q6-5', 'answer6'], ['Q7-1', 'layout'],
       ['Q8-2', 'groups'], ['Q9-1', 'symtab'], ['Q12-1', 'answer12'],
     ],
+  },
+  {
+    year: '2014', paper: paper2014, term: '2015—2016 学年第 1 学期', topic: '0x080496E0',
+    tables: 44, code: 33, anchors: 35,
+    sections: ['top', 'solutions', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'book'],
+    subLinks: paper2014.questions.flatMap((q, index) => q.subQuestions.map((_, i) => [
+      'Q' + (index + 1) + '-' + (i + 1),
+      'q' + (index + 1) + (index === 6 ? 'abc'[i] : i + 1),
+    ])),
   },
   {
     year: '2015', paper: paper2015, term: '2016—2017 学年第 1 学期', topic: 'i_max',
@@ -45,8 +55,8 @@ describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic,
     const papers = await loadAllPapers();
     expect(paper.title).toContain('A 卷');
     expect(paper.subtitle).toContain(term);
-    expect(paper.subtitle).toContain('年级 ' + year);
-    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题' + (year === '2013' ? '详解' : '精讲') + '.md');
+    expect(paper.subtitle).toContain(year === '2014' ? '2014 级资料（按文件名）' : '年级 ' + year);
+    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题' + (['2013', '2014'].includes(year) ? '详解' : '精讲') + '.md');
     expect(guide.file).toBe('./papers/' + paperId + '-guide.md');
     expect(source).toContain(term);
     expect(source).toContain(topic);
@@ -100,6 +110,31 @@ it('2013 级保留答案表、两道长答和图表的原始顺序，详解与�
   const papers = await loadAllPapers();
   for (const term of ['2013级详解', 'sum 精讲', 'sum=-96', '2015年1月A卷']) {
     const hits = searchPapers(papers, term).filter(hit => hit.href.endsWith('/guide'));
+    expect(hits.map(hit => hit.href)).toEqual([paperGuideHref(paperId)]);
+  }
+});
+
+it('2014 级保留两个第 3 问，答案区可到全部小问，独立图表也能回原题', async () => {
+  const { paperId, guide, questions, sourceFile } = paper2014;
+  expect(sourceFile).toBe('2014级试题答案.pdf');
+  expect(questions[1].subQuestions.slice(2, 4).map(q => q.originalNumber))
+    .toEqual(['二、3', '二、3（卷面第二个「3」）']);
+  const source = readFileSync(resolve('public', guide!.file), 'utf8');
+  const html = renderToStaticMarkup(buildGuide(source, paperId, guide!).content);
+  expect(html).not.toContain('&lt;span');
+  expect(html.match(/class="pg-origin"/g)).toHaveLength(33);
+  const front = html.split('id="pg-solutions"')[0];
+  expect(Object.keys(guide!.anchors)).toHaveLength(30);
+  for (const anchor of Object.values(guide!.anchors)) {
+    expect(front).toContain('href="' + paperGuideHref(paperId, anchor) + '"');
+  }
+  for (const [anchor, question] of [['addasm', 'Q2'], ['stack', 'Q2-3'], ['relfields', 'Q3-2']]) {
+    const heading = html.split('id="pg-' + anchor + '"')[1].split('</div>')[0];
+    expect(heading).toContain('href="#/papers/pp-2014ji?q=pp-2014ji-' + question + '"');
+  }
+  const papers = await loadAllPapers();
+  for (const query of ['2014级详解', '2014精讲', 'add 栈帧', 'guess 重定位', 'sum2_matrix']) {
+    const hits = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
     expect(hits.map(hit => hit.href)).toEqual([paperGuideHref(paperId)]);
   }
 });

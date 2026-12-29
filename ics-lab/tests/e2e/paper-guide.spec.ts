@@ -6,7 +6,7 @@ const paper = '#/papers/pp-2018ji';
 const guide = paper + '/guide';
 
 function titleFor(year: string) {
-  return year + ' 级计算机系统基础 A 卷逐题' + (year === '2013' ? '详解' : '精讲');
+  return year + ' 级计算机系统基础 A 卷逐题' + (['2013', '2014'].includes(year) ? '详解' : '精讲');
 }
 
 async function verifyDownload(page: Page, year: string) {
@@ -26,12 +26,15 @@ async function headingInView(page: Page, id: string) {
   )).toBe(true);
 }
 
-for (const { year, tables } of [{ year: '2013', tables: 24 }, { year: '2015', tables: 24 }, { year: '2018', tables: 26 }]) {
+for (const { year, tables } of [
+  { year: '2013', tables: 24 }, { year: '2014', tables: 44 },
+  { year: '2015', tables: 24 }, { year: '2018', tables: 26 },
+]) {
   test(year + ' 级原卷、列表和精讲均能下载同一份 Markdown', async ({ page }) => {
     const href = '#/papers/pp-' + year + 'ji';
     await page.goto('/#/papers');
     const row = page.locator('.papers__list tr').filter({ has: page.locator('a[href="' + href + '"]') });
-    await expect(row).toContainText('年级 ' + year);
+    await expect(row).toContainText(year === '2014' ? '2014 级资料（按文件名）' : '年级 ' + year);
     await expect(row.locator('.pg-read')).toHaveAttribute('href', href + '/guide');
     await expect(row.locator('.pg-download')).toHaveAttribute('download', titleFor(year).replaceAll(' ', '') + '.md');
     await verifyDownload(page, year);
@@ -83,6 +86,44 @@ test('手机搜索 2013 级详解，跳到第六题完整作答、刷新并返�
   await page.locator('.pg-body a[href$="?at=top"]').first().click();
   await headingInView(page, 'pg-top');
   expect(await table.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('2014 级七道大题和二十三个小问分别跳转，区分原卷中两个「3」和三段输出程序', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/#/papers/pp-2014ji');
+  await expect(page.locator('.paper__question > h3 .pg-jump')).toHaveCount(7);
+  await expect(page.locator('.paper__sub > h4 .pg-jump')).toHaveCount(23);
+  for (const [id, anchor, heading] of [
+    ['Q2', 'q2', '从 C 源码到 add'], ['Q2-3', 'q23', '画出 add 的栈帧'],
+    ['Q2-4', 'q24', 'EFLAGS 和 jle'], ['Q3-2', 'q32', '待重定位字段'],
+    ['Q6-3', 'q63', 'CPU 读取 067AH'], ['Q7-1', 'q7a', '两个字符串都没有换行'],
+    ['Q7-2', 'q7b', '只有 stderr'], ['Q7-3', 'q7c', '只有 stdout'],
+  ]) {
+    const original = 'pp-2014ji-' + id;
+    await page.locator('#' + original + ' > :is(h3,h4) .pg-jump').click();
+    await headingInView(page, 'pg-' + anchor);
+    await expect(page.locator('#pg-' + anchor)).toContainText(heading);
+    await page.locator('#pg-' + anchor + ' .pg-origin').click();
+    await headingInView(page, original);
+  }
+});
+
+test('2014 级从搜索到全卷直接答案、栈帧图和教材索引，刷新后可回到对应原题', async ({ page }) => {
+  await page.goto('/#/search?scope=papers&q=' + encodeURIComponent('2014级详解'));
+  await page.locator('.search__hits a[href="#/papers/pp-2014ji/guide"]').click();
+  await expect(page.locator('#pg-top')).toHaveText('全卷直接答案');
+  await page.locator('.pg-body a[href$="?at=stack"]').first().click();
+  await headingInView(page, 'pg-stack');
+  await page.reload();
+  await headingInView(page, 'pg-stack');
+  await expect(page.locator('#pg-stack + p + pre')).toContainText('i = 0xFFFFFFFF');
+  await page.locator('#pg-stack .pg-origin').click();
+  await headingInView(page, 'pp-2014ji-Q2-3');
+  await page.locator('.pg-read').click();
+  await page.locator('.pg-outline a[href$="?at=book"]').click();
+  await expect(page.locator('#pg-book')).toBeInViewport();
+  await page.locator('.pg-body a[href$="?at=top"]').last().click();
+  await headingInView(page, 'pg-top');
 });
 
 test('2015 级十二道大题及栈帧图、页表加分步骤、Cache 块图分别定位到本卷原题', async ({ page }) => {

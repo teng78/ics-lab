@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-30 2014 级计算机系统基础 A 卷逐题详解
+
+[2014 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2014ji)已关联[逐题详解](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide)。资料按文件名归入 2014 级，卷面学期为 2015—2016 学年第 1 学期。往年卷列表、原卷页和在线阅读页均提供原始 Markdown 下载。
+
+7 道大题和 23 个小问都能在原题与详解间往返。第二题的两个「3」按卷面顺序分别指向[栈帧与变量 i](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide?at=q23)和[标志位与 jle](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide?at=q24)。从反汇编、栈帧图和重定位字段表也能直接回到相应原题。
+
 ## 2026-12-29 例题 04 · IEEE 754 浮点数双向转换
 
 [例题精选](https://teng78.github.io/ics-lab/#/examples)的第四项关联[教材 2.3.3](https://teng78.github.io/ics-lab/#/unit/u-2-3-3)。教材例 2.22 和 2.23 分别演示 [−0.75 编码](https://teng78.github.io/ics-lab/examples/float-bits.html#f32-encode)和 [C0A0 0000H 解码](https://teng78.github.io/ics-lab/examples/float-bits.html#f32-decode)。两道配套题展示 [13.625 的双精度编码](https://teng78.github.io/ics-lab/examples/float-bits.html#f64-encode)和 [64 位机器数还原为 −9.625](https://teng78.github.io/ics-lab/examples/float-bits.html#f64-decode)。

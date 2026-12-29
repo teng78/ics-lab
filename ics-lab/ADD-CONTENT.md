@@ -80,6 +80,8 @@
 
 锚点也可以紧接代码块或表格。在 [2013 级 A 卷](src/content/papers/data/pp-2013ji.ts)中，`stack` 和 `symtab` 分别放在栈帧图和符号表前，阅读器用 `anchorLabels` 中的文字生成小标题和「查看原题」链接。[原文](public/papers/pp-2013ji-guide.md)首表用 `<span style="white-space:nowrap">` 包住短表头时，阅读器只取纯文字并给该列应用不换行样式。不要在 Markdown 中嵌入脚本或依赖 HTML 渲染。
 
+如果同一小问还有单独的图表或推导，可在 `additionalOrigins` 中把补充锚点映射到题号。比如 [2014 级 A 卷](src/content/papers/data/pp-2014ji.ts)的 `stack` 栈帧图可以返回 `pp-2014ji-Q2-3`，从原卷点击该小问仍会打开 `anchors` 中指定的 `q23`。
+
 ## 3. 加一章章末复习
 
 新建 `src/content/reviews/data/ch<N>.ts`，默认导出 `ChapterReview`，必须包含一个 `cheatsheet` block。自动发现。

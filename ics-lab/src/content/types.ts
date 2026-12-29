@@ -424,6 +424,8 @@ export interface PaperGuide {
   anchors: Record<string, string>;
   /** Optional labels for links to a specific diagram or worked step. */
   anchorLabels?: Record<string, string>;
+  /** Additional diagrams or steps can return to a question that already has its own main link. */
+  additionalOrigins?: Record<string, string>;
 }
 
 export interface Paper {
