@@ -1,8 +1,26 @@
+# ICS Lab · 计算机系统实验室
+
+学 x86 和 Linux 时，地址怎么算、数据从哪里读、哪一步花了时间？这里可以逐次回放访存、翻转浮点数的某一位，也能跟着一条指令跨章复习。配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）使用。
+
+**[试一次 Cache 访问](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=128)** · [全书目录](https://teng78.github.io/ics-lab/) · [例题精选](https://teng78.github.io/ics-lab/#/examples) · [跨章串讲](https://teng78.github.io/ics-lab/#/graph) · [离线使用](#离线使用)
+
+## 同样读 `src[0][1]`，为什么一次命中，一次缺失？
+
+在[矩阵与 Cache 实验](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=128)里，两个矩阵按行存放，程序按列读取。每个块装 8 个整数。第 1 次读 `src[0][0]` 时，旁边的 `src[0][1]` 也随块 0 进入了 Cache 第 0 行。隔了 127 次读取，它还在吗？
+
+1. 打开链接时刚好读完第 0 列。点「下一步」，看放大行和统计栏。第 129 次读取第 0 行的第二个整数（界面标为「格 1」），这是第一次命中。
+2. 向下找到「只看第 0 行」，点「第 128 次」。两边都在读 `dest[0][0]`。96 列时，块 768 进入第 768 行。改成 128 列，块 1024 进入第 0 行，换出了块 0。
+3. 先猜哪边需要重新装入块 0，再点「第 129 次」核对。96 列时累计缺失仍为 128 次，128 列时增加到了 129 次。
+
+![第 129 次读取的对照实验。96 列时命中块 0，128 列时需换出块 1024、重新装入块 0。](.github/cache-line-0.png)
+
+**换个块号验算**　这个直接映射 Cache 有 1024 行，行号等于块号除以 1024 的余数。块 1528 会替换哪一行？算完再打开[第一次替换](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)，对照第 504 行的旧块和新块。映射规则见 [6.4.2 Cache 映射方式](https://teng78.github.io/ics-lab/#/unit/u-6-4-2)。
+
+## 还想弄明白什么？
+
+全书 **12 章、56 节、[193 个学习单元](ics-lab/docs/coverage.md)**，含 34 个教材星标单元、196 个互动实验。每章有提要、概念速记和易混点对照，每个单元都有可调参数的实验、例题和自测。
+
 [![ICS Lab · 计算机系统实验室。按 IEEE 754 单精度格式拆解 0xC0A00000 得到 −5.0。](.github/overview.svg)](https://teng78.github.io/ics-lab/#/unit/u-2-3-3?a=lab-2-3-3-ieee754)
-
-**[全书目录](https://teng78.github.io/ics-lab/)** · [例题精选](https://teng78.github.io/ics-lab/#/examples) · [跨章串讲](https://teng78.github.io/ics-lab/#/graph) · [全书互动速记 HTML](https://teng78.github.io/ics-lab/ics-guide.html)
-
-配合袁春风、朱光辉、余子濠《计算机系统：基于 x86+Linux 平台》（机械工业出版社）复习。全书 **12 章、56 节、[193 个学习单元](ics-lab/docs/coverage.md)**，含 34 个教材星标单元。每章有提要、概念速记和易混点对照，每个单元都有可调参数的实验、例题和自测。
 
 | 想弄明白的问题 | 动手试一遍 |
 | --- | --- |
@@ -18,32 +36,37 @@
 
 ## 怎样复习
 
-- **按章学**　全书共 678 条概念速记。可以从[第 7 章速记](https://teng78.github.io/ics-lab/#/chapter/7?a=summary)开始，遮住答案自测，点定义旁的「看演示」打开实验。全站共 196 个互动实验。新增的 68 个实验可以保留一份结果作对照，也能用「复制演示链接」分享当前题设。
+- **按章学**　全书共 678 条概念速记。可以从[第 7 章速记](https://teng78.github.io/ics-lab/#/chapter/7?a=summary)开始，遮住答案自测，点定义旁的「看演示」打开实验。全站有 68 个实验可以保留一份结果作对照，也能用「复制演示链接」分享当前题设。
 - **顺着问题学**　[8 条跨章串讲](https://teng78.github.io/ics-lab/#/graph)把一条指令、[一次网络请求](https://teng78.github.io/ics-lab/#/graph?path=service&step=1)或[一次缺页重试](https://teng78.github.io/ics-lab/#/graph?path=exception&step=1)串成一条路径。每一步都可以回看讲义。
 - **做题查漏**　[例题精选](https://teng78.github.io/ics-lab/#/examples)、726 道原创练习、811 张复习卡与 [8 套往年卷](https://teng78.github.io/ics-lab/#/papers)分别组织。[试卷清单](ics-lab/docs/papers-checklist.md)共 72 题、209 个小问，保留资料缺失与回忆版标注。
 - **对照原题**　在[往年卷](https://teng78.github.io/ics-lab/#/papers)中点「本题精讲」可查看推导并返回原题。[2013 级详解](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide)、[2014 级详解](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide)、[2015 级精讲](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide)、[2017 级详解](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide)和[2018 级精讲](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide)均支持按题号跳转、打印和下载 Markdown 原文。
 - **查表和调试**　[速查表](https://teng78.github.io/ics-lab/#/sheets)收录 IA-32 寄存器、汇编指令和 C 类型三份 PDF。[附录 A](https://teng78.github.io/ics-lab/#/sheets/gcc)可以组合 GCC 命令，[附录 B](https://teng78.github.io/ics-lab/#/sheets/gdb)用同一个小程序对照 GDB 的 `step` 和 `next`。
 - **互动例题**　第 3 题 [main 调用 func](https://teng78.github.io/ics-lab/examples/stack-frame.html) 联动展示 C++、IA-32 汇编、寄存器和两层栈帧。第 4 题 [IEEE 754 浮点数双向转换](https://teng78.github.io/ics-lab/examples/float-bits.html) 用教材例 2.22、2.23 和两道双精度配套题演示编码、解码。还可以[翻转位串判断特殊值](https://teng78.github.io/ics-lab/examples/float-bits.html#special)，或[对比两种精度存下的 0.1](https://teng78.github.io/ics-lab/examples/float-bits.html#round)。
-- **矩阵与 Cache**　第 5 题 [2014 级 A 卷矩阵求和](https://teng78.github.io/ics-lab/examples/cache-matrix.html)可以逐次回放三种遍历。点矩阵元素能定位对应的 Cache 行，也能反查每行曾装过哪些块。建议先看[第三问第 129 次读取](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=129)，再看[第一次替换](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)。
-- **离线和分享**　从首页下载「全书互动速记」，双击单个 HTML 就能断网使用提要、速记、串讲、实验和互动附录。五道独立例题可分别另存。完整讲义、练习、试卷和 PDF 在主站。浮点数和矩阵例题的分享链接都能保留当前步骤。
+- **矩阵与 Cache**　第 5 题 [2014 级 A 卷矩阵求和](https://teng78.github.io/ics-lab/examples/cache-matrix.html)可以逐次回放三种遍历。点矩阵元素能定位对应的 Cache 行，也能反查每行曾装过哪些块。浮点数和矩阵例题的分享链接都能保留当前步骤。
 
 首页按教材顺序列出全部 12 章。★ 标在相应小节旁，全书进度统一按 193 个单元统计。无需登录，笔记、错题与进度存于本机浏览器，换设备前可在[备份页](https://teng78.github.io/ics-lab/#/backup)导出 JSON。
 
 站点使用 Vite、React、TypeScript 和 KaTeX，采用哈希路由与相对路径（`base: './'`）。源码在 `main`，GitHub Pages 从 `gh-pages` 分支根目录发布静态产物。
 
+## 离线使用
+
+- **带走矩阵实验**　打开[例题 05](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=129)，点「下载 HTML」。断网后双击文件，选「第三问 · 按列 64 × 96」，就能重做上面的对照实验。五道独立例题都可以分别保存。
+- **带走全书速记**　在[首页](https://teng78.github.io/ics-lab/)点「全书互动速记」下载单个 HTML。可先[在线预览](https://teng78.github.io/ics-lab/ics-guide.html)。断网后能读提要、查概念、看串讲、做实验和使用互动附录。带 ↗ 的链接仍需联网。
+- **需要完整讲义、题库、试卷和 PDF**　使用主站，或按下方步骤在本机构建完整站点。
+
 ## 本地启动
 
 固定端口 **4173**（`--strictPort`，被占用会直接报错而不是自动换端口）。
 
-Windows PowerShell、WSL、Linux 和 macOS 使用同一组命令。
+安装 Node.js 和 npm 后，从克隆下来的仓库根目录进入同名应用目录。Windows PowerShell、WSL、Linux 和 macOS 使用同一组命令。
 
 ```bash
 cd ics-lab
-npm install
+npm ci
 npm run dev        # http://localhost:4173/
 ```
 
-生产构建与本地预览：
+预览完整站点前，先停止开发服务器以释放端口。构建一次后，断网时只需在同一目录运行 `npm run preview` 并保持终端打开。
 
 ```bash
 npm run build
@@ -105,7 +128,7 @@ PROGRESS.md          跨会话账本
 
 ## 发布
 
-在应用目录执行 `npm run validate`，核对 `dist/` 中的首页、懒加载资源、四道例题、三份速查表、往年卷精讲和 `ics-guide.html`。源码提交到 `main`。以远端 `gh-pages` 当前提交为父提交，将核验过的静态文件放到该分支根目录，保留空的 `.nojekyll`，按快进方式推送，保留发布历史。
+在应用目录执行 `npm run validate`，核对 `dist/` 中的首页、懒加载资源、五道例题、三份速查表、往年卷精讲和 `ics-guide.html`。源码提交到 `main`。以远端 `gh-pages` 当前提交为父提交，将核验过的静态文件放到该分支根目录，保留空的 `.nojekyll`，按快进方式推送，保留发布历史。
 
 GitHub Pages 显示新版本已构建后，在应用目录运行线上检查。以下为 PowerShell 示例。
 
