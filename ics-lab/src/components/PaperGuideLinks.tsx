@@ -1,4 +1,5 @@
 import { paperGuideHref } from '../content/papers';
+import { featuredExamples } from '../content/examples';
 import type { Paper, PaperGuide } from '../content/types';
 import { Icon } from './Icon';
 import '../styles/paper-guide.css';
@@ -23,10 +24,22 @@ export function PaperGuideLinks({ paper, detailed }: { paper: Paper; detailed?: 
   </div>;
 }
 
+export function PaperExampleLink({ id }: { id: string }) {
+  const example = featuredExamples.find(e => e.paper?.questionId === id || e.sections.some(s => s.subId === id));
+  if (!example) return null;
+  const section = example.sections.find(s => s.subId === id);
+  return <a className="pg-example" href={example.href + (section ? '#' + section.id : '')}
+    title={section?.hint ?? example.title}>
+    <Icon name="layers" size={14}/>{section ? '本问演示' : '互动演示'}
+  </a>;
+}
+
 export function QuestionGuideLink({ paper, id }: { paper: Paper; id: string }) {
   const anchor = paper.guide?.anchors[id];
-  if (!anchor) return null;
-  return <a href={paperGuideHref(paper.paperId, anchor)} className="pg-jump">
-    <Icon name="book" size={14}/>{paper.guide?.anchorLabels?.[anchor] ?? '本题精讲'}
-  </a>;
+  return <>
+    {anchor && <a href={paperGuideHref(paper.paperId, anchor)} className="pg-jump">
+      <Icon name="book" size={14}/>{paper.guide?.anchorLabels?.[anchor] ?? '本题精讲'}
+    </a>}
+    <PaperExampleLink id={id}/>
+  </>;
 }

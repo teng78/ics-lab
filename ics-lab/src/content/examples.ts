@@ -3,15 +3,17 @@ interface ExampleSection {
   title: string;
   hint: string;
   aliases?: string[];
+  subId?: string;
 }
 
 /** 独立的互动例题。顺序即展示顺序，不纳入教材单元、真题和卡片的统计。 */
 export interface FeaturedExample {
   title: string;
   chapter: number;
-  /** 章末习题号。正文例题或自编示例填 null。 */
+  /** 章末习题号。正文例题、真题或自编示例填 null。 */
   exercise: number | null;
   textbook?: { unitId: string; label: string };
+  paper?: { paperId: string; questionId: string; label: string };
   question: string;
   description: string;
   keywords: string[];
@@ -131,5 +133,30 @@ export const featuredExamples: FeaturedExample[] = [
       { id: 'quiz', title: '随堂自测', hint: '用 10 道题检查双向转换和特殊值判断。', aliases: ['浮点数自测'] },
     ],
     related: ['u-2-3-2', 'u-2-3-3', 'u-2-3-4', 'u-2-6-7'],
+  },
+  {
+    title: '矩阵求和与 Cache 缺失率',
+    chapter: 6,
+    exercise: null,
+    paper: { paperId: 'pp-2014ji', questionId: 'pp-2014ji-Q5', label: '2014 级 A 卷 · 第五题' },
+    question: '第三问按列读，隔了 127 次访问，为什么 src[0][1] 还能命中？',
+    description: '跟着 src 和 dest 的下标，看每块里的 8 个整数怎样装入同一 Cache 行。逐次检查哪些块会被替换，再算出三问的缺失率。',
+    keywords: ['例题05', '例题5', '第5题', '第6章', '2014级A卷第五题', '2014级A卷第5题', '2014级第五题', '2014级第5题',
+      '矩阵访问', '矩阵求和', '直接映射', 'Cache不命中率', '缓存缺失率', '高速缓存', '冷缺失', '空间局部性', 'sum1_matrix'],
+    cover: './examples/cache-matrix.webp',
+    coverAlt: '小机器人将蓝色和橙色的矩阵块排入 Cache。',
+    href: './examples/cache-matrix.html',
+    filename: '矩阵求和与Cache缺失率-例题05.html',
+    sections: [
+      { id: 'row64', subId: 'pp-2014ji-Q5-1', title: '第一问 · 按行读', hint: '64 × 64，两个矩阵怎样分用 1024 行？',
+        aliases: ['64×64', '64x64', '按行访问'] },
+      { id: 'row128', subId: 'pp-2014ji-Q5-2', title: '第二问 · 行号互换', hint: '128 × 64，换出旧块会多缺失一次吗？',
+        aliases: ['128×64', '128x64', '反向行号', '块替换'] },
+      { id: 'column96', subId: 'pp-2014ji-Q5-3', title: '第三问 · 按列读', hint: '64 × 96，跟踪一组 8 列共用的 128 个块。',
+        aliases: ['64×96', '64x96', '按列访问', '按列遍历', '列优先', 'sum2_matrix', '2014级A卷第五题第三问', '第5题第3问'] },
+      { id: 'summary', title: '三问对照', hint: '用缺失次数除以总访问次数，比较三问的结果。',
+        aliases: ['缺失率计算', '缺失次数', '总访问次数'] },
+    ],
+    related: ['u-6-1-4', 'u-6-4-1', 'u-6-4-2', 'u-4-3-1'],
   },
 ];

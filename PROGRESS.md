@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-30 例题 05 · 矩阵求和与 Cache 缺失率
+
+[2014 级 A 卷第五题](https://teng78.github.io/ics-lab/#/papers/pp-2014ji?q=pp-2014ji-Q5)的三问已接入例题精选、原卷、在线详解和 4.3.1、6.1.4、6.4.1、6.4.2 讲义。独立 HTML 可离线运行、查矩阵元素和 Cache 行、分享步骤、打印三问推导。原卷的第二、三问解析纠正了等价判式、块号与行号混用及两次访问之间的计数，下载版逐题详解原件不变。
+
+每问从空 Cache 开始，先读 src 再读 dest。按执行顺序跟踪行、标记和块内偏移。三问分别缺失 1024、2048、1536 次。[第三问](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96)默认停在第 129 次读取。可查看[第 4098 次替换块 504](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)，并与改成 128 列时第 0 行的交替替换对照。128 列是补充实验，不计入原卷成绩。
+
 ## 2026-12-30 2014 级计算机系统基础 A 卷逐题详解
 
 [2014 级 A 卷](https://teng78.github.io/ics-lab/#/papers/pp-2014ji)已关联[逐题详解](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide)。资料按文件名归入 2014 级，卷面学期为 2015—2016 学年第 1 学期。往年卷列表、原卷页和在线阅读页均提供原始 Markdown 下载。

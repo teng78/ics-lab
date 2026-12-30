@@ -22,7 +22,7 @@ export function RecallQuestion({ concept, open = false }: { concept: Concept; op
   </details>;
 }
 
-// 数字指第 7 章的章末习题，字符串用正文例题所属的单元 ID。
+// 数字指第 7 章的章末习题，字符串用教材单元 ID 或往年卷题号。
 const relatedExamples: Record<string, [number | string, string, string][]> = {
   '2.3.2': [['u-2-3-3', 'f32-encode?step=2', '移动小数点，观察真阶']],
   '2.3.3': [['u-2-3-3', 'f32-encode', '例题 04 · 四种浮点转换'], ['u-2-3-3', 'special', '翻转一位判断特殊值']],
@@ -32,9 +32,10 @@ const relatedExamples: Record<string, [number | string, string, string][]> = {
   '2.6.7': [['u-2-3-3', 'round?x=16777217', '用 16777217 试一次就近舍入']],
   '2.5.2': [[4, 'lab', '从两个字节读出 short']],
   '3.2.3': [[6, 'walk', '跟着 addl 计算数组地址']],
-  '4.3.1': [[6, 'walk', '拖动下标看数组跨页']],
-  '6.4.1': [[4, 'lab', '按地址找数据块']],
-  '6.4.2': [[4, 'lab', '按地址找行号和标记']],
+  '4.3.1': [[6, 'walk', '拖动下标看数组跨页'], ['pp-2014ji-Q5', 'row64', '看矩阵的一行如何拆成 8 个块']],
+  '6.1.4': [['pp-2014ji-Q5', 'column96', '例题 05 · 按列读为什么也能命中？']],
+  '6.4.1': [[4, 'lab', '按地址找数据块'], ['pp-2014ji-Q5', 'row128', '换出旧块会增加缺失吗？']],
+  '6.4.2': [[4, 'lab', '按地址找行号和标记'], ['pp-2014ji-Q5', 'column96', '例题 05 · 跟踪 128 个块的映射']],
   '7.1.1': [[4, 'library', '用图书馆理解虚拟地址']],
   '7.1.2': [[6, 'load', '谁装入段寄存器']],
   '7.1.3': [[6, 'load', '六步装入 DS'], [6, 'lab', '切换 GDT 和 LDT']],
@@ -61,7 +62,7 @@ export function ExampleLinks({ number }: { number: string }) {
   return <div className="see-example">{links.map(([exercise, section, title]) => {
     const example = featuredExamples.find(e => typeof exercise === 'number'
       ? e.chapter === 7 && e.exercise === exercise
-      : e.textbook?.unitId === exercise);
+      : e.textbook?.unitId === exercise || e.paper?.questionId === exercise);
     const prefix = document.documentElement.dataset.guide === 'portable' ? 'https://teng78.github.io/ics-lab/' : '';
     return example && <a key={exercise + section} href={prefix + example.href + (section ? '#' + section : '')}
       target="_blank" rel="noopener noreferrer"><Icon name="external" size={15}/>{title}</a>;

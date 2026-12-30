@@ -135,7 +135,7 @@ export function searchExamples(needle: string): SearchHit[] {
   if (!q) return [];
   return featuredExamples.flatMap(example => {
     const source = example.textbook?.label ?? (example.exercise === null ? '原创例题' : `第 ${example.exercise} 题`);
-    const title = `第 ${example.chapter} 章${source} · ${example.title}`;
+    const title = (example.paper?.label ?? `第 ${example.chapter} 章${source}`) + ' · ' + example.title;
     const summary = example.question + (/[？。]$/.test(example.question) ? '' : '。') + example.description;
     const sections = example.sections.concat(example.shortcuts ?? []);
     const entries = sections.map(s => s.title + ' ' + s.hint);

@@ -1,6 +1,13 @@
 import { Icon } from '../components/Icon';
 import { manifest } from '../content';
-import { featuredExamples } from '../content/examples';
+import { featuredExamples, type FeaturedExample } from '../content/examples';
+
+function ExampleSource({ example }: { example: FeaturedExample }) {
+  const { paper, textbook, chapter, exercise } = example;
+  if (paper) return <a href={'#/papers/' + paper.paperId + '?q=' + paper.questionId}>{paper.label}</a>;
+  if (textbook) return <a href={'#/unit/' + textbook.unitId}>教材 {manifest.unitById[textbook.unitId].bookNumber} · {textbook.label}</a>;
+  return <a href={'#/chapter/' + chapter}>第 {chapter} 章 · {exercise === null ? '本站原创' : `习题 ${exercise}`}</a>;
+}
 
 export function ExamplesPage() {
   return (
@@ -17,9 +24,7 @@ export function ExamplesPage() {
                 <div className="example__description">
                   <div className="example__source">
                     <span>例题 {String(index + 1).padStart(2, '0')}</span>
-                    {example.textbook
-                      ? <a href={'#/unit/' + example.textbook.unitId}>教材 {manifest.unitById[example.textbook.unitId].bookNumber} · {example.textbook.label}</a>
-                      : <a href={'#/chapter/' + example.chapter}>第 {example.chapter} 章 · {example.exercise === null ? '本站原创' : `习题 ${example.exercise}`}</a>}
+                    <ExampleSource example={example}/>
                   </div>
                   <h2><a href={example.href}>{example.title}</a></h2>
                   <p className="example__question">{example.question}</p>

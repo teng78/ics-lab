@@ -24,7 +24,8 @@
 - **对照原题**　在 [2013 级](https://teng78.github.io/ics-lab/#/papers/pp-2013ji)、[2014 级](https://teng78.github.io/ics-lab/#/papers/pp-2014ji)、[2015 级](https://teng78.github.io/ics-lab/#/papers/pp-2015ji)和 [2018 级](https://teng78.github.io/ics-lab/#/papers/pp-2018ji) A 卷点「本题精讲」查看推导。也可直接打开 [2013 级详解](https://teng78.github.io/ics-lab/#/papers/pp-2013ji/guide)、[2014 级详解](https://teng78.github.io/ics-lab/#/papers/pp-2014ji/guide)、[2015 级精讲](https://teng78.github.io/ics-lab/#/papers/pp-2015ji/guide)或 [2018 级精讲](https://teng78.github.io/ics-lab/#/papers/pp-2018ji/guide)，按题号跳转、打印或下载 Markdown 原文。
 - **查表和调试**　[速查表](https://teng78.github.io/ics-lab/#/sheets)收录 IA-32 寄存器、汇编指令和 C 类型三份 PDF。[附录 A](https://teng78.github.io/ics-lab/#/sheets/gcc)可以组合 GCC 命令，[附录 B](https://teng78.github.io/ics-lab/#/sheets/gdb)用同一个小程序对照 GDB 的 `step` 和 `next`。
 - **互动例题**　第 3 题 [main 调用 func](https://teng78.github.io/ics-lab/examples/stack-frame.html) 联动展示 C++、IA-32 汇编、寄存器和两层栈帧。第 4 题 [IEEE 754 浮点数双向转换](https://teng78.github.io/ics-lab/examples/float-bits.html) 用教材例 2.22、2.23 和两道双精度配套题演示编码、解码。还可以[翻转位串判断特殊值](https://teng78.github.io/ics-lab/examples/float-bits.html#special)，或[对比两种精度存下的 0.1](https://teng78.github.io/ics-lab/examples/float-bits.html#round)。
-- **离线和分享**　从首页下载「全书互动速记」，双击单个 HTML 就能断网使用提要、速记、串讲、实验和互动附录。四道独立例题可分别另存。完整讲义、练习、试卷和 PDF 在主站。分享浮点数推演链接时会保留输入和当前步骤。
+- **矩阵与 Cache**　第 5 题 [2014 级 A 卷矩阵求和](https://teng78.github.io/ics-lab/examples/cache-matrix.html)可以逐次回放三种遍历。点矩阵元素能定位对应的 Cache 行，也能反查每行曾装过哪些块。建议先看[第三问第 129 次读取](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=129)，再看[第一次替换](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)。
+- **离线和分享**　从首页下载「全书互动速记」，双击单个 HTML 就能断网使用提要、速记、串讲、实验和互动附录。五道独立例题可分别另存。完整讲义、练习、试卷和 PDF 在主站。浮点数和矩阵例题的分享链接都能保留当前步骤。
 
 首页按教材顺序列出全部 12 章。★ 标在相应小节旁，全书进度统一按 193 个单元统计。无需登录，笔记、错题与进度存于本机浏览器，换设备前可在[备份页](https://teng78.github.io/ics-lab/#/backup)导出 JSON。
 

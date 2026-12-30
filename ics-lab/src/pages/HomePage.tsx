@@ -190,7 +190,7 @@ export function ChapterPage({ chapterNumber, query }: { chapterNumber: number; q
         {examples.length > 0 && <section className="chapter-examples">
           <a href="#/examples"><Icon name="layers" size={17}/>例题精选</a>
           {examples.map(example => <a href={example.href} key={example.href}>
-            {example.textbook?.label ?? (example.exercise === null ? '原创例题' : `第 ${example.exercise} 题`)} · {example.title}<Icon name="arrow" size={16}/>
+            {example.paper?.label ?? example.textbook?.label ?? (example.exercise === null ? '原创例题' : `第 ${example.exercise} 题`)} · {example.title}<Icon name="arrow" size={16}/>
           </a>)}
         </section>}
         {unitError && <p role="alert">本章概念和实验加载失败，请刷新重试。</p>}

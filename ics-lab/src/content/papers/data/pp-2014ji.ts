@@ -1124,7 +1124,7 @@ void sum2_matrix(int dest[ROWS][COLS], int src[ROWS][COLS])
           commonErrors: [
             '以为数据量翻倍缺失率就翻倍（每个块只被访问 8 次，冲突发生在不同轮次，不产生额外缺失）。',
             '忘记 dst 起始地址 32768 模 32768 等于 0，导致两个矩阵完全同映射。',
-            '把 16i = 1016 的判断直接套到本题（本题应比较 8i 与 8(127−i)）。',
+            '把 dest[127−i][j] 看成 dest[i][j]，误判两个块交替挤占同一行。',
           ],
           points: [
             { unitId: 'u-6-4-1', role: 'primary' },
@@ -1141,7 +1141,7 @@ void sum2_matrix(int dest[ROWS][COLS], int src[ROWS][COLS])
             {
               title: '重新算几何参数',
               method: '每行 96 个 int = 384 字节 = 12 块；每个矩阵 64 × 384 = 24576 字节 = 768 块；dst 起始地址 = 64 × 96 × 4 = 24576。',
-              substitution: 'src 块号 = 12i + ⌊j/8⌋；dst 块号 = (768 + 12(63−i) + ⌊j/8⌋) mod 1024 = (1524 − 12i + ⌊j/8⌋) mod 1024',
+              substitution: '记 f = ⌊j/8⌋。src 块号 = 12i + f，dst 块号 = 768 + 12(63−i) + f = 1524 − 12i + f。用块号对 1024 取余，才得到 Cache 行号。',
               result: '两个矩阵合计 1536 块，超过 cache 的 1024 行。',
               basis: '题面给定的 cache 几何参数与共用材料 F',
             },
@@ -1161,7 +1161,7 @@ void sum2_matrix(int dest[ROWS][COLS], int src[ROWS][COLS])
             },
             {
               title: '数缺失',
-              method: '块 (i, f) 只在 j = 8f … 8f+7 这 8 次内层循环里各被访问一次；相邻两次之间只有另外 126 个块被访问，且它们都不映射到本块所在的行。',
+              method: '固定一组 8 列（j 从 8f 到 8f+7），每个块每列被访问一次。以先读 src 为例，第 1 次读 src[0][0]，第 129 次读同块的 src[0][1]。中间访问了另外 127 个块，都不会覆盖它。',
               substitution: '缺失 = 768（src）+ 768（dst）= 1536；总访问 = 2 × 64 × 96 = 12288',
               result: '缺失率 = 1536 / 12288 = 12.5%。',
               basis: '教材 6.1.4（p1213）',

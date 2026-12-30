@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { marked, type MarkedToken, type Token, type Tokens } from 'marked';
 import type { PaperGuide } from '../content/types';
 import { GuideJump } from './PaperGuideNav';
+import { PaperExampleLink } from './PaperGuideLinks';
 
 export interface GuideSection { id: string; label: string }
 export interface GuideDocument { content: ReactNode; sections: GuideSection[] }
@@ -78,6 +79,7 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
       {anchors.slice(1).map(id => <span key={id} id={'pg-' + id} className="pg-alias"/>)}
       <Heading>{title}</Heading>
       {question && <a className="pg-origin" href={'#/papers/' + paperId + '?q=' + encodeURIComponent(question)}>查看原题</a>}
+      {question && <PaperExampleLink id={question}/>}
     </div>);
     anchors = [];
   }
