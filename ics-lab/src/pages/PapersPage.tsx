@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { manifest } from '../content';
-import { expectedPaperCount, paperIds } from '../content/papers';
+import { blankPapers, expectedPaperCount, paperIds } from '../content/papers';
 import { usePapers } from '../components/usePapers';
 import { PaperGuideLinks } from '../components/PaperGuideLinks';
 import { Rail, RailShortcuts } from '../components/Rail';
@@ -56,7 +56,7 @@ export function PapersPage() {
       <div className="page__main papers">
         <h1>往年卷</h1>
         <p className="papers__lead">
-          共 {paperIds.length} 套试卷。选一套按题练习，或在下方按考点查找真题和对应的讲义。
+          共 {paperIds.length} 套试卷，其中 {blankPapers.size} 套可下载无答案 Word 版，适合 A4 黑白打印。也可按考点查找真题和讲义。
         </p>
         {paperIds.length !== expectedPaperCount && (
           <p className="papers__warn" role="alert">

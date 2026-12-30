@@ -18,6 +18,16 @@ export const paperIds: string[] = Object.keys(loaders).map(idFromPath).sort();
 
 export const expectedPaperCount = publishConfig.pastPapers.expectedPaperCount;
 
+export const blankPapers: ReadonlyMap<string, string> = new Map([
+  ['pp-2013ji', '2013级试题（无答案）.docx'],
+  ['pp-2014ji', '2014级试题（无答案）.docx'],
+  ['pp-2015ji', '2015级试题（无答案）.docx'],
+  ['pp-2017ji', '2017级试题（无答案）.docx'],
+  ['pp-2018ji', '2018级试题（无答案）.docx'],
+  ['pp-2021', '2021期末（无答案）.docx'],
+  ['pp-2023a', '2023期末试题（A卷）_空白.docx'],
+]);
+
 export function paperGuideHref(paperId: string, anchor?: string) {
   return '#/papers/' + paperId + '/guide' + (anchor ? '?at=' + encodeURIComponent(anchor) : '');
 }

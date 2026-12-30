@@ -7,14 +7,17 @@
   background:var(--tint); border-radius:10px;
 }
 .pg-links--detail strong { flex:1 1 240px; font-size:15px }
-.pg-read, .pg-download, .pg-jump, .pg-example {
+.pg-blank, .pg-read, .pg-download, .pg-jump, .pg-example {
   display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
   font-size:14px; font-weight:500; line-height:1.6;
 }
-.pg-read, .pg-download {
+.pg-blank, .pg-read, .pg-download {
   padding:4px 10px; border-radius:6px; border:1px solid var(--border); background:var(--bg);
 }
 .pg-read { color:var(--accent); background:var(--tint); border-color:color-mix(in srgb,var(--accent) 22%,var(--bg)) }
+.pg-blank, .pg-blank:hover { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+.pg-blank span { font-size:12px; font-weight:600 }
+.pg-blank:hover { text-decoration:none; filter:brightness(.92) }
 .pg-read:hover, .pg-download:hover { text-decoration:none; border-color:var(--accent) }
 .pg-links--detail .pg-read { background:var(--accent); color:var(--bg) }
 .pg-links--detail .pg-read:hover { filter:brightness(.92) }

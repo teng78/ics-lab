@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GuideDownload } from '../components/PaperGuideLinks';
+import { BlankPaperDownload, GuideDownload } from '../components/PaperGuideLinks';
 import { goToGuideAnchor, PaperGuideNav } from '../components/PaperGuideNav';
 import type { GuideDocument } from '../components/PaperGuideDocument';
 import type { PaperGuide } from '../content/types';
@@ -34,6 +34,7 @@ export function PaperGuidePage({ paperId, guide, anchor }: {
       <nav className="pg-toolbar" aria-label="精讲工具">
         <a href={'#/papers/' + paperId}>← 返回试卷</a>
         {doc && <button type="button" onClick={() => window.print()}>打印</button>}
+        <BlankPaperDownload paperId={paperId}/>
         <GuideDownload guide={guide}/>
       </nav>
       <h1>{guide.title}</h1>
