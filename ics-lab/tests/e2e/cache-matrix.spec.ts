@@ -94,35 +94,47 @@ test('按列跨过 127 次读取后命中，检查第 504 行和 128 列反例',
   await expect(page.locator('#stats b')).toHaveText(['12288','10752','1536','512','12.5%','12.5%']);
 });
 
-test('首屏全景可查第 1019 行，切换 8192 个 int 时不用展开表格', async ({ page }) => {
+test('首屏全景直接显示 1024 行 × 8 个 int，可按格定位第 1019 行并回放', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(lesson + '#row64?step=56');
   const map = page.locator('#map');
-  type Grid = { left: number; top: number; dx: number; dy: number; cols: number; rows: number };
-  const geometry = () => map.evaluate(el => (el as HTMLCanvasElement & { geom: Grid }).geom);
   await expect(map).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#cacheRows [data-line]')).toHaveCount(0);
   await expect(page.locator('#cacheScroll')).toBeHidden();
-  const grid = await geometry();
-  expect(grid).toMatchObject({ cols: 64, rows: 16 });
-  const position = {
-    x: grid.left + (1019 % grid.cols + 0.5) * grid.dx,
-    y: grid.top + (Math.floor(1019 / grid.cols) + 0.5) * grid.dy,
-  };
-  await map.hover({ position });
+  type Grid = { left: number; top: number; dx: number; dy: number; cols: number; rows: number; unit: number };
+  const { grid, width, height } = await map.evaluate(el => ({
+    grid: (el as HTMLCanvasElement & { geom: Grid }).geom, width: el.clientWidth, height: el.clientHeight,
+  }));
+  expect(width).toBeGreaterThan(1000);
+  expect(height).toBeGreaterThan(250);
+  expect(grid).toMatchObject({ cols: 16, rows: 64 });
+  const cell = (line: number, slot: number) => ({
+    x: grid.left + Math.floor(line / grid.rows) * grid.dx + (slot + 0.5) * grid.unit,
+    y: grid.top + (line % grid.rows + 0.5) * grid.dy,
+  });
+  await map.hover({ position: cell(1019, 3) });
   await expect(page.locator('#tip')).toBeVisible();
   await expect(page.locator('#tip')).toContainText('行 1019');
-  await map.click({ position });
-  await expect(page.locator('#history')).toContainText('dest[63][24…31]');
-  await page.locator('#close').click();
-  await page.locator('#granularity').click();
-  await expect.poll(geometry).toMatchObject({ cols: 16, rows: 64 });
-  await expect(map).toBeInViewport({ ratio: 1 });
-  await expect(page.locator('#cacheScroll')).toBeHidden();
-  await expect(page.locator('#detail .cells button')).toHaveCount(8);
-  await page.locator('#detail .cells button').first().click();
+  await expect(page.locator('#tip')).toContainText('dest[63][27]');
+  await expect(page.locator('#tip')).toContainText('已读');
+  await expect(page.locator('#detail')).toContainText('本行已读 4 / 8');
+  await map.hover({ position: cell(1019, 4) });
+  await expect(page.locator('#tip')).toContainText('dest[63][28]');
+  await expect(page.locator('#tip')).toContainText('已装入，待读');
+  await map.click({ position: cell(1019, 0) });
   await expect(page.locator('#counter')).toContainText('50 /');
   await expect(page.locator('#detail .read')).toHaveText('24');
+  await page.locator('#query').click();
+  await expect(page.locator('#history')).toContainText('dest[63][24…31]');
+  await page.locator('#close').click();
+  await expect(page.locator('#detail .cells button')).toHaveCount(8);
+  await page.locator('#detail .cells button').nth(3).click();
+  await expect(page.locator('#counter')).toContainText('56 /');
+  await expect(page.locator('#detail .read')).toHaveText('27');
+  await expect(page.locator('#stats')).toBeInViewport({ ratio: 1 });
+  await map.click({ position: cell(1023, 7) });
+  await expect(page.locator('#history')).toContainText('空行');
+  await expect(page.locator('#lineNo')).toHaveValue('1023');
 });
 
 test('展开后逐行列出 1024 × 8 个 int，点单元回放，点行号查记录', async ({ page }) => {
@@ -190,7 +202,8 @@ test('可定位倒序矩阵、查行、回放空 Cache 和按步骤分享', asyn
   await page.fill('#col', '32');
   await page.locator('#goElem').click();
   await expect(page).toHaveURL(/column96\?step=4098$/);
-  await expect(page.locator('#detail')).toContainText('行 504');
+  await expect(page.locator('#detail')).toContainText('Cache 第 504 行');
+  await expect(page.locator('#detail')).toContainText('448 + 56 = 504');
   await page.locator('#rules').click();
   await expect(page.getByRole('dialog')).toContainText('48896');
   await page.locator('#close').click();

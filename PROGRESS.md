@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-30 例题 05 · 默认展示 1024 × 8 个整数位置
+
+Cache 主图已移到控制条下方，占整行宽。将 1024 行从左到右排成 16 栏，每栏连续 64 行，每行 8 个独立格，直接显示全部 8192 个 int 的位置。分栏仅用于排版，映射仍按块号对 1024 取余。蓝色代表 src，橙色代表 dest，浅色表示已调入但还未读取，深色表示已读取。悬停查看下标和读取序号，点格回放。已取消两种全景间的切换，保留按需打开的明细表。
+
+[第三问读完第 0 列](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=128)时 128 行有数据，每行只有第 0 格已读。[第 129 次](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=129)命中第 0 行的第 1 格。[第一次替换](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)在 448～511 栏的第 504 行发生。
+
 ## 2026-12-30 例题 05 · 整屏显示 Cache
 
 [例题 05 第 56 次访问](https://teng78.github.io/ics-lab/examples/cache-matrix.html#row64?step=56)默认用 16 排、每排 64 格显示全部 1024 个 Cache 行。黑框标出第 1019 行，下方单独放大 8 个 int 并选中 `dest[63][27]`。选「看 8192 格」可以在同一画布查看全部整数的位置。悬停显示行号和下标，点行可查记录，点整数可回放。只有点击「展开明细」才生成逐行表格。
