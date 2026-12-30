@@ -7,6 +7,7 @@ import { loadAllPapers, paperGuideHref } from '../src/content/papers';
 import paper2013 from '../src/content/papers/data/pp-2013ji';
 import paper2014 from '../src/content/papers/data/pp-2014ji';
 import paper2015 from '../src/content/papers/data/pp-2015ji';
+import paper2017 from '../src/content/papers/data/pp-2017ji';
 import paper2018 from '../src/content/papers/data/pp-2018ji';
 import { searchPapers } from '../src/content/search';
 
@@ -38,6 +39,16 @@ const cases = [
     subLinks: [['Q6-1', 'stack'], ['Q9-3', 'bonus'], ['Q10-4', 'blocks']],
   },
   {
+    year: '2017', paper: paper2017, term: null, topic: 'bubsort',
+    tables: 31, code: 43, anchors: 18,
+    sections: ['top', 'solutions', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'book'],
+    subLinks: paper2017.questions.flatMap(q => q.subQuestions.map(sub => {
+      const id = sub.subId.slice('pp-2017ji-'.length);
+      const named: Record<string, string> = { 'Q3-5': 'paging', 'Q9-3': 'arrayblocks', 'Q9-5': 'stackaddr', 'Q9-7': 'hit' };
+      return [id, named[id] ?? id.toLowerCase()];
+    })),
+  },
+  {
     year: '2018', paper: paper2018, term: '2019—2020 学年第 1 学期', topic: 'IA-32 + Linux',
     tables: 26, code: 30, anchors: 24, sections: [
       'answers', 'program', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'choices', 'review',
@@ -46,21 +57,27 @@ const cases = [
   },
 ];
 
-describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic, ...expected }) => {
+describe.each(cases)('$year 级逐题精讲', ({ paper, year, term, topic, ...expected }) => {
   const { paperId } = paper;
   const guide = paper.guide!;
   const source = readFileSync(resolve('public', guide.file), 'utf8');
 
   it('学期、卷别与原题匹配，检索年级和文件名只得到对应的精讲', async () => {
     const papers = await loadAllPapers();
-    expect(paper.title).toContain('A 卷');
-    expect(paper.subtitle).toContain(term);
-    expect(paper.subtitle).toContain(year === '2014' ? '2014 级资料（按文件名）' : '年级 ' + year);
-    expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题' + (['2013', '2014'].includes(year) ? '详解' : '精讲') + '.md');
+    if (term) {
+      expect(paper.title).toContain('A 卷');
+      expect(paper.subtitle).toContain(term);
+      expect(source).toContain(term);
+      expect(guide.filename).toBe(year + '级计算机系统基础A卷逐题' + (['2013', '2014'].includes(year) ? '详解' : '精讲') + '.md');
+    } else {
+      expect(paper.subtitle).toContain('卷别留空');
+      expect(paper.sourceFile).toBe('2017级试题答案.pdf');
+      expect(guide.filename).toBe('2017级计算机系统基础逐题详解.md');
+    }
+    expect(paper.subtitle).toContain(['2014','2017'].includes(year) ? year + ' 级资料（按文件名）' : '年级 ' + year);
     expect(guide.file).toBe('./papers/' + paperId + '-guide.md');
-    expect(source).toContain(term);
     expect(source).toContain(topic);
-    for (const query of [year + ' 级精讲', year + '级A卷', guide.filename]) {
+    for (const query of [year + ' 级精讲', term ? year + '级A卷' : year + '级详解', guide.filename]) {
       const results = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
       expect(results.map(hit => [hit.href, hit.title])).toEqual([[paperGuideHref(paperId), guide.title]]);
     }
@@ -78,7 +95,7 @@ describe.each(cases)('$year 级 A 卷逐题精讲', ({ paper, year, term, topic,
     expect(guide.anchors).toEqual(Object.fromEntries([...main, ...subs]));
     const anchors = Array.from(source.matchAll(/<a id="([\w-]+)"><\/a>/g), m => m[1]);
     expect(anchors).toHaveLength(expected.anchors);
-    for (const anchor of anchors) expect(html.split('id="pg-' + anchor + '"')).toHaveLength(2);
+    for (const anchor of [...anchors, ...Object.values(guide.blockAnchors ?? {})]) expect(html.split('id="pg-' + anchor + '"')).toHaveLength(2);
     for (const link of source.matchAll(/\]\(#([\w-]+)\)/g)) {
       expect(anchors).toContain(link[1]);
       expect(html).toContain('href="' + paperGuideHref(paperId, link[1]) + '"');
@@ -134,6 +151,27 @@ it('2014 级保留两个第 3 问，答案区可到全部小问，独立图表�
   }
   const papers = await loadAllPapers();
   for (const query of ['2014级详解', '2014精讲', 'add 栈帧', 'guess 重定位', 'sum2_matrix']) {
+    const hits = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
+    expect(hits.map(hit => hit.href)).toEqual([paperGuideHref(paperId)]);
+  }
+});
+
+it('2017 级保留原卷卷别和答案顺序，全部小问可定位，额外的程序和简答入口也能回原题', async () => {
+  const { paperId, guide } = paper2017;
+  const source = readFileSync(resolve('public', guide!.file), 'utf8');
+  const html = renderToStaticMarkup(buildGuide(source, paperId, guide!).content);
+  expect(Object.keys(guide!.anchors)).toHaveLength(43);
+  expect(html.match(/class="pg-origin"/g)).toHaveLength(45);
+  const front = html.split('id="pg-solutions"')[0];
+  for (let i = 1; i <= 10; i++) expect(front).toContain('href="' + paperGuideHref(paperId, 'q' + i) + '"');
+  for (const [anchor, q] of [['ans10', 'Q10-2'], ['source', 'Q1']]) {
+    expect(html.split('id="pg-' + anchor + '"')[1].split('</div>')[0]).toContain('href="#/papers/pp-2017ji?q=pp-2017ji-' + q + '"');
+  }
+  for (const [id, text] of [['q3-4','再看块'], ['q5-3','−164'], ['q7-5','bubsort 的装载段'], ['q8-2','指令条数增加'], ['q9-2','2048 B']]) {
+    expect(html.split('id="pg-' + id + '"')[1].split('<div class="pg-heading')[0]).toContain(text);
+  }
+  const papers = await loadAllPapers();
+  for (const query of ['2017级详解', '2017级逐题精讲', 'rec_idx', 'bubsort', '冒泡排序']) {
     const hits = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
     expect(hits.map(hit => hit.href)).toEqual([paperGuideHref(paperId)]);
   }

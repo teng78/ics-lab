@@ -82,6 +82,8 @@
 
 如果同一小问还有单独的图表或推导，可在 `additionalOrigins` 中把补充锚点映射到题号。比如 [2014 级 A 卷](src/content/papers/data/pp-2014ji.ts)的 `stack` 栈帧图可以返回 `pp-2014ji-Q2-3`，从原卷点击该小问仍会打开 `anchors` 中指定的 `q23`。
 
+[2017 级详解](public/papers/pp-2017ji-guide.md)保留了下载原稿。小问没有独立锚点时，可在 [试卷数据](src/content/papers/data/pp-2017ji.ts) 的 `blockAnchors` 中用唯一的 Markdown 块开头匹配该步骤。已有的显式锚点优先。若步骤从段落或代码块开始，用 `anchorLabels` 补充小标题。修改原文时运行题号映射测试，检查每个锚点只出现一次。
+
 ## 3. 加一章章末复习
 
 新建 `src/content/reviews/data/ch<N>.ts`，默认导出 `ChapterReview`，必须包含一个 `cheatsheet` block。自动发现。

@@ -422,6 +422,8 @@ export interface PaperGuide {
   aliases?: string[];
   /** Map the original question or subquestion IDs to anchors in the Markdown. */
   anchors: Record<string, string>;
+  /** Map unique Markdown block prefixes to destinations when the original handout has no subquestion IDs. */
+  blockAnchors?: Record<string, string>;
   /** Optional labels for links to a specific diagram or worked step. */
   anchorLabels?: Record<string, string>;
   /** Additional diagrams or steps can return to a question that already has its own main link. */

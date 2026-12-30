@@ -17,6 +17,7 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
   const sections: GuideSection[] = [];
   const content: ReactNode[] = [];
   let anchors: string[] = [];
+  const blockAnchors = Object.entries(guide.blockAnchors ?? {});
   const blocks = marked.lexer(source);
   if (blocks[0]?.type !== 'heading' || blocks[0].depth !== 1 || blocks[0].text !== guide.title) {
     throw new Error('精讲标题与试卷不符');
@@ -91,6 +92,14 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
     if (/^(?:<a id="[\w-]+"><\/a>\s*)+$/.test(raw)) {
       for (const match of raw.matchAll(/id="([\w-]+)"/g)) anchors.push(match[1]);
       continue;
+    }
+    // Keep the downloadable handout unchanged. Explicit destinations take precedence.
+    if (!anchors.length && blockAnchors.length) {
+      const step = blockAnchors.find(([prefix]) => raw.startsWith(prefix));
+      if (step) {
+        if (block.type === 'heading') anchors.push(step[1]);
+        else addHeading(step[1], 3, guide.anchorLabels?.[step[1]] ?? '解题步骤');
+      }
     }
     if (block.type !== 'heading') {
       // A diagram or answer table may have its own destination without a Markdown heading.

@@ -1,5 +1,11 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-30 2017 级计算机系统基础逐题详解
+
+[2017 级原卷](https://teng78.github.io/ics-lab/#/papers/pp-2017ji)与[逐题详解](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide)已关联。年级取自资料文件名，卷面未填卷别。可搜「2017 级详解」「bubsort」或「rec_idx」。开头集中列出十题答案，随后是[共用程序和逐行汇编](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide?at=source)，末尾附纸书页码。
+
+10 道大题、33 个小问均可双向跳转。[第 18 行地址转换](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide?at=paging)区分取指与读指针，[第九题命中率](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide?at=hit)标注初始缓存假设。随卷参考答案原文保留。阅读器给缺少小问锚点的标题与计算步骤补上站内链接，下载仍是[原始 Markdown](ics-lab/public/papers/pp-2017ji-guide.md)。验证见[测试记录](ics-lab/docs/test-results.md)。
+
 ## 2026-12-30 例题 05 · 逐行查看 Cache
 
 [第 56 次访问](https://teng78.github.io/ics-lab/examples/cache-matrix.html#row64?step=56)可看到 Cache 第 1019 行的 `dest[63][24]` 到 `dest[63][31]`，本次读取格号 3，对应 `dest[63][27]`。三问共用可滚动的 1024 行 × 8 格表格，支持跟随、按行号跳转、点格回放和展开查看完整下标、块号、标记及字节偏移。每个有效行存放一个 32 B 块，行内的 8 格各表示一个 4 B 整数。题面没有给出数值，表格按数组下标标识元素。
