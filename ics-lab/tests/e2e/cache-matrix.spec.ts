@@ -94,8 +94,41 @@ test('按列跨过 127 次读取后命中，检查第 504 行和 128 列反例',
   await expect(page.locator('#stats b')).toHaveText(['12288','10752','1536','512','12.5%','12.5%']);
 });
 
-test('Cache 逐行列出 1024 × 8 个 int，点单元回放，点行号查记录', async ({ page }) => {
+test('首屏全景可查第 1019 行，切换 8192 个 int 时不用展开表格', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(lesson + '#row64?step=56');
+  const map = page.locator('#map');
+  type Grid = { left: number; top: number; dx: number; dy: number; cols: number; rows: number };
+  const geometry = () => map.evaluate(el => (el as HTMLCanvasElement & { geom: Grid }).geom);
+  await expect(map).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#cacheRows [data-line]')).toHaveCount(0);
+  await expect(page.locator('#cacheScroll')).toBeHidden();
+  const grid = await geometry();
+  expect(grid).toMatchObject({ cols: 64, rows: 16 });
+  const position = {
+    x: grid.left + (1019 % grid.cols + 0.5) * grid.dx,
+    y: grid.top + (Math.floor(1019 / grid.cols) + 0.5) * grid.dy,
+  };
+  await map.hover({ position });
+  await expect(page.locator('#tip')).toBeVisible();
+  await expect(page.locator('#tip')).toContainText('行 1019');
+  await map.click({ position });
+  await expect(page.locator('#history')).toContainText('dest[63][24…31]');
+  await page.locator('#close').click();
+  await page.locator('#granularity').click();
+  await expect.poll(geometry).toMatchObject({ cols: 16, rows: 64 });
+  await expect(map).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#cacheScroll')).toBeHidden();
+  await expect(page.locator('#detail .cells button')).toHaveCount(8);
+  await page.locator('#detail .cells button').first().click();
+  await expect(page.locator('#counter')).toContainText('50 /');
+  await expect(page.locator('#detail .read')).toHaveText('24');
+});
+
+test('展开后逐行列出 1024 × 8 个 int，点单元回放，点行号查记录', async ({ page }) => {
+  await page.goto(lesson + '#row64?step=56');
+  await page.locator('#expand').click();
+  await expect(page.locator('#wideCache')).toBeVisible();
   const rows = page.locator('#cacheRows [data-line]');
   await expect(rows).toHaveCount(1024);
   expect(await rows.evaluateAll(items => items.every((row, index) =>
@@ -106,8 +139,6 @@ test('Cache 逐行列出 1024 × 8 个 int，点单元回放，点行号查记�
   const row = page.locator('#cacheRows [data-line="1019"]');
   await expect(row.locator('[data-slot="3"].read')).toBeInViewport();
   await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[27\]/);
-  await page.locator('#expand').click();
-  await expect(page.locator('#wideCache')).toBeVisible();
   await expect(page.locator('#wideState')).toContainText('行 1019，格 3');
   await page.locator('#wideNext').click();
   await expect(page.locator('#wideState')).toContainText('src[0][28]');
@@ -117,31 +148,36 @@ test('Cache 逐行列出 1024 × 8 个 int，点单元回放，点行号查记�
   await expect(page.locator('#cacheRows [data-line="0"] .line-index')).toBeInViewport();
   await page.locator('#followNow').click();
   await expect(row.locator('.read')).toBeInViewport();
-  await page.locator('#collapse').click();
   await row.locator('[data-slot="0"]').click();
-  await expect(page.locator('#counter')).toContainText('50 /');
-  await expect(page.locator('#detail .read')).toHaveText('24');
+  await expect(page.locator('#wideState')).toContainText('dest[63][24]');
   await row.locator('.line-index').click();
   await expect(page.locator('#history')).toContainText('dest[63][24…31]');
   await page.locator('#close').click();
   await page.locator('#cacheScroll').evaluate(el => { el.scrollTop = el.scrollHeight; });
   await expect(page.locator('#cacheRows [data-line="1023"] [data-slot="7"]')).toBeInViewport();
+  await page.locator('#collapse').click();
+  await expect(page.locator('#cacheScroll')).toBeHidden();
+  await expect(page.locator('#counter')).toContainText('50 /');
+  await expect(page.locator('#detail .read')).toHaveText('24');
 });
 
 test('按列读取自动跟随到第 504 行，首次替换可前后还原整个块', async ({ page }) => {
   await page.goto(lesson + '#column96?step=129');
+  await page.locator('#expand').click();
   const first = page.locator('#cacheRows [data-line="0"] [data-slot="1"].read');
   await expect(first).toBeInViewport();
   await expect(first).toHaveAttribute('title', /src\[0\]\[1\]/);
+  await page.locator('#collapse').click();
   await frame(page, 4098).click();
+  await page.locator('#expand').click();
   const row = page.locator('#cacheRows [data-line="504"]');
   await expect(row.locator('[data-slot="0"].read')).toBeInViewport();
   await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[32\]/);
   await expect(row.locator('[data-slot="7"]')).toHaveAttribute('title', /dest\[63\]\[39\]/);
-  await page.locator('#prev').click();
+  await page.locator('#widePrev').click();
   await expect(row.locator('[data-slot="0"]')).toHaveAttribute('title', /src\[42\]\[0\]/);
   await expect(row.locator('[data-slot="7"]')).toHaveAttribute('title', /src\[42\]\[7\]/);
-  await page.locator('#next').click();
+  await page.locator('#wideNext').click();
   await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[32\]/);
   await expect(page.locator('#cacheRows .read')).toHaveCount(1);
 });

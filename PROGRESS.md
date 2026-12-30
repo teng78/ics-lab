@@ -1,5 +1,9 @@
 # PROGRESS.md · ICS Lab 跨会话账本
 
+## 2026-12-30 例题 05 · 整屏显示 Cache
+
+[例题 05 第 56 次访问](https://teng78.github.io/ics-lab/examples/cache-matrix.html#row64?step=56)默认用 16 排、每排 64 格显示全部 1024 个 Cache 行。黑框标出第 1019 行，下方单独放大 8 个 int 并选中 `dest[63][27]`。选「看 8192 格」可以在同一画布查看全部整数的位置。悬停显示行号和下标，点行可查记录，点整数可回放。只有点击「展开明细」才生成逐行表格。
+
 ## 2026-12-30 2017 级计算机系统基础逐题详解
 
 [2017 级原卷](https://teng78.github.io/ics-lab/#/papers/pp-2017ji)与[逐题详解](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide)已关联。年级取自资料文件名，卷面未填卷别。可搜「2017 级详解」「bubsort」或「rec_idx」。开头集中列出十题答案，随后是[共用程序和逐行汇编](https://teng78.github.io/ics-lab/#/papers/pp-2017ji/guide?at=source)，末尾附纸书页码。
