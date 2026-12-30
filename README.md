@@ -8,11 +8,14 @@
 
 在[矩阵与 Cache 实验](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=128)里，两个矩阵按行存放，程序按列读取。每个块装 8 个整数。第 1 次读 `src[0][0]` 时，旁边的 `src[0][1]` 也随块 0 进入了 Cache 第 0 行。隔了 127 次读取，它还在吗？
 
+<picture>
+  <source media="(max-width: 640px)" srcset=".github/cache-line-0-mobile.png">
+  <img src=".github/cache-line-0.png" alt="第 129 次读取的对照实验。96 列时命中块 0，128 列时需换出块 1024、重新装入块 0。">
+</picture>
+
 1. 打开链接时刚好读完第 0 列。点「下一步」，看放大行和统计栏。第 129 次读取第 0 行的第二个整数（界面标为「格 1」），这是第一次命中。
 2. 向下找到「只看第 0 行」，点「第 128 次」。两边都在读 `dest[0][0]`。96 列时，块 768 进入第 768 行。改成 128 列，块 1024 进入第 0 行，换出了块 0。
 3. 先猜哪边需要重新装入块 0，再点「第 129 次」核对。96 列时累计缺失仍为 128 次，128 列时增加到了 129 次。
-
-![第 129 次读取的对照实验。96 列时命中块 0，128 列时需换出块 1024、重新装入块 0。](.github/cache-line-0.png)
 
 **换个块号验算**　这个直接映射 Cache 有 1024 行，行号等于块号除以 1024 的余数。块 1528 会替换哪一行？算完再打开[第一次替换](https://teng78.github.io/ics-lab/examples/cache-matrix.html#column96?step=4098)，对照第 504 行的旧块和新块。映射规则见 [6.4.2 Cache 映射方式](https://teng78.github.io/ics-lab/#/unit/u-6-4-2)。
 
