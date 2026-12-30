@@ -16,7 +16,7 @@ test('第五张卡能打开原卷、各问、详解，下载后离线可重放',
   await expect(page.locator('#counter')).toHaveText('第 129 / 12288 次');
   await page.locator('#openProblem').click();
   await expect(page.locator('dialog pre')).toHaveCount(2);
-  await expect(page.locator('dialog')).toContainText('sum2_matrix');
+  await expect(page.getByRole('dialog')).toContainText('sum2_matrix');
   await page.keyboard.press('Escape');
   await page.locator('#reading').click();
   await expect(page).toHaveURL(/guide\?at=q53$/);
@@ -94,6 +94,58 @@ test('按列跨过 127 次读取后命中，检查第 504 行和 128 列反例',
   await expect(page.locator('#stats b')).toHaveText(['12288','10752','1536','512','12.5%','12.5%']);
 });
 
+test('Cache 逐行列出 1024 × 8 个 int，点单元回放，点行号查记录', async ({ page }) => {
+  await page.goto(lesson + '#row64?step=56');
+  const rows = page.locator('#cacheRows [data-line]');
+  await expect(rows).toHaveCount(1024);
+  expect(await rows.evaluateAll(items => items.every((row, index) =>
+    row.getAttribute('data-line') === String(index) &&
+    Array.from(row.querySelectorAll('[data-slot]'), cell => cell.getAttribute('data-slot')).join() === '0,1,2,3,4,5,6,7'
+  ))).toBe(true);
+
+  const row = page.locator('#cacheRows [data-line="1019"]');
+  await expect(row.locator('[data-slot="3"].read')).toBeInViewport();
+  await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[27\]/);
+  await page.locator('#expand').click();
+  await expect(page.locator('#wideCache')).toBeVisible();
+  await expect(page.locator('#wideState')).toContainText('行 1019，格 3');
+  await page.locator('#wideNext').click();
+  await expect(page.locator('#wideState')).toContainText('src[0][28]');
+  await page.locator('#widePrev').click();
+  await page.fill('#seekLine', '0');
+  await page.locator('#seek').click();
+  await expect(page.locator('#cacheRows [data-line="0"] .line-index')).toBeInViewport();
+  await page.locator('#followNow').click();
+  await expect(row.locator('.read')).toBeInViewport();
+  await page.locator('#collapse').click();
+  await row.locator('[data-slot="0"]').click();
+  await expect(page.locator('#counter')).toContainText('50 /');
+  await expect(page.locator('#detail .read')).toHaveText('24');
+  await row.locator('.line-index').click();
+  await expect(page.locator('#history')).toContainText('dest[63][24…31]');
+  await page.locator('#close').click();
+  await page.locator('#cacheScroll').evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await expect(page.locator('#cacheRows [data-line="1023"] [data-slot="7"]')).toBeInViewport();
+});
+
+test('按列读取自动跟随到第 504 行，首次替换可前后还原整个块', async ({ page }) => {
+  await page.goto(lesson + '#column96?step=129');
+  const first = page.locator('#cacheRows [data-line="0"] [data-slot="1"].read');
+  await expect(first).toBeInViewport();
+  await expect(first).toHaveAttribute('title', /src\[0\]\[1\]/);
+  await frame(page, 4098).click();
+  const row = page.locator('#cacheRows [data-line="504"]');
+  await expect(row.locator('[data-slot="0"].read')).toBeInViewport();
+  await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[32\]/);
+  await expect(row.locator('[data-slot="7"]')).toHaveAttribute('title', /dest\[63\]\[39\]/);
+  await page.locator('#prev').click();
+  await expect(row.locator('[data-slot="0"]')).toHaveAttribute('title', /src\[42\]\[0\]/);
+  await expect(row.locator('[data-slot="7"]')).toHaveAttribute('title', /src\[42\]\[7\]/);
+  await page.locator('#next').click();
+  await expect(row.locator('.read')).toHaveAttribute('title', /dest\[63\]\[32\]/);
+  await expect(page.locator('#cacheRows .read')).toHaveCount(1);
+});
+
 test('可定位倒序矩阵、查行、回放空 Cache 和按步骤分享', async ({ page }) => {
   await page.goto(lesson);
   await page.locator('#locate').click();
@@ -104,7 +156,7 @@ test('可定位倒序矩阵、查行、回放空 Cache 和按步骤分享', asyn
   await expect(page).toHaveURL(/column96\?step=4098$/);
   await expect(page.locator('#detail')).toContainText('行 504');
   await page.locator('#rules').click();
-  await expect(page.locator('dialog')).toContainText('48896');
+  await expect(page.getByRole('dialog')).toContainText('48896');
   await page.locator('#close').click();
   await page.locator('#reset').click();
   await expect(page.locator('#occupy')).toHaveText('已占 0 / 1024');

@@ -101,7 +101,42 @@ canvas{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
 .legend i,.dot{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--empty)}
 i.src{background:var(--src)}i.dest{background:var(--dest)}
 i.current{border:2px solid var(--ring);background:transparent}
-#map{height:167px}
+.cache-controls{display:flex;gap:5px}
+.legend label{display:inline-flex;gap:3px;align-items:center;cursor:pointer;margin-left:auto}
+.legend input{margin:0}
+#cacheScroll{--rh:26px;height:calc(7 * var(--rh) + 2px);overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--sub) var(--pale);border:1px solid var(--line);border-radius:8px;background:var(--white)}
+.cache-grid{display:grid;grid-template-columns:39px 67px repeat(8,minmax(0,1fr));gap:2px;align-items:center;height:var(--rh);padding:0 3px;text-align:center;font:12px var(--mono)}
+.cache-header{position:sticky;top:0;z-index:1;background:var(--pale);border-bottom:1px solid var(--line);color:var(--sub);font:600 12px system-ui}
+.cache-grid .extra-col{display:none}
+.cache-row{contain:layout paint style;content-visibility:auto;contain-intrinsic-height:var(--rh)}
+.cache-row button{height:calc(var(--rh) - 3px);padding:0;min-width:0;line-height:1;font:inherit;border-radius:4px;border:0;opacity:1}
+.cache-row .line-index{color:var(--sub);text-decoration:underline dotted;text-underline-offset:3px;background:transparent}
+.cache-row .source{font-weight:600}
+.cache-row.empty{color:var(--sub)}
+.cache-int{background:var(--empty);color:var(--sub)}
+.cache-row.s .cache-int{background:var(--sky);color:var(--blue)}
+.cache-row.d .cache-int{background:var(--sand);color:var(--orange)}
+.cache-row.current{background:var(--sky)}
+.cache-row.current.d{background:var(--sand)}
+.cache-row.current .line-index{color:var(--ink);font-weight:bold}
+.cache-row .cache-int.read{color:white;background:var(--btn);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--ring)}
+.cache-row.d .cache-int.read{background:#ac4c00}
+.cache-row button:enabled:hover,.cache-row button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+#wideCache{width:min(1320px,97vw);max-width:97vw;max-height:96vh;padding:20px}
+#wideCache .tools{margin:12px 0;flex-wrap:wrap;gap:7px}
+#wideCache input{width:85px;padding:6px 9px}
+#wideCache #cacheScroll{--rh:37px;height:clamp(160px,calc(93vh - 195px),900px);height:calc(round(down,clamp(160px,93vh - 195px,900px),var(--rh)) + 2px)}
+#wideCache .cache-grid{grid-template-columns:52px 55px 48px repeat(8,minmax(0,1fr));min-width:1000px;gap:4px;font-size:clamp(12px,1.03vw,15px)}
+#wideCache .extra-col{display:block}
+#wideCache .source{display:none}
+#wideCache .cache-int:enabled::before{content:attr(data-prefix) '['}
+#wideCache .cache-int:enabled::after{content:']'}
+#wideCache .cache-int{display:block;white-space:nowrap}
+#wideCache .cache-header{font-size:13px}
+#wideCache .cache-header .cache-byte{display:block;font:11px var(--mono)}
+.cache-byte{display:none}
+#wideState{font-size:14px;margin-top:8px}
+@media(max-width:1130px){.cache-grid{grid-template-columns:34px 62px repeat(8,minmax(0,1fr));font-size:11px}.cache-controls{gap:0}.panel .cache-controls .plain{font-size:12px;padding-inline:4px}}
 .cache-line{margin:11px 0 6px;font-size:13px}
 .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
 .cells>*{padding:0;min-width:0;font:600 14px/2.1 var(--mono);text-align:center;background:var(--pale);color:var(--sub);border-radius:5px;border:1px solid var(--line)}
@@ -179,7 +214,7 @@ dialog input{border:1px solid var(--line);border-radius:7px;background:var(--pal
 @media screen and (min-width:971px) and (max-height:820px){
 header .wrap{min-height:50px}.title{padding:11px 0 6px}.title h1{font-size:26px}.eyebrow{margin:0}.tab{padding-block:6px}
 .prompt{margin-bottom:10px}.toolbar{padding-block:8px}.keyframes{padding-block:7px}.panel{padding-block:11px}
-.loops{margin:6px 0 10px;padding-block:7px}.matrix canvas{height:114px}#map{height:142px}
+.loops{margin:6px 0 10px;padding-block:7px}.matrix canvas{height:114px}#cacheScroll{--rh:23px}
 .calc{padding-block:5px}.calcname{margin-top:6px}.bits{margin:6px 0}.bits>div{padding:3px}.caption{margin-top:6px}
 .stats{padding:9px 0}.stat b{font-size:20px}.cache-line{margin-top:7px}
 }
@@ -268,9 +303,14 @@ header,.tabs,.toolbar,.keyframes,footer,.net,dialog,.no-print,.chips,#tip,#toast
         <div id="address"></div>
       </div>
       <div class="panel">
-        <div class="between"><h3><span class="num">3</span>Cache 实际排布</h3><button class="plain" id="query">查任意行</button></div>
-        <div class="legend"><span><i class="src"></i>src</span><span><i class="dest"></i>dest</span><span><i></i>空行</span><span><i class="current"></i>本次</span><span id="occupy"></span></div>
-        <canvas id="map" aria-label="1024 行的直接映射 Cache，每格代表一行，可通过查任意行查看内容"></canvas>
+        <div class="between"><h3><span class="num">3</span>Cache 实际排布</h3><div class="cache-controls"><button class="plain" id="query">查任意行</button><button class="plain" id="expand">展开表格 ↗</button></div></div>
+        <div class="legend"><span><i class="src"></i>src</span><span><i class="dest"></i>dest</span><span><i></i>空行</span><span id="occupy"></span><label><input type="checkbox" checked id="follow">跟随访问</label></div>
+        <div id="cacheHome">
+          <div id="cacheScroll" tabindex="0" role="region" aria-label="Cache 1024 行，每行 8 个 int。上下滚动查看，点行号查看历史">
+            <div class="cache-grid cache-header"></div>
+            <div id="cacheRows"></div>
+          </div>
+        </div>
         <div id="detail"></div>
       </div>
     </div>
@@ -324,6 +364,16 @@ header,.tabs,.toolbar,.keyframes,footer,.net,dialog,.no-print,.chips,#tip,#toast
 <dialog aria-labelledby="modalTitle">
   <div class="between"><h2 id="modalTitle"></h2><button aria-label="关闭" id="close"><svg><use href="#closeIcon"/></svg></button></div>
   <div id="modalBody"></div>
+</dialog>
+<dialog id="wideCache" aria-labelledby="wideTitle">
+  <div class="between"><h2 id="wideTitle">Cache 明细 · 1024 行 × 8 个 int</h2><button id="collapse" aria-label="收起表格"><svg><use href="#closeIcon"/></svg></button></div>
+  <div class="between tools">
+    <div class="flex"><label>行号 <input type="number" min="0" max="1023" required id="seekLine" value="0"></label><button id="seek">跳转</button><button id="followNow">回到当前行</button></div>
+    <div class="actions"><button id="widePrev">上一步</button><button class="primary" id="wideNext">下一步</button></div>
+  </div>
+  <div id="wideBody"></div>
+  <div id="wideState"></div>
+  <small>每行存一个 32 B 块，每格为 4 B。表头标出格号和字节偏移。点元素重放读取，点行号查看装入和替换记录。</small>
 </dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script id="cache-core">
@@ -471,24 +521,109 @@ function paintMatrix(el,dest,e){
     ctx.fillText(v,Math.min(w-7,left+dx*(v+.5)),7);
   }
 }
-function paintCache(){
-  const el=$('#map'),{ctx,w,h}=canvas(el);
-  const left=32,top=15,cols=64,rows=16,dx=(w-left-5)/cols,dy=(h-top-4)/rows;
-  el.geom={left,top,dx,dy,cols,rows};
-  ctx.fillStyle=colors.sub;ctx.textAlign='center';
-  for(let i=0;i<64;i+=8)ctx.fillText('+'+i,left+(i+.5)*dx,6);
-  ctx.textAlign='right';
-  for(let y=0;y<rows;y+=2)ctx.fillText(y*cols,left-9,top+(y+.5)*dy);
-  for(let line=0;line<1024;line++){
-    const b=slots[line],x=line%cols,y=line>>6;
-    ctx.fillStyle=b===-1?colors.empty:(b*8>=run.size?colors.dest:colors.src);
-    ctx.fillRect(left+dx*x,top+dy*y,dx-1,dy-1.2);
-  }
-  if(!step)return;
-  const {line}=run.events[step],x=left+dx*(line%64),y=top+dy*(line>>6);
-  ctx.strokeStyle=colors.white;ctx.lineWidth=4;ctx.strokeRect(x-1.5,y-1.5,dx+2,dy+2);
-  ctx.strokeStyle=colors.ring;ctx.lineWidth=2;ctx.strokeRect(x-1.5,y-1.5,dx+2,dy+2);
+const cacheScroll=$('#cacheScroll'),cacheRows=$('#cacheRows'),wide=$('#wideCache');
+const cacheHeader=$('.cache-header'),follow=$('#follow');
+let activeCell,paintedRun,paintedSlots;
+function buildCache(){
+  // Keep all 1024 rows in order. Only rewrite the eight cells when the resident block changes.
+  cacheHeader.innerHTML='<span>行号</span><span class="source">矩阵行</span><span class="extra-col">块号</span><span class="extra-col">标记</span>'+
+    Array.from({length:8},(_,k)=>`<span title="格 ${k}，偏移 ${4*k} B">${k}<small class="cache-byte">+${4*k} B</small></span>`).join('');
+  const empty=Array.from({length:8},(_,k)=>`<button type="button" tabindex="-1" disabled class="cache-int" data-slot="${k}">·</button>`).join('');
+  cacheRows.innerHTML=Array.from({length:MatrixCache.count},(_,line)=>`<div class="cache-grid cache-row empty" data-line="${line}">
+    <button class="line-index" tabindex="-1" aria-label="查第 ${line} 行" title="查看第 ${line} 行的记录">${line}</button>
+    <span class="source">—</span><span class="extra-col">—</span><span class="extra-col">—</span>${empty}</div>`).join('');
+  paintedSlots=new Int32Array(MatrixCache.count).fill(-1);
 }
+function paintLine(line,block){
+  const row=cacheRows.children[line],x=block<0?null:decode(run,block);
+  const prefix=x?(x.dest?'dest':'src')+'['+x.row+']':'—';
+  row.className='cache-grid cache-row '+(x?(x.dest?'d':'s'):'empty');
+  const [,source,number,tag,...buttons]=row.children;
+  source.textContent=prefix;
+  number.textContent=x?block:'—';
+  tag.textContent=x?x.tag:'—';
+  for(let k=0;k<8;k++){
+    const cell=buttons[k];
+    cell.disabled=!x;
+    if(!x){
+      cell.textContent='·';cell.title='';
+      delete cell.dataset.prefix;delete cell.dataset.go;
+      cell.removeAttribute('aria-label');
+      continue;
+    }
+    const j=x.col+k,n=locate(run,x.dest?run.rows-1-x.row:x.row,j,x.dest),e=run.events[n];
+    cell.textContent=j;
+    cell.dataset.prefix=prefix;
+    cell.dataset.go=n;
+    cell.title=element(e)+' · 地址 '+e.address+' B · 块 '+block+' · 行 '+line+' · 格 '+k+'（+'+e.offset+' B） · 第 '+n+' 次'+(e.hit?'命中':'缺失');
+    cell.setAttribute('aria-label',cell.title);
+  }
+}
+function focusLine(line,center=false){
+  const rh=cacheHeader.offsetHeight,top=line*rh,visible=cacheScroll.clientHeight-rh;
+  const y=cacheScroll.scrollTop;
+  if(center||top<y||top+rh>y+visible)cacheScroll.scrollTop=Math.max(0,top-rh*Math.floor(visible/(2*rh)));
+  if(wide.open&&activeCell&&activeCell.parentNode===cacheRows.children[line]){
+    const left=activeCell.offsetLeft,right=left+activeCell.offsetWidth;
+    if(left<cacheScroll.scrollLeft||right>cacheScroll.scrollLeft+cacheScroll.clientWidth)
+      cacheScroll.scrollLeft=Math.max(0,left-cacheScroll.clientWidth/2);
+  }
+}
+function paintCache(){
+  if(activeCell){
+    activeCell.classList.remove('read');
+    activeCell.parentElement.classList.remove('current');
+    activeCell.tabIndex=-1;
+    activeCell=null;
+  }
+  for(let line=0;line<slots.length;line++){
+    if(slots[line]!==paintedSlots[line]||(paintedRun!==run&&slots[line]>=0))paintLine(line,slots[line]);
+  }
+  paintedSlots=slots;paintedRun=run;
+  const e=run.events[step];
+  if(e){
+    const row=cacheRows.children[e.line];
+    activeCell=row.querySelector('[data-slot="'+e.offset/4+'"]');
+    row.classList.add('current');activeCell.classList.add('read');activeCell.tabIndex=0;
+  }
+  if(follow.checked||wide.open||!step)focusLine(e?.line??0);
+  if(wide.open)wideStatus();
+}
+function wideStatus(){
+  const e=run.events[step];
+  $('#widePrev').disabled=!step;$('#wideNext').disabled=step===run.total;
+  $('#wideState').innerHTML=e?`<b>第 ${step} 次　${element(e)}</b>　→　块 ${e.block}　→　行 ${e.line}，格 ${e.offset/4}　${badge(e)}　累计缺失 ${e.misses} 次`:'初始 Cache 为空，所有行均无效。';
+}
+$('#expand').onclick=()=>{
+  stop();
+  const line=run.events[step]?.line??0;
+  $('#wideBody').append(cacheScroll);
+  $('#seekLine').value=line;
+  wide.showModal();wideStatus();focusLine(line,true);
+};
+$('#collapse').onclick=()=>wide.close();
+wide.onclose=()=>{
+  $('#cacheHome').append(cacheScroll);
+  cacheScroll.scrollLeft=0;
+  focusLine(run.events[step]?.line??0,true);
+};
+$('#widePrev').onclick=()=>jump(step-1);
+$('#wideNext').onclick=()=>jump(step+1);
+$('#seek').onclick=()=>{
+  const input=$('#seekLine');
+  if(!input.reportValidity())return;
+  const line=Number(input.value);
+  focusLine(line,true);
+  cacheScroll.scrollLeft=0;
+  cacheRows.children[line].querySelector('.line-index').focus({preventScroll:true});
+};
+$('#seekLine').onkeydown=ev=>{if(ev.key==='Enter')$('#seek').click();};
+$('#followNow').onclick=()=>focusLine(run.events[step]?.line??0,true);
+follow.onchange=()=>{if(follow.checked)focusLine(run.events[step]?.line??0,true);};
+cacheRows.onclick=ev=>{
+  const index=ev.target.closest('.line-index');
+  if(index)query(Number(index.parentElement.dataset.line));
+};
 function draw(){
   const e=run.events[step||1];
   paintMatrix($('#src'),false,e);
@@ -546,8 +681,8 @@ function render(){
   $('#occupy').textContent='已占 '+(step?e.occupied:0)+' / 1024';
   $('#detail').innerHTML=step?`<div class="between cache-line"><b>行 ${e.line}　←　块 ${e.block}</b><span>${e.dest?'dest':'src'} 第 ${e.row} 行</span></div>
     ${cells(run,e.block,e.offset,true)}
-    <div class="caption">上图每格一行，横排 64 格。点下方列号可重放读取。偏移 ${e.offset} B ÷ 4 = 单元 ${e.offset/4}（从 0 起）。</div>`:
-    '<div class="cache-line">行 0　·　有效位 0</div>'+cells(run,-1)+'<div class="caption">上图每格代表一个 Cache 行，一行可存 8 个整数。点格子可以查看映射。</div>';
+    <div class="caption">上下滚动查看 1024 行，每行 8 个 int。点格子重放读取。第 ${e.offset/4} 格（+${e.offset} B）是 <b class="mono">${element(e)}</b>。</div>`:
+    '<div class="cache-line">行 0　·　有效位 0</div>'+cells(run,-1)+'<div class="caption">共 1024 行，每行 8 个 int。表头是格号，空格还没有装入数据。点行号查看整行的装入记录。</div>';
   draw();
   const m=step?e.misses:0;
   $('#stats').innerHTML=[['已读 / 次',step],['命中 / 次',step-m,'yes'],['缺失 / 次',m,'no'],['其中替换 / 次',step?e.replaces:0],['当前缺失率',pct(m,step)],['全程缺失率',pct(run.last.misses,total),'gold']].map(([label,value,cls],k)=>
@@ -797,10 +932,6 @@ function hitTest(el,ev){
   const rect=el.getBoundingClientRect();
   const x=Math.floor((ev.clientX-rect.left-left)/dx),y=Math.floor((ev.clientY-rect.top-top)/dy);
   if(x<0||y<0||x>=cols||y>=rows)return;
-  if(el.id==='map'){
-    const l=y*64+x,b=slots[l];
-    return {text:'行 '+l+' · '+(b===-1?'空行':'块 '+b+' · '+group(run,b)),go:()=>query(l)};
-  }
   const d=el.id==='dest',n=locate(run,d?run.rows-1-y:y,x,d),e=run.events[n];
   return {text:element(e)+' · #'+n+' · 行 '+e.line+' · '+(e.hit?'命中':'缺失'),go:()=>jump(n)};
 }
@@ -827,7 +958,7 @@ document.addEventListener('click',e=>{
   if(top!==undefined)window.scrollTo(0,0);
   if(go!==undefined){
     if(modal.open)modal.close();
-    jump(+go,!b.closest('#frames,#detail'));
+    jump(+go,!wide.open&&!b.closest('#frames,#detail,#cacheRows'));
   }
 });
 $('#play').onclick=start;
@@ -875,7 +1006,7 @@ for(const r of exams){
   r.finalMiss=r.events.findLast(e=>e&&!e.hit).n;
   r.finalReplace=r.events.findLast(e=>e?.replace)?.n||0;
 }
-palette();summary();fromLink();
+palette();buildCache();summary();fromLink();
 </script>
 </body>
 </html>
