@@ -31,7 +31,8 @@
 .pg-body > p:first-child { text-indent:0; color:var(--fg-soft); font-size:15px }
 .pg-heading { display:flex; position:relative; gap:10px; align-items:baseline; margin:28px 0 12px }
 .pg-heading--2 { margin-top:38px; padding-bottom:9px; border-bottom:1px solid var(--border) }
-.pg-heading :is(h2,h3) { margin:0; padding:0; border:none; line-height:1.55 }
+.pg-heading--4 { margin:20px 0 8px }
+.pg-heading :is(h2,h3,h4) { margin:0; padding:0; border:none; line-height:1.55 }
 .pg-origin { margin-left:auto; flex:none; font-size:14px; white-space:nowrap }
 .pg-heading:has(.pg-example) { flex-wrap:wrap }
 .pg-alias { position:absolute; top:0; scroll-margin-top:calc(var(--bar) + 18px) }

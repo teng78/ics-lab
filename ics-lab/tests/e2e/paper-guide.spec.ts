@@ -6,6 +6,7 @@ const paper = '#/papers/pp-2018ji';
 const guide = paper + '/guide';
 
 function titleFor(year: string) {
+  if (year === '2021') return '2021 年计算机系统基础期末 A 卷逐题详解';
   if (year === '2017') return '2017 级计算机系统基础逐题详解';
   return year + ' 级计算机系统基础 A 卷逐题' + (['2013', '2014'].includes(year) ? '详解' : '精讲');
 }
@@ -15,8 +16,12 @@ async function verifyDownload(page: Page, year: string) {
     page.waitForEvent('download'), page.getByRole('link', { name: '下载 MD · ' + year }).click(),
   ]);
   expect(download.suggestedFilename()).toBe(titleFor(year).replaceAll(' ', '') + '.md');
-  const original = await readFile(resolve('public/papers/pp-' + year + 'ji-guide.md'));
+  const original = await readFile(resolve('public/papers/' + paperIdFor(year) + '-guide.md'));
   expect((await readFile(await download.path())).equals(original)).toBe(true);
+}
+
+function paperIdFor(year: string) {
+  return 'pp-' + year + (year === '2021' ? '' : 'ji');
 }
 
 async function headingInView(page: Page, id: string) {
@@ -30,12 +35,14 @@ async function headingInView(page: Page, id: string) {
 for (const { year, tables } of [
   { year: '2013', tables: 24 }, { year: '2014', tables: 44 },
   { year: '2015', tables: 24 }, { year: '2017', tables: 31 }, { year: '2018', tables: 26 },
+  { year: '2021', tables: 31 },
 ]) {
-  test(year + ' 级原卷、列表和精讲均能下载同一份 Markdown', async ({ page }) => {
-    const href = '#/papers/pp-' + year + 'ji';
+  test(year + ' 原卷、列表和精讲均能下载同一份 Markdown', async ({ page }) => {
+    const href = '#/papers/' + paperIdFor(year);
     await page.goto('/#/papers');
     const row = page.locator('.papers__list tr').filter({ has: page.locator('a[href="' + href + '"]') });
-    await expect(row).toContainText(['2014', '2017'].includes(year) ? year + ' 级资料（按文件名）' : '年级 ' + year);
+    const label = ['2014', '2017'].includes(year) ? year + ' 级资料（按文件名）' : '年级 ' + year;
+    await expect(row).toContainText(year === '2021' ? '2021 年 12 月' : label);
     await expect(row.locator('.pg-read')).toHaveAttribute('href', href + '/guide');
     await expect(row.locator('.pg-download')).toHaveAttribute('download', titleFor(year).replaceAll(' ', '') + '.md');
     await verifyDownload(page, year);
@@ -189,6 +196,24 @@ test('手机从搜索进入 2017 级答案汇总，跳转到命中率推演并�
   await headingInView(page, 'pg-hit');
   await page.locator('#pg-hit .pg-origin').click();
   await headingInView(page, 'pp-2017ji-Q9-7');
+});
+
+test('2021 期末从答案速查跳到第四题，按小问往返原题和详解', async ({ page }) => {
+  await page.goto('/#/search?scope=papers&q=' + encodeURIComponent('2021期末答案'));
+  await page.locator('.search__hits a[href="#/papers/pp-2021/guide"]').click();
+  await expect(page.locator('#pg-top')).toHaveText('全卷直接答案');
+  await page.locator('.pg-heading a[href$="?at=q4"]').click();
+  await headingInView(page, 'pg-q4');
+  await page.locator('#pg-q4-2 .pg-origin').click();
+  await headingInView(page, 'pp-2021-Q4-2');
+  await expect(page.locator('.paper__question > h3 .pg-jump')).toHaveCount(8);
+  await expect(page.locator('.paper__sub > h4 .pg-jump')).toHaveCount(23);
+  await page.locator('#pp-2021-Q6-4 .pg-jump').click();
+  await headingInView(page, 'pg-lru');
+  await page.reload();
+  await headingInView(page, 'pg-lru');
+  await page.locator('#pg-lru .pg-origin').click();
+  await headingInView(page, 'pp-2021-Q6-4');
 });
 
 test('大题、选择小题和同一标题下的两个链接均能跳转，刷新后仍定位到当前题', async ({ page }) => {

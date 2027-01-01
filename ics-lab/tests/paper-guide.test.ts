@@ -9,6 +9,7 @@ import paper2014 from '../src/content/papers/data/pp-2014ji';
 import paper2015 from '../src/content/papers/data/pp-2015ji';
 import paper2017 from '../src/content/papers/data/pp-2017ji';
 import paper2018 from '../src/content/papers/data/pp-2018ji';
+import paper2021 from '../src/content/papers/data/pp-2021';
 import { searchPapers } from '../src/content/search';
 
 const cases = [
@@ -55,16 +56,34 @@ const cases = [
     ],
     subLinks: paper2018.questions[9].subQuestions.map((_, i) => ['Q10-' + (i + 1), 'm' + (i + 1)]),
   },
+  {
+    year: '2021', paper: paper2021, term: '2021—2022 学年第 1 学期', topic: 'getbyte',
+    tables: 31, code: 42, anchors: 16,
+    sections: ['top', 'solutions', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'asm'],
+    subLinks: paper2021.questions.flatMap(q => q.subQuestions.map(sub => {
+      const id = sub.subId.slice('pp-2021-'.length);
+      const named: Record<string, string> = {
+        'Q1-1': 'a1', 'Q5-1': 'a5', 'Q6-2': 'crosspage', 'Q6-3': 'cachebits',
+        'Q6-4': 'lru', 'Q6-5': 'translation', 'Q7-1': 'a7',
+      };
+      return [id, named[id] ?? id.toLowerCase()];
+    })),
+  },
 ];
 
-describe.each(cases)('$year 级逐题精讲', ({ paper, year, term, topic, ...expected }) => {
+describe.each(cases)('$year 逐题精讲', ({ paper, year, term, topic, ...expected }) => {
   const { paperId } = paper;
   const guide = paper.guide!;
   const source = readFileSync(resolve('public', guide.file), 'utf8');
 
-  it('学期、卷别与原题匹配，检索年级和文件名只得到对应的精讲', async () => {
+  it('学期、卷别与原题匹配，检索年份和文件名只得到对应的精讲', async () => {
     const papers = await loadAllPapers();
-    if (term) {
+    if (year === '2021') {
+      expect(paper.subtitle).toContain('2021 年 12 月');
+      expect(paper.subtitle).toContain(term);
+      expect(paper.title).toContain('A 卷');
+      expect(guide.filename).toBe('2021年计算机系统基础期末A卷逐题详解.md');
+    } else if (term) {
       expect(paper.title).toContain('A 卷');
       expect(paper.subtitle).toContain(term);
       expect(source).toContain(term);
@@ -74,10 +93,12 @@ describe.each(cases)('$year 级逐题精讲', ({ paper, year, term, topic, ...ex
       expect(paper.sourceFile).toBe('2017级试题答案.pdf');
       expect(guide.filename).toBe('2017级计算机系统基础逐题详解.md');
     }
-    expect(paper.subtitle).toContain(['2014','2017'].includes(year) ? year + ' 级资料（按文件名）' : '年级 ' + year);
+    if (year !== '2021') expect(paper.subtitle).toContain(['2014','2017'].includes(year) ? year + ' 级资料（按文件名）' : '年级 ' + year);
     expect(guide.file).toBe('./papers/' + paperId + '-guide.md');
     expect(source).toContain(topic);
-    for (const query of [year + ' 级精讲', term ? year + '级A卷' : year + '级详解', guide.filename]) {
+    const queries = year === '2021' ? ['2021期末答案', '2021年期末A卷', 'getbyte', 'st_head']
+      : [year + ' 级精讲', term ? year + '级A卷' : year + '级详解'];
+    for (const query of [...queries, guide.filename]) {
       const results = searchPapers(papers, query).filter(hit => hit.href.endsWith('/guide'));
       expect(results.map(hit => [hit.href, hit.title])).toEqual([[paperGuideHref(paperId), guide.title]]);
     }
@@ -106,7 +127,10 @@ describe.each(cases)('$year 级逐题精讲', ({ paper, year, term, topic, ...ex
     }
     expect(html.match(/<table /g)).toHaveLength(expected.tables);
     expect(html.match(/<pre /g)).toHaveLength(expected.code);
-    expect(html).toContain('&lt;stdio.h&gt;');
+    if (year === '2021') {
+      expect(html).toContain('struct Record');
+      expect(html.match(/<h4>/g)).toHaveLength(8);
+    } else expect(html).toContain('&lt;stdio.h&gt;');
     expect(html).not.toContain('&lt;a id=');
   });
 });

@@ -32,11 +32,11 @@ test('往年卷列表的七份空白 Word 卷均按原名下载，文件与发�
   }
 });
 
-test('原卷及已有的五份逐题精讲提供对应的空白卷，2024 年回忆卷不提供下载', async ({ page }) => {
+test('原卷及已有的六份逐题精讲提供对应的空白卷，2024 年回忆卷不提供下载', async ({ page }) => {
   for (const [id, name] of blanks) {
     await page.goto('/#/papers/' + id);
     await checkLink(page.locator('.paper__head a.pg-blank'), id, name);
-    if (id.endsWith('ji')) {
+    if (id !== 'pp-2023a') {
       await page.goto('/#/papers/' + id + '/guide');
       await checkLink(page.locator('.pg-reader a.pg-blank'), id, name);
     }

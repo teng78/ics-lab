@@ -75,7 +75,7 @@ export function buildGuide(source: string, paperId: string, guide: PaperGuide): 
 
   function addHeading(primary: string, depth: number, title: ReactNode) {
     const question = targets.get(primary);
-    const Heading = depth === 2 ? 'h2' : 'h3';
+    const Heading = depth === 2 ? 'h2' : depth === 3 ? 'h3' : 'h4';
     content.push(<div key={content.length} className={'pg-heading pg-heading--' + depth} id={'pg-' + primary}>
       {anchors.slice(1).map(id => <span key={id} id={'pg-' + id} className="pg-alias"/>)}
       <Heading>{title}</Heading>
